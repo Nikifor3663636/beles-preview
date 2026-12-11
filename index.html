@@ -446,6 +446,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 .catalogBrandsB{padding:16px 18px;border:1px solid var(--line);border-radius:16px;margin:0 0 18px;background:#fff}.catalogBrandsB h2{margin:0 auto 0 0}.catalogBrandsB .brandHeading{margin-bottom:10px}.catalogBrandRailB{display:flex;gap:8px;overflow:auto;scrollbar-width:thin;padding:3px 2px 6px}.catalogBrandRailB .chip{white-space:nowrap}.catalogBrandRailB [aria-pressed=true]{background:#fff0b6;border-color:#efbd24;color:#211e15}.catalogB .cat .grid:not(.list) .ph{background:#f8f8f6;border-radius:12px;margin:8px 8px 0}.catalogB .cat .grid:not(.list) .pc{overflow:hidden;transition:box-shadow .18s ease}.catalogB .cat .grid:not(.list) .pc:hover{box-shadow:0 5px 18px #23221e14}@media(max-width:600px){.catalogBrandsB{padding:12px;margin-bottom:12px}.catalogBrandsB .h3{font-size:14px}.catalogB .cat .grid:not(.list) .ph{margin:4px 4px 0}}
 .networkContextB,.networkCardsB{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.networkContextB{padding:14px;background:#faf8ef;border:1px solid var(--line);border-radius:14px;margin-bottom:16px}.networkContextB label,.networkContextB>div{display:grid;gap:5px}.networkGridB{display:grid;grid-template-columns:220px minmax(0,1fr);gap:16px}.networkNavB,.networkMainB{min-width:0}.networkNavB{display:flex;align-self:start;flex-direction:column;gap:3px;padding:8px;border:1px solid var(--line);border-radius:14px}.networkNavB a{display:block;padding:10px 12px;border-radius:9px}.networkNavB [aria-current]{background:#fce6ee;color:#9d1746;font-weight:700}.networkMainB .card{padding:16px}.networkCardsB h2{margin:6px 0}.networkTableB{overflow:auto;margin:12px 0;border:1px solid var(--line);border-radius:14px}.networkTableB table{border-collapse:collapse;min-width:100%;text-align:left}.networkTableB th,.networkTableB td{padding:11px 12px;border-bottom:1px solid var(--line)}.networkTableB th{background:#f6f6f2;white-space:nowrap}.networkTableB small{display:block;margin-top:5px}.networkStatusB{display:inline-block;background:#fff0bd;border-radius:999px;padding:4px 8px;white-space:nowrap}.networkActionsB{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.networkBasketB{margin-top:16px}#networkEntryB{margin:0 0 12px}@media(max-width:760px){.networkGridB{grid-template-columns:minmax(0,1fr)}.networkNavB{flex-direction:row;overflow-x:auto}.networkNavB a{white-space:nowrap}.networkContextB,.networkCardsB{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:430px){.networkCardsB{grid-template-columns:minmax(0,1fr)}.networkContextB>div{grid-column:1/-1}}
 
+.networkFilterGridB{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0;padding:12px;background:#f8f8f4;border:1px solid var(--line);border-radius:14px}.networkFilterGridB label{display:grid;gap:5px;min-width:0}.networkFilterGridB .inp{min-width:0;width:100%}.networkFilterGridB>.networkActionsB{align-self:end}.networkMainB fieldset{border:1px solid var(--line);border-radius:8px}.networkMainB fieldset>label{margin-block:7px}.networkMainB input[type=file]{max-width:100%}@media(max-width:760px){.networkFilterGridB{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
 </style></head>
 <body>
 <div class="demobar min" id="demobar"><div class="wrap">
@@ -1265,6 +1267,172 @@ route=keep=>{
 };
 for(const [i,[tab,title]] of networkTabsB.entries())pagesB.push(['N0'+(i+1),title,'network/'+tab]);
 $('#demobar .dtog').insertAdjacentHTML('afterend','<button onclick="go(\'network/company\')">Кабінет мережі</button>');
+
+const networkExtraTabsB=[['approve','Погодження'],['copy','Копіювання'],['report','Звіти'],['alerts','Сповіщення'],['imports','Імпорт']];
+networkTabsB.push(...networkExtraTabsB);
+const networkExtraFiltersB={point:'',author:'',warehouse:'',from:'',to:'',minimum:'',maximum:''};
+let networkSelectionB=new Set();
+let networkNoticeB=[];
+function networkDraftIdB(){return Math.max(1000,...networkStateB.orders.map(order=>order.id))+1}
+function networkVisibleOrdersB(){
+  return networkStateB.orders.filter(order=>networkRoleB()||order.point==='lv');
+}
+function networkOrderAllowedB(id){return networkVisibleOrdersB().find(order=>order.id===Number(id))}
+function networkNotifyB(message){networkNoticeB.unshift({message,time:new Date().toLocaleString('uk-UA'),read:false})}
+const networkBaseLogB=networkLogB;
+networkLogB=detail=>{networkBaseLogB(detail);networkNotifyB(detail)};
+function networkFilterOrdersB(){
+  const {point,author,warehouse,from,to,minimum,maximum}=networkExtraFiltersB;
+  return networkVisibleOrdersB().filter(order=>{
+    const date=order.date||'2026-12-11';
+    return (!point||order.point===point)&&(!author||order.author===author)&&(!warehouse||networkPointB(order.point)?.warehouse===warehouse)&&(!from||date>=from)&&(!to||date<=to)&&(!minimum||order.total>=Number(minimum))&&(!maximum||order.total<=Number(maximum));
+  });
+}
+function networkSelectOrderB(id,checked){
+  const order=networkOrderAllowedB(id);
+  if(!networkRoleB()||order?.state!=='review')return;
+  if(checked)networkSelectionB.add(id);else networkSelectionB.delete(id);
+  const button=$('#networkApproveSelected');if(button)button.disabled=!networkSelectionB.size;
+}
+function networkApproveSelectedB(){
+  if(!networkRoleB())return;
+  for(const id of networkSelectionB){
+    const order=networkOrderAllowedB(id);
+    if(order?.state==='review'){order.state='sent';networkLogB('Погоджено № '+id)}
+  }
+  networkSelectionB.clear();route(true);
+}
+function networkEditOrderB(id){
+  const order=networkOrderAllowedB(id);
+  if(!networkRoleB()||!order||!['draft','review'].includes(order.state))return;
+  networkFormB('Редагувати замовлення № '+id,'<label>Кількість<input class="inp" name="qty" type="number" min="1" max="99999" required value="'+order.qty+'"></label><label>Торгова точка<select class="inp" name="point">'+networkPointsB.filter(p=>p.active).map(p=>'<option value="'+p.id+'" '+(p.id===order.point?'selected':'')+'>'+safeTxt(p.name)+'</option>').join('')+'</select></label><p class="muted">Ціни та залишки у цьому прототипі демонстраційні.</p>',data=>{
+    const qty=Number(data.qty),point=networkPointB(data.point);
+    if(!Number.isSafeInteger(qty)||qty<1||qty>99999||!point?.active)return false;
+    order.total=Math.round(order.total/order.qty*qty*100)/100;
+    order.qty=qty;order.point=point.id;networkLogB('Оновлено № '+id);
+  });
+}
+function networkCopySubmitB(form){
+  const fields=new FormData(form);
+  const order=networkOrderAllowedB(fields.get('order'));
+  const points=networkPointsB.filter(p=>p.active&&(networkRoleB()||p.id==='lv')&&fields.has('copy_'+p.id));
+  if(!order||!points.length){toast('Оберіть замовлення і точки');return}
+  const group='G'+networkDraftIdB();
+  for(const point of points){
+    networkStateB.orders.unshift({...order,id:networkDraftIdB(),point:point.id,state:'draft',group,date:new Date().toISOString().slice(0,10),reason:''});
+  }
+  networkLogB('Створено чернетки '+group);go('network/orders');
+}
+function networkReportXlsxB(){
+  if(!networkRoleB())return;
+  const workbook=new ExcelJS.Workbook(),sheet=workbook.addWorksheet('Закупівлі');
+  sheet.addRow(['Код точки','Торгова точка','Замовлення','Кількість','Сума']);
+  for(const row of networkReportRowsB())sheet.addRow(row);
+  workbook.xlsx.writeBuffer().then(buffer=>{
+    const url=URL.createObjectURL(new Blob([buffer],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));
+    const link=document.createElement('a');link.href=url;link.download='beles-network.xlsx';link.click();setTimeout(()=>URL.revokeObjectURL(url),5000);
+  }).catch(()=>toast('Не вдалося створити файл'));
+}
+function networkReportRowsB(){
+  return networkPointsB.map(point=>{
+    const rows=networkFilterOrdersB().filter(order=>order.point===point.id&&order.state==='sent');
+    return [point.code,point.name,rows.length,rows.reduce((n,o)=>n+o.qty,0),rows.reduce((n,o)=>n+o.total,0)];
+  });
+}
+async function networkImportB(form){
+  const file=form.querySelector('input[type=file]').files[0], mode=form.elements.kind.value;
+  if(!file)return;
+  if(mode==='points'&&!networkRoleB())return;
+  if(mode==='basket'&&!networkPointB(networkStateB.point)?.active){toast('Точка ще не підтверджена');return}
+  const output=$('#networkImportResultB');
+  let rows;
+  try{
+    if(/\.xlsx$/i.test(file.name)){
+      const workbook=new ExcelJS.Workbook();await workbook.xlsx.load(await file.arrayBuffer());
+      rows=[];workbook.worksheets[0]?.eachRow(row=>rows.push(row.values.slice(1).map(value=>String(value?.text??value?.result??value??'').trim())));
+    }else{
+      const lines=(await file.text()).replace(/^\uFEFF/,'').split(/\r?\n/).filter(Boolean);
+      const delimiter=lines[0]?.includes(';')?';':',';
+      rows=lines.map(line=>(line.match(delimiter===';'?/(?:"(?:[^"]|"")*"|[^;])+/g:/(?:"(?:[^"]|"")*"|[^,])+/g)||[]).map(value=>value.trim().replace(/^"|"$/g,'').replaceAll('""','"')));
+    }
+  }catch(error){output.textContent='Перевірте формат файлу.';return}
+  const expected=mode==='points'?['код','назва','адреса']:['артикул','кількість'];
+  const headers=rows.shift()?.map(value=>value.toLowerCase());
+  if(!expected.every((value,i)=>headers?.[i]===value)){output.textContent='Потрібні колонки: '+expected.join(', ');return}
+  let accepted=0;const errors=[];
+  for(const [i,[key,value,address]] of rows.entries()){
+    if(mode==='points'){
+      if(!key||!value||!address||networkPointsB.some(p=>p.code.toLowerCase()===key.toLowerCase())){errors.push('Рядок '+(i+2)+': перевірте код, назву й адресу');continue}
+      networkPointsB.push({id:'import'+Date.now()+'-'+i,code:key,name:value,address,warehouse:'Уточнює менеджер',active:false,approval:true});
+    }else{
+      const quantity=Number(value);
+      if(key.toUpperCase()!=='DEMO-001'||!Number.isSafeInteger(quantity)||quantity<1||quantity>99999){errors.push('Рядок '+(i+2)+': невідомий артикул або кількість');continue}
+      networkBasketB().qty+=quantity;
+    }
+    accepted++;
+  }
+  if(accepted)networkLogB('Імпортовано рядків: '+accepted);
+  output.replaceChildren(document.createTextNode('Прийнято: '+accepted+'. Помилок: '+errors.length+'.'));
+  if(errors.length){const list=document.createElement('ul');for(const error of errors.slice(0,15)){const item=document.createElement('li');item.textContent=error;list.append(item)}output.append(list)}
+}
+function networkFiltersHtmlB(){
+  const values=(items,label)=>'<option value="">'+label+'</option>'+items.map(value=>'<option '+(Object.values(networkExtraFiltersB).includes(value)?'selected ':'')+'value="'+safeTxt(value)+'">'+safeTxt(value)+'</option>').join('');
+  const points=networkPointsB.filter(p=>networkRoleB()||p.id==='lv');
+  return '<form class="networkFilterGridB" id="networkFilterForm"><label>Точка<select class="inp" name="point"><option value="">Усі доступні</option>'+points.map(p=>'<option value="'+p.id+'" '+(networkExtraFiltersB.point===p.id?'selected':'')+'>'+safeTxt(p.name)+'</option>').join('')+'</select></label><label>Користувач<select class="inp" name="author">'+values([...new Set(networkVisibleOrdersB().map(o=>o.author))],'Усі')+'</select></label><label>Склад<select class="inp" name="warehouse">'+values([...new Set(points.map(p=>p.warehouse))],'Усі')+'</select></label>'+[['from','З дати','date'],['to','До дати','date'],['minimum','Сума від','number'],['maximum','Сума до','number']].map(([key,label,type])=>'<label>'+label+'<input class="inp" name="'+key+'" type="'+type+'" value="'+networkExtraFiltersB[key]+'"></label>').join('')+'<div class="networkActionsB"><button class="btn pri s">Застосувати</button><button type="button" class="btn sec s" onclick="networkClearFiltersB()">Скинути</button></div></form>';
+}
+function networkClearFiltersB(){for(const key of Object.keys(networkExtraFiltersB))networkExtraFiltersB[key]='';route(true)}
+function networkExtraPageB(tab){
+  const main=$('.networkMainB'),title=$('#app .h1');
+  const entry=networkExtraTabsB.find(item=>item[0]===tab);
+  if(entry&&title)title.textContent=entry[1];
+  const orders=networkVisibleOrdersB();
+  if(tab==='orders'){
+    const status=$('.networkMainB>label');
+    const filtered=networkFilterOrdersB().filter(o=>networkStateB.filter==='all'||o.state===networkStateB.filter);
+    const table=main.querySelector('.networkTableB');
+    status.insertAdjacentHTML('afterend',networkFiltersHtmlB());
+    for(const row of table.querySelectorAll('tbody tr')){
+      const id=Number(row.cells[0].textContent.replace('№ ',''));
+      const order=filtered.find(o=>o.id===id);if(!order){row.remove();continue}
+      if(order.group)row.cells[0].insertAdjacentHTML('beforeend','<small>'+safeTxt(order.group)+'</small>');
+      if(networkRoleB()&&['draft','review'].includes(order.state))row.lastElementChild.querySelector('.networkActionsB').insertAdjacentHTML('afterbegin','<button class="btn sec s" onclick="networkEditOrderB('+id+')">Редагувати</button>');
+    }
+    if(!filtered.length)table.insertAdjacentHTML('afterend','<p class="muted">За цими умовами замовлень немає.</p>');
+    $('#networkFilterForm').onsubmit=event=>{event.preventDefault();Object.assign(networkExtraFiltersB,Object.fromEntries(new FormData(event.currentTarget)));route(true)};
+  }
+  if(tab==='approve'){
+    const pending=orders.filter(o=>o.state==='review');
+    main.innerHTML='<div class="networkActionsB"><button id="networkApproveSelected" class="btn pri" onclick="networkApproveSelectedB()" '+(!networkSelectionB.size?'disabled':'')+'>Погодити вибрані</button></div>'+networkTableB(['Вибір','Замовлення','Точка','Кількість','Дії'],pending.map(o=>['<input type="checkbox" aria-label="Вибрати замовлення '+o.id+'" '+(networkSelectionB.has(o.id)?'checked ':'')+'onchange="networkSelectOrderB('+o.id+',this.checked)">','№ '+o.id,safeTxt(networkPointB(o.point).name),o.qty,'<div class="networkActionsB"><button class="btn sec s" onclick="networkEditOrderB('+o.id+')">Редагувати</button><button class="btn sec s" onclick="networkDecideB('+o.id+',false)">Відхилити</button></div>']))+(!pending.length?'<p class="muted">Замовлень на погодженні немає.</p>':'');
+  }
+  if(tab==='copy'){
+    const points=networkPointsB.filter(p=>p.active&&(networkRoleB()||p.id==='lv'));
+    main.innerHTML='<form class="card col" id="networkCopyFormB"><label>Замовлення <select class="inp" name="order" required>'+orders.map(o=>'<option value="'+o.id+'">№ '+o.id+' · '+safeTxt(networkPointB(o.point).code)+'</option>').join('')+'</select></label><fieldset><legend>Точки для копіювання</legend>'+points.map(p=>'<label class="row"><input type="checkbox" name="copy_'+p.id+'"> '+safeTxt(p.name)+'</label>').join('')+'</fieldset><button class="btn pri">Створити чернетки</button></form>';
+    $('#networkCopyFormB').onsubmit=event=>{event.preventDefault();networkCopySubmitB(event.currentTarget)};
+  }
+  if(tab==='report'){
+    main.innerHTML=networkFiltersHtmlB()+'<div class="networkActionsB"><button class="btn pri" onclick="networkReportXlsxB()">Завантажити Excel</button></div>'+networkTableB(['Код','Торгова точка','Замовлення','Одиниці','Сума, ₴'],networkReportRowsB().map(row=>row.map(item=>safeTxt(String(item)))));
+    $('#networkFilterForm').onsubmit=event=>{event.preventDefault();Object.assign(networkExtraFiltersB,Object.fromEntries(new FormData(event.currentTarget)));route(true)};
+  }
+  if(tab==='alerts'){
+    main.innerHTML='<div class="card networkEmptyB">'+(networkNoticeB.length?networkTableB(['Дата й час','Повідомлення'],networkNoticeB.map(n=>[safeTxt(n.time),safeTxt(n.message)])):'<p>Нових сповіщень немає.</p>')+'</div>';
+  }
+  if(tab==='imports'){
+    main.innerHTML='<form class="card col" id="networkImportFormB"><label>Дані <select class="inp" name="kind">'+(networkRoleB()?'<option value="points">Торгові точки</option>':'')+'<option value="basket">Кошик поточної точки</option></select></label><p class="muted">XLSX або CSV. Колонки для точок: код, назва, адреса. Для кошика: артикул, кількість. Демо-артикул: DEMO-001.</p><input type="file" accept=".csv,.xlsx" required><button class="btn pri">Імпортувати</button><div id="networkImportResultB" role="status"></div></form>';
+    $('#networkImportFormB').onsubmit=event=>{event.preventDefault();networkImportB(event.currentTarget)};
+  }
+}
+const networkBasePageB=networkPageB;
+networkPageB=tab=>{
+  if(!networkRoleB()&&['approve','report','points','users','journal'].includes(tab))tab='company';
+  networkBasePageB(tab);
+  if(!networkRoleB()){
+    const nav=$('.networkNavB');
+    for(const [key,label] of networkExtraTabsB.filter(([k])=>['copy','alerts','imports'].includes(k)))nav.insertAdjacentHTML('beforeend','<a href="#network/'+key+'" '+(key===tab?'aria-current="page"':'')+'>'+label+'</a>');
+    if(tab!=='company'&&networkExtraTabsB.some(([key])=>key===tab))nav.querySelector('[aria-current="page"][href="#network/company"]')?.removeAttribute('aria-current');
+  }
+  if(tab==='orders'||networkExtraTabsB.some(([key])=>key===tab))networkExtraPageB(tab);
+};
+for(const [i,[tab,title]] of networkExtraTabsB.entries())pagesB.push(['N'+String(i+7).padStart(2,'0'),title,'network/'+tab]);
 
 
 render();</script></body>
