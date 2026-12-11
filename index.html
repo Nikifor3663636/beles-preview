@@ -444,6 +444,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 .brandHeading{display:flex;align-items:center;gap:10px;margin-bottom:16px}.brandHeading h2{margin:0 auto 0 0}.brandHeading a{font-weight:600;font-size:14px;border:1px solid var(--line);padding:9px 16px;border-radius:10px}.brandHeading button{background:white;border:1px solid var(--line);border-radius:50%;width:40px;height:40px;display:grid;place-items:center}.brandHeading button:hover,.brandHeading a:hover{background:var(--yellow)}#brandRail{display:flex;overflow-x:auto;gap:12px;scroll-snap-type:x mandatory;scrollbar-width:none}#brandRail::-webkit-scrollbar{display:none}#brandRail .brandTile{flex:0 0 calc((100% - 48px)/5);scroll-snap-align:start}.brandTile.bLink{background:white;display:grid;place-items:center;padding:8px;text-align:center;min-width:0;height:132px;overflow-wrap:anywhere;border:1px solid var(--line);border-radius:16px}.brandTile img{display:block;max-width:100%;object-fit:contain}.brandTile:hover,.brandTile:focus-visible{border-color:var(--pink)}@media(max-width:980px){#brandRail .brandTile{flex-basis:calc((100% - 24px)/3)}}@media(max-width:600px){.brandHeading{gap:6px;margin-bottom:12px}.brandHeading h2{font-size:18px}.brandHeading a{padding:6px;font-size:12px}.brandHeading button{width:32px;height:32px}#brandRail .brandTile{flex-basis:42%}.brandTile.bLink{height:100px;font-size:14px}.brandTile img{height:80px;width:90px}}
 .selectionRail{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 48px)/4);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;padding:4px 2px 12px;margin:0 -2px}.selectionRail>.pc{min-width:0;scroll-snap-align:start}.selectionRail .ph img{object-fit:contain}.pc:hover .bd,.pc:focus-within .bd{transform:translateY(-3px)}.pc .bd{transition:transform .22s ease}.photoCategories .tile{position:relative;overflow:hidden;min-height:156px;justify-content:flex-end;background:#fff6d7;isolation:isolate;transition:transform .2s,box-shadow .2s}.photoCategories .tile:nth-child(3n+2){background:#fceaf1}.photoCategories .tile:nth-child(3n){background:#eaf5fb}.photoCategories .tile>img{width:100%;height:90px;object-fit:contain;mix-blend-mode:multiply;transition:transform .2s}.photoCategories .tile:hover,.photoCategories .tile:focus-visible{transform:translateY(-4px);box-shadow:0 8px 20px #0001}.photoCategories .tile:hover>img{transform:scale(1.07)}.photoCategories .tile>.ic{display:none}.socialB{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}.socialB a{border:1px solid #ffffff50;padding:4px 9px;border-radius:6px}.pageScrollB{position:fixed;right:12px;bottom:88px;z-index:12;display:grid;gap:6px}.pageScrollB button{width:36px;height:36px;border:1px solid var(--line);border-radius:50%;background:#fff;color:var(--ink);box-shadow:0 2px 8px #0002;font-size:18px}.pageScrollB button:hover{background:var(--yellow)}@media(max-width:980px){.selectionRail{grid-auto-columns:calc((100% - 32px)/3)}}@media(max-width:600px){.selectionRail{grid-auto-columns:minmax(145px,46%);gap:10px}.pageScrollB{right:6px;bottom:76px}.pageScrollB button{width:30px;height:30px}.photoCategories .tile{min-height:128px}.photoCategories .tile>img{height:62px}.homeNews .grid{grid-template-columns:1fr}}@media(prefers-reduced-motion:reduce){.pc .bd,.photoCategories .tile,.photoCategories .tile>img{transition:none}}
 .catalogBrandsB{padding:16px 18px;border:1px solid var(--line);border-radius:16px;margin:0 0 18px;background:#fff}.catalogBrandsB h2{margin:0 auto 0 0}.catalogBrandsB .brandHeading{margin-bottom:10px}.catalogBrandRailB{display:flex;gap:8px;overflow:auto;scrollbar-width:thin;padding:3px 2px 6px}.catalogBrandRailB .chip{white-space:nowrap}.catalogBrandRailB [aria-pressed=true]{background:#fff0b6;border-color:#efbd24;color:#211e15}.catalogB .cat .grid:not(.list) .ph{background:#f8f8f6;border-radius:12px;margin:8px 8px 0}.catalogB .cat .grid:not(.list) .pc{overflow:hidden;transition:box-shadow .18s ease}.catalogB .cat .grid:not(.list) .pc:hover{box-shadow:0 5px 18px #23221e14}@media(max-width:600px){.catalogBrandsB{padding:12px;margin-bottom:12px}.catalogBrandsB .h3{font-size:14px}.catalogB .cat .grid:not(.list) .ph{margin:4px 4px 0}}
+.networkContextB,.networkCardsB{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.networkContextB{padding:14px;background:#faf8ef;border:1px solid var(--line);border-radius:14px;margin-bottom:16px}.networkContextB label,.networkContextB>div{display:grid;gap:5px}.networkGridB{display:grid;grid-template-columns:220px minmax(0,1fr);gap:16px}.networkNavB,.networkMainB{min-width:0}.networkNavB{display:flex;align-self:start;flex-direction:column;gap:3px;padding:8px;border:1px solid var(--line);border-radius:14px}.networkNavB a{display:block;padding:10px 12px;border-radius:9px}.networkNavB [aria-current]{background:#fce6ee;color:#9d1746;font-weight:700}.networkMainB .card{padding:16px}.networkCardsB h2{margin:6px 0}.networkTableB{overflow:auto;margin:12px 0;border:1px solid var(--line);border-radius:14px}.networkTableB table{border-collapse:collapse;min-width:100%;text-align:left}.networkTableB th,.networkTableB td{padding:11px 12px;border-bottom:1px solid var(--line)}.networkTableB th{background:#f6f6f2;white-space:nowrap}.networkTableB small{display:block;margin-top:5px}.networkStatusB{display:inline-block;background:#fff0bd;border-radius:999px;padding:4px 8px;white-space:nowrap}.networkActionsB{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.networkBasketB{margin-top:16px}#networkEntryB{margin:0 0 12px}@media(max-width:760px){.networkGridB{grid-template-columns:minmax(0,1fr)}.networkNavB{flex-direction:row;overflow-x:auto}.networkNavB a{white-space:nowrap}.networkContextB,.networkCardsB{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:430px){.networkCardsB{grid-template-columns:minmax(0,1fr)}.networkContextB>div{grid-column:1/-1}}
+
 </style></head>
 <body>
 <div class="demobar min" id="demobar"><div class="wrap">
@@ -1171,6 +1173,99 @@ catalog=(key,query)=>{
   }
   catalogGrid.before(rail);
 };
+const networkTabsB=[
+  ['company','Компанія'],['points','Торгові точки'],['users','Користувачі'],['orders','Замовлення мережі'],['templates','Шаблони'],['journal','Журнал дій']
+];
+const networkPointsB=[
+  {id:'lv',name:'Львів · Центр',code:'LV-01',warehouse:'Львів',active:true,approval:true},
+  {id:'mk',name:'Мукачево · Центр',code:'MK-01',warehouse:'Мукачево',active:true,approval:false},
+  {id:'new',name:'Хмельницький · Поділ',code:'HM-02',warehouse:'Хмельницький',active:false,approval:true}
+];
+const networkRolesB={owner:'Власник',admin:'Адмін',buyer:'Закупівельник'};
+const networkStateB={role:'owner',point:'lv',filter:'all',users:[{name:'Олена Коваль',role:'owner',points:['lv','mk']}],orders:[{id:1001,point:'lv',author:'Олена Коваль',state:'review',qty:12,total:4800},{id:1002,point:'mk',author:'Олена Коваль',state:'sent',qty:8,total:3200}],events:[],baskets:{},templates:[]};
+const networkStatusesB={draft:'Чернетка',review:'На погодженні',sent:'Погоджено',rejected:'Відхилено'};
+function networkRoleB(){return networkStateB.role!=='buyer'}
+function networkPointB(id){return networkPointsB.find(point=>point.id===id)}
+function networkLogB(detail){networkStateB.events.unshift({detail,time:new Date().toLocaleTimeString('uk-UA',{hour:'2-digit',minute:'2-digit'})})}
+function networkSetB(key,value){networkStateB[key]=value;if(networkStateB.role==='buyer')networkStateB.point='lv';route(true)}
+function networkFormB(title,fields,save){
+  openModal('<form id="networkForm" class="col"><h2 class="h2">'+title+'</h2>'+fields+'<div class="row"><button class="btn pri" type="submit">Зберегти</button><button class="btn sec" type="button" onclick="closeModal()">Скасувати</button></div></form>');
+  $('#networkForm').onsubmit=event=>{event.preventDefault();if(save(Object.fromEntries(new FormData(event.currentTarget)))===false)return;closeModal();route(true)};
+}
+function networkPointFormB(){
+  if(!networkRoleB())return;
+  networkFormB('Додати торгову точку','<label>Назва<input class="inp" name="name" required></label><label>Код точки<input class="inp" name="code" required></label><label>Адреса доставки<input class="inp" name="address" required></label><label>Контактний телефон<input class="inp" name="phone" type="tel" required></label><label class="row"><input type="checkbox" name="approval"> Потрібне погодження</label>',data=>{
+    if(networkPointsB.some(point=>point.code.toLowerCase()===data.code.trim().toLowerCase())){toast('Код точки вже використовується');return false}
+    networkPointsB.push({...data,id:'point'+Date.now(),warehouse:'Уточнює менеджер',active:false,approval:!!data.approval});networkLogB('Створено точку '+data.code);
+  });
+}
+function networkInviteB(){
+  if(!networkRoleB())return;
+  networkFormB('Запросити користувача','<label>E-mail<input name="email" class="inp" type="email" required></label><label>Роль<select class="inp" name="role"><option value="buyer">Закупівельник</option><option value="admin">Адмін</option></select></label><fieldset><legend>Торгові точки</legend>'+networkPointsB.filter(p=>p.active).map(p=>'<label class="row"><input type="checkbox" name="point_'+p.id+'" checked> '+safeTxt(p.name)+'</label>').join('')+'</fieldset>',data=>{
+    const assigned=Object.keys(data).filter(key=>key.startsWith('point_')).map(key=>key.slice(6));
+    if(!assigned.length){toast('Оберіть хоча б одну точку');return false}
+    networkStateB.users.push({name:data.email,role:data.role,points:assigned,invited:true});networkLogB('Підготовлено запрошення');toast('Демо: лист не надіслано');
+  });
+}
+function networkDecideB(id,approved){
+  const order=networkStateB.orders.find(item=>item.id===id);
+  if(!networkRoleB()||order?.state!=='review')return;
+  if(!approved){networkFormB('Відхилити замовлення','<label>Причина<textarea class="inp" name="reason" required></textarea></label>',data=>{if(!data.reason.trim())return false;order.state='rejected';order.reason=data.reason;networkLogB('Відхилено № '+id)});return}
+  order.state='sent';networkLogB('Погоджено № '+id);route(true);
+}
+function networkBasketB(){const key=networkStateB.role+'|'+networkStateB.point;return networkStateB.baskets[key]??={qty:0}}
+function networkAddB(count){const point=networkPointB(networkStateB.point);if(!point?.active)return;networkBasketB().qty=Math.max(0,networkBasketB().qty+count);route(true)}
+function networkCheckoutB(){
+  const point=networkPointB(networkStateB.point),basket=networkBasketB();
+  if(!point?.active||!basket.qty)return;
+  const state=point.approval&&!networkRoleB()?'review':'sent';
+  networkStateB.orders.unshift({id:Date.now()%1000000,point:point.id,author:networkRolesB[networkStateB.role],state,qty:basket.qty,total:basket.qty*400});
+  basket.qty=0;networkLogB('Створено замовлення для '+point.code);go('network/orders');
+}
+function networkRepeatB(id,template=false){
+  const list=template?networkStateB.templates:networkStateB.orders;
+  const row=list.find(item=>item.id===id);
+  if(!row||(!networkRoleB()&&row.point!=='lv')||!networkPointB(networkStateB.point)?.active)return;
+  networkAddB(row.qty);toast('Позиції додано до кошика поточної точки');
+}
+function networkTemplateB(id){
+  const row=networkStateB.orders.find(item=>item.id===id);
+  if(!row||(!networkRoleB()&&row.point!=='lv'))return;
+  networkFormB('Зберегти шаблон','<label>Назва шаблону<input name="name" class="inp" required></label>',data=>{
+    networkStateB.templates.push({...row,id:Date.now(),name:data.name});networkLogB('Збережено шаблон');
+  });
+}
+function networkTableB(headers,rows){
+  return '<div class="networkTableB"><table><thead><tr>'+headers.map(h=>'<th scope="col">'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(cell=>'<td>'+cell+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+}
+function networkPageB(tab){
+  const allowed=networkRoleB()?networkTabsB:networkTabsB.filter(([key])=>['company','orders','templates'].includes(key));
+  if(!allowed.some(([key])=>key===tab))tab='company';
+  const title=allowed.find(([key])=>key===tab)[1];
+  const points=networkRoleB()?networkPointsB:networkPointsB.filter(point=>point.id==='lv');
+  const orders=networkStateB.orders.filter(order=>points.some(point=>point.id===order.point));
+  const point=networkPointB(networkStateB.point);
+  const basket=networkBasketB();
+  let content='';
+  if(tab==='company')content='<div class="networkCardsB"><div class="card"><span class="muted">Гуртовий клієнт</span><h2>Мережа «Іграшка»</h2><p>Склад компанії · Львів</p></div><div class="card"><span class="muted">Активні точки</span><h2>'+points.filter(p=>p.active).length+'</h2><a href="#network/orders">Замовлення мережі ›</a></div><div class="card"><span class="muted">На погодженні</span><h2>'+orders.filter(o=>o.state==='review').length+'</h2><a href="#network/orders">Перейти до замовлень ›</a></div></div>';
+  if(tab==='points')content='<button class="btn pri" onclick="networkPointFormB()">Додати точку</button>'+networkTableB(['Торгова точка','Код','Склад','Статус','Погодження'],points.map(p=>[safeTxt(p.name),safeTxt(p.code),safeTxt(p.warehouse),p.active?'Активна':'На перевірці',p.approval?'Обов’язкове':'Без погодження']));
+  if(tab==='users')content='<button class="btn pri" onclick="networkInviteB()">Запросити користувача</button>'+networkTableB(['Користувач','Роль','Точки','Статус'],networkStateB.users.map(user=>[safeTxt(user.name),networkRolesB[user.role],user.points.map(id=>safeTxt(networkPointB(id)?.code||'')).join(', '),user.invited?'Запрошено':'Активний']));
+  if(tab==='orders')content='<label>Статус <select class="inp" onchange="networkSetB(\'filter\',this.value)"><option value="all">Усі статуси</option>'+Object.entries(networkStatusesB).map(([key,value])=>'<option value="'+key+'" '+(networkStateB.filter===key?'selected':'')+'>'+value+'</option>').join('')+'</select></label>'+networkTableB(['Замовлення','Точка','Користувач','Сума','Статус','Дії'],orders.filter(o=>networkStateB.filter==='all'||o.state===networkStateB.filter).map(o=>['№ '+o.id,safeTxt(networkPointB(o.point).code),safeTxt(o.author),o.total.toLocaleString('uk-UA')+' ₴','<span class="networkStatusB">'+networkStatusesB[o.state]+'</span>'+(o.reason?'<small>'+safeTxt(o.reason)+'</small>':''),'<div class="networkActionsB">'+(networkRoleB()&&o.state==='review'?'<button class="btn pri s" onclick="networkDecideB('+o.id+',true)">Погодити</button><button class="btn sec s" onclick="networkDecideB('+o.id+',false)">Відхилити</button>':'')+'<button class="btn sec s" onclick="networkRepeatB('+o.id+')">Повторити</button><button class="btn sec s" onclick="networkTemplateB('+o.id+')">Зберегти шаблон</button></div>']));
+  if(tab==='templates')content=networkStateB.templates.length?networkTableB(['Шаблон','Кількість','Дії'],networkStateB.templates.filter(t=>networkRoleB()||t.point==='lv').map(t=>[safeTxt(t.name),t.qty,'<button class="btn sec s" onclick="networkRepeatB('+t.id+',true)">Додати до кошика</button>'])):'<div class="card networkEmptyB">Збережіть шаблон із замовлення мережі.</div>';
+  if(tab==='journal')content=networkStateB.events.length?networkTableB(['Час','Дія'],networkStateB.events.map(e=>[e.time,safeTxt(e.detail)])):'<div class="card networkEmptyB">У журналі поки немає дій.</div>';
+  uiPage(title,'Демонстраційний кабінет торгової мережі','<div class="networkB"><div class="networkContextB"><label>Демо-роль<select class="inp" onchange="networkSetB(\'role\',this.value)">'+Object.entries(networkRolesB).map(([key,value])=>'<option value="'+key+'" '+(networkStateB.role===key?'selected':'')+'>'+value+'</option>').join('')+'</select></label><label>Поточна точка<select class="inp" onchange="networkSetB(\'point\',this.value)">'+points.map(p=>'<option value="'+p.id+'" '+(networkStateB.point===p.id?'selected':'')+'>'+safeTxt(p.name)+'</option>').join('')+'</select></label><div><span class="muted">Кошик точки</span><b>'+basket.qty+' шт.</b></div></div><div class="networkGridB"><nav class="networkNavB" aria-label="Кабінет мережі">'+allowed.map(([key,name])=>'<a '+(key===tab?'aria-current="page"':'')+' href="#network/'+key+'">'+name+'</a>').join('')+'</nav><section class="networkMainB">'+content+'<div class="card networkBasketB"><h2 class="h3">Кошик · '+safeTxt(point?.name||'')+'</h2><p class="muted">'+(point?.active?'Демонстраційний товар · 400 ₴ за шт.':'Точка очікує підтвердження менеджером.')+'</p><div class="networkActionsB"><button class="btn sec s" '+(!point?.active||!basket.qty?'disabled':'')+' onclick="networkAddB(-1)" aria-label="Зменшити кількість">−</button><b>'+basket.qty+' шт.</b><button class="btn sec s" '+(!point?.active?'disabled':'')+' onclick="networkAddB(1)" aria-label="Збільшити кількість">+</button><button class="btn pri s" '+(!point?.active||!basket.qty?'disabled':'')+' onclick="networkCheckoutB()">'+(point?.approval&&!networkRoleB()?'На погодження':'Оформити замовлення')+'</button></div></div></section></div></div>');
+}
+const networkRouteB=route;
+route=keep=>{
+  const path=location.hash.slice(1);
+  if(path.startsWith('network/')){closeModal();closeDrawer();clearInterval(slideT);networkPageB(path.split('/')[1]);if(!keep)scrollTo(0,0);return}
+  networkRouteB(keep);
+  const cabTitle=$('#cabMain>.h1')||$('#cabMain');
+  if(isW()&&cabTitle&&!$('#networkEntryB'))cabTitle.insertAdjacentHTML('afterbegin','<a id="networkEntryB" class="btn sec s" href="#network/company">Кабінет мережі</a>');
+};
+for(const [i,[tab,title]] of networkTabsB.entries())pagesB.push(['N0'+(i+1),title,'network/'+tab]);
+$('#demobar .dtog').insertAdjacentHTML('afterend','<button onclick="go(\'network/company\')">Кабінет мережі</button>');
+
 
 render();</script></body>
 </html>
