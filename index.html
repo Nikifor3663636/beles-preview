@@ -443,6 +443,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 .card>.stepper:has(.s>.cap) .s::before,.card>.stepper:has(.s>.cap) .s::after{content:none!important;display:none!important}
 .brandHeading{display:flex;align-items:center;gap:10px;margin-bottom:16px}.brandHeading h2{margin:0 auto 0 0}.brandHeading a{font-weight:600;font-size:14px;border:1px solid var(--line);padding:9px 16px;border-radius:10px}.brandHeading button{background:white;border:1px solid var(--line);border-radius:50%;width:40px;height:40px;display:grid;place-items:center}.brandHeading button:hover,.brandHeading a:hover{background:var(--yellow)}#brandRail{display:flex;overflow-x:auto;gap:12px;scroll-snap-type:x mandatory;scrollbar-width:none}#brandRail::-webkit-scrollbar{display:none}#brandRail .brandTile{flex:0 0 calc((100% - 48px)/5);scroll-snap-align:start}.brandTile.bLink{background:white;display:grid;place-items:center;padding:8px;text-align:center;min-width:0;height:132px;overflow-wrap:anywhere;border:1px solid var(--line);border-radius:16px}.brandTile img{display:block;max-width:100%;object-fit:contain}.brandTile:hover,.brandTile:focus-visible{border-color:var(--pink)}@media(max-width:980px){#brandRail .brandTile{flex-basis:calc((100% - 24px)/3)}}@media(max-width:600px){.brandHeading{gap:6px;margin-bottom:12px}.brandHeading h2{font-size:18px}.brandHeading a{padding:6px;font-size:12px}.brandHeading button{width:32px;height:32px}#brandRail .brandTile{flex-basis:42%}.brandTile.bLink{height:100px;font-size:14px}.brandTile img{height:80px;width:90px}}
 .selectionRail{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 48px)/4);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;padding:4px 2px 12px;margin:0 -2px}.selectionRail>.pc{min-width:0;scroll-snap-align:start}.selectionRail .ph img{object-fit:contain}.pc:hover .bd,.pc:focus-within .bd{transform:translateY(-3px)}.pc .bd{transition:transform .22s ease}.photoCategories .tile{position:relative;overflow:hidden;min-height:156px;justify-content:flex-end;background:#fff6d7;isolation:isolate;transition:transform .2s,box-shadow .2s}.photoCategories .tile:nth-child(3n+2){background:#fceaf1}.photoCategories .tile:nth-child(3n){background:#eaf5fb}.photoCategories .tile>img{width:100%;height:90px;object-fit:contain;mix-blend-mode:multiply;transition:transform .2s}.photoCategories .tile:hover,.photoCategories .tile:focus-visible{transform:translateY(-4px);box-shadow:0 8px 20px #0001}.photoCategories .tile:hover>img{transform:scale(1.07)}.photoCategories .tile>.ic{display:none}.socialB{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}.socialB a{border:1px solid #ffffff50;padding:4px 9px;border-radius:6px}.pageScrollB{position:fixed;right:12px;bottom:88px;z-index:12;display:grid;gap:6px}.pageScrollB button{width:36px;height:36px;border:1px solid var(--line);border-radius:50%;background:#fff;color:var(--ink);box-shadow:0 2px 8px #0002;font-size:18px}.pageScrollB button:hover{background:var(--yellow)}@media(max-width:980px){.selectionRail{grid-auto-columns:calc((100% - 32px)/3)}}@media(max-width:600px){.selectionRail{grid-auto-columns:minmax(145px,46%);gap:10px}.pageScrollB{right:6px;bottom:76px}.pageScrollB button{width:30px;height:30px}.photoCategories .tile{min-height:128px}.photoCategories .tile>img{height:62px}.homeNews .grid{grid-template-columns:1fr}}@media(prefers-reduced-motion:reduce){.pc .bd,.photoCategories .tile,.photoCategories .tile>img{transition:none}}
+.catalogBrandsB{padding:16px 18px;border:1px solid var(--line);border-radius:16px;margin:0 0 18px;background:#fff}.catalogBrandsB h2{margin:0 auto 0 0}.catalogBrandsB .brandHeading{margin-bottom:10px}.catalogBrandRailB{display:flex;gap:8px;overflow:auto;scrollbar-width:thin;padding:3px 2px 6px}.catalogBrandRailB .chip{white-space:nowrap}.catalogBrandRailB [aria-pressed=true]{background:#fff0b6;border-color:#efbd24;color:#211e15}.catalogB .cat .grid:not(.list) .ph{background:#f8f8f6;border-radius:12px;margin:8px 8px 0}.catalogB .cat .grid:not(.list) .pc{overflow:hidden;transition:box-shadow .18s ease}.catalogB .cat .grid:not(.list) .pc:hover{box-shadow:0 5px 18px #23221e14}@media(max-width:600px){.catalogBrandsB{padding:12px;margin-bottom:12px}.catalogBrandsB .h3{font-size:14px}.catalogB .cat .grid:not(.list) .ph{margin:4px 4px 0}}
 </style></head>
 <body>
 <div class="demobar min" id="demobar"><div class="wrap">
@@ -1138,6 +1139,38 @@ const routeWithHomeB=route;
 route=keep=>{if(location.hash==='#references'){referencesB();if(!keep)scrollTo(0,0);return}routeWithHomeB(keep)};
 $('#demobar .dtog').insertAdjacentHTML('afterend','<button type="button" onclick="go(\'references\')">Референси</button>');
 
+const baseCatalogLayoutB=catalog;
+catalog=(key,query)=>{
+  baseCatalogLayoutB(key,query);
+  const page=$('#app>.wrap');
+  const catalogGrid=page?.querySelector('.cat');
+  if(!catalogGrid)return;
+  page.classList.add('catalogB');
+  const {base,list}=filtered();
+  const heading=page.querySelector('.h1')?.parentElement;
+  const count=heading?.querySelector('.muted');
+  if(count)count.textContent=new Intl.NumberFormat('uk-UA').format(list.length)+' товарів';
+  const brands=[...new Set(base.map(product=>product.brand))].slice(0,10);
+  if(!brands.length)return;
+  const rail=document.createElement('section');
+  rail.className='catalogBrandsB';
+  rail.setAttribute('aria-label','Бренди в категорії');
+  rail.innerHTML='<div class="brandHeading"><h2 class="h3">Бренди в категорії</h2><a href="#catalog/brands">Усі бренди</a></div><div class="catalogBrandRailB"></div>';
+  const listElement=rail.lastElementChild;
+  for(const brand of brands){
+    const button=document.createElement('button');
+    button.type='button';
+    button.className='chip';
+    button.textContent=brand;
+    button.setAttribute('aria-pressed',String(S.f.brand.has(brand)));
+    button.addEventListener('click',()=>{
+      if(S.f.brand.has(brand))S.f.brand.delete(brand);else S.f.brand.add(brand);
+      S.page=1;S.more=0;render();
+    });
+    listElement.append(button);
+  }
+  catalogGrid.before(rail);
+};
 
 render();</script></body>
 </html>
