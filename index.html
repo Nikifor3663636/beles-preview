@@ -452,6 +452,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
 
 .officialNewsGridB{align-items:stretch}.officialNewsB{min-width:0;padding:0!important;overflow:hidden}.officialNewsB>a{display:flex;flex-direction:column;height:100%;text-decoration:none}.officialNewsB img{width:100%;height:auto;aspect-ratio:350/224;object-fit:cover;display:block;background:#f2f1ee}.officialNewsBodyB{display:flex;flex:1;flex-direction:column;align-items:flex-start;gap:9px;padding:14px}.officialNewsBodyB time{color:#5c5a55;font-size:13px}.officialNewsBodyB h2{margin:0;overflow-wrap:anywhere}.officialNewsBodyB .lnk{margin-top:auto}.officialNewsB:focus-within,.officialNewsB:hover{border-color:#dbac28}@media(max-width:620px){.officialNewsGridB{grid-template-columns:minmax(0,1fr)}}
+.pc{--product-lift:0px;transform:translateY(var(--product-lift));transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;isolation:isolate}.pc .ph{position:relative}.pc .productBadgesB{position:absolute;display:flex;flex-direction:column;align-items:flex-start;gap:5px;inset:8px auto auto 8px;z-index:1;transform:none!important;pointer-events:none}.pc .productBadgeB{display:inline-flex;align-items:center;justify-content:flex-start;width:max-content;max-width:100%;height:24px;min-height:24px;margin:0;padding:0 7px;border-radius:7px;font-size:11px;line-height:1;white-space:nowrap;box-shadow:0 2px 5px #211c181a;overflow:hidden}.productBadgeCoreB{min-width:10px;text-align:center}.productBadgeLabelB{max-width:0;opacity:0;overflow:hidden;transition:max-width .22s ease,opacity .18s ease;margin-left:0}.pc .badge-sale{background:#b31849;color:#fff}.pc .badge-new{background:#176957;color:#fff}.pc .badge-top{background:#ffe084;color:#41320c}.pc .badge-stock{background:#245895;color:#fff}.pc .nm:focus-visible,.pc .fav:focus-visible{outline:2px solid #966109;outline-offset:3px}.pc:focus-within,.pc.cardMotionOpenB{--product-lift:-3px;z-index:2;border-color:#ebc968;box-shadow:0 6px 18px #211c1829!important}.pc:focus-within .productBadgeLabelB,.pc.cardMotionOpenB .productBadgeLabelB{max-width:105px;opacity:1}.pc:focus-within .productBadgeCoreB,.pc.cardMotionOpenB .productBadgeCoreB{display:none}@media(hover:hover) and (pointer:fine){.pc:hover{--product-lift:-4px;z-index:2;border-color:#ebc968;box-shadow:0 7px 20px #211c182e!important}.pc:hover .productBadgeLabelB{max-width:105px;opacity:1}.pc:hover .productBadgeCoreB{display:none}}@media(max-width:600px){.pc .productBadgesB{inset:5px auto auto 5px;gap:3px}.pc .productBadgeB{font-size:10px;height:20px;min-height:20px;padding:0 5px}}@media(prefers-reduced-motion:reduce){.pc,.productBadgeLabelB{transition:none}.pc{transform:none}}
+
 </style></head>
 <body>
 <div class="demobar min" id="demobar"><div class="wrap">
@@ -1530,6 +1532,32 @@ home=()=>{
   beforeOfficialNewsHomeB();
   for(const item of [...document.querySelectorAll('.homeNews .officialNewsB')].slice(3))item.remove();
 };
+const cardBeforeMotionB=card;
+function productBadgeB(kind,shortLabel,fullLabel){
+  return '<span class="productBadgeB badge badge-'+kind+'" aria-label="'+fullLabel+'" title="'+fullLabel+'"><span class="productBadgeCoreB" aria-hidden="true">'+shortLabel+'</span><span class="productBadgeLabelB" aria-hidden="true">'+fullLabel+'</span></span>';
+}
+function productBadgesB(product){
+  const badges=[];
+  if(product.sale){
+    const oldPrice=product.sale*(isW()?1:1.32);
+    const discount=oldPrice>0?Math.round((1-unitPrice(product)/oldPrice)*100):0;
+    const percentage=discount>0&&discount<100?discount+'%':'';
+    badges.push(productBadgeB('sale',percentage?'−'+percentage:'%',percentage?'Акція −'+percentage:'Акція'));
+  }
+  if(product.isNew)badges.push(productBadgeB('new','N','Новинка'));
+  if(product.top)badges.push(productBadgeB('top','★','Хіт'));
+  if(isW()&&product.avail==='kyiv')badges.push(productBadgeB('stock','К','Склад Київ'));
+  return '<div class="bd productBadgesB">'+badges.join('')+'</div>';
+}
+card=product=>{
+  const href='#product/'+product.id;
+  const name=safeTxt(product.name);
+  return cardBeforeMotionB(product)
+    .replace(/<div class="bd">.*?<\/div>/s,()=>productBadgesB(product))
+    .replace(/<div class="nm" onclick="[^"]*">[\s\S]*?<\/div>/,()=>'<a class="nm" href="'+href+'">'+name+'</a>')
+    .replace('<button class="fav ','<button type="button" aria-label="Відкладені товари" class="fav ');
+};
+
 
 render();</script></body>
 </html>
