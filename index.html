@@ -1106,7 +1106,7 @@ home=()=>{
       if(item)tile.insertAdjacentHTML('afterbegin','<img src="'+item.img+'" alt="" loading="lazy">');
     }
   }
-  page.querySelectorAll(':scope > .sec:has(> .grid)').forEach(section=>section.remove());
+  page.querySelectorAll(':scope > .bn2, :scope > .sec:has(> .grid)').forEach(section=>section.remove());
   const products=P.filter(p=>visible(p)&&inMode(p));
   const newest=products.filter(p=>p.isNew),sale=products.filter(p=>p.sale||p.top);
   page.insertAdjacentHTML('beforeend',selectionB('Новинки за 7 днів','catalog/new',newest.slice(0,12))+selectionB('Спеціальні пропозиції','catalog/sale',sale.slice(0,12)));
@@ -1137,6 +1137,7 @@ function referencesB(){
 const routeWithHomeB=route;
 route=keep=>{if(location.hash==='#references'){referencesB();if(!keep)scrollTo(0,0);return}routeWithHomeB(keep)};
 $('#demobar .dtog').insertAdjacentHTML('afterend','<button type="button" onclick="go(\'references\')">Референси</button>');
+
 
 render();</script></body>
 </html>
