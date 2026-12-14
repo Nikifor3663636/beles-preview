@@ -1,0 +1,16 @@
+
+@media(max-width:767px){
+#app .cartlike{display:grid!important;grid-template-columns:minmax(0,1fr)!important}
+#app .cartlike>.card.col{padding:18px 14px!important;gap:14px!important}
+#app .cartlike>.card.col>.row:has(.field),#app .cartlike>.card.col>.row[style*="stretch"]{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+#app .cartlike .field{min-width:0;width:100%}
+#app .step .kv{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+#app .cat .toolbar #perdd{grid-column:1/-1}
+#app .cat .toolbar #perdd>button{width:100%;justify-content:space-between}
+#app .cat .toolbar #sortdd .menu{right:0;left:auto}
+#app .cat .toolbar #sortdd button{font-size:13px}
+#app .cat .toolbar{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}
+#app .cat .toolbar .dd{min-width:0}
+#app .cat .toolbar .dd>button{padding-inline:6px}
+#app .cartlike .row>*{min-width:0}
+}

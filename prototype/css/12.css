@@ -1,0 +1,4 @@
+
+body .pc.incart .st:not(:empty){display:block!important;text-align:center;font-size:13px;line-height:18px;height:auto;color:#49433f;font-weight:600;grid-column:1/-1;overflow-wrap:anywhere}
+body .pc.incart .buy .btn{white-space:nowrap;gap:5px;padding-inline:4px}
+body .pc.incart .buy .btn svg{display:none}

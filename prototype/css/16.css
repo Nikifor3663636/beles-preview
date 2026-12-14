@@ -1,0 +1,1 @@
+.card[hidden]{display:none!important}.page>div:has(>.card[hidden]){grid-template-columns:1fr!important}

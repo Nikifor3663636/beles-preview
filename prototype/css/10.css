@@ -1,0 +1,7 @@
+
+.pageScrollB{position:fixed;right:16px;bottom:88px;z-index:12;display:grid;place-items:center;width:48px;height:48px;border:0;border-radius:50%;background:#1d1d1b;color:#fff;box-shadow:0 4px 14px #0003;cursor:pointer}
+.pageScrollB[hidden]{display:none}
+.pageScrollB:hover{background:#343432}
+.pageScrollB:focus-visible{outline:2px solid #1d1d1b;outline-offset:3px;box-shadow:0 0 0 3px #fff}
+.pageScrollB[data-direction="down"] svg{transform:rotate(180deg)}
+@media(max-width:600px){.pageScrollB{right:10px;bottom:76px;width:44px;height:44px}}

@@ -1,0 +1,23 @@
+
+#mpan.browseMegaB{width:min(1520px,97vw);border-radius:12px;background:white}
+#mpan .browseRailB{background:white}
+#mpan .browseCategoryB.on,#mpan .browseCategoryB:hover{background:#fff2be}
+#mpan .browseTopB{position:static;box-shadow:none}
+#mpan .browseTopB a,#mpan .browseRailLinksB a{color:var(--ink);text-decoration:none}
+#mpan .browseRailLinksB{gap:16px;padding-top:20px}
+#mpan .browseMainB{padding:16px 20px}
+.bmGrid{display:grid;grid-template-columns:1.24fr .85fr 1fr 1fr;gap:clamp(14px,2vw,36px);font-size:14px;line-height:1.38;overflow-wrap:anywhere}
+.bmGrid>div{min-width:0;padding-top:6px}
+.bmGrid section{margin:0 0 23px;padding:0}
+.bmGrid h3{font-size:17px;line-height:1.2;margin:0 0 10px;color:#b22c55;font-weight:750}
+.bmGrid section a{display:block;padding:4px 0}
+.bmGrid section a:hover,#mpan .browseRailLinksB a:hover,.bmGrid b a:hover{color:#ae254e;text-decoration:underline;text-underline-offset:3px}
+#mpan .bmPromo{background:linear-gradient(155deg,#fff4c1,#ffce24);border-radius:12px;padding:18px 14px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;gap:14px;color:#272012;min-height:370px}
+.bmPromo small{font-weight:750;letter-spacing:.6px;text-transform:uppercase}
+.bmPromo strong{font-size:clamp(17px,1.5vw,24px);line-height:1.12}
+.bmPromo img{width:100%;height:148px;object-fit:contain;background:white;border-radius:10px;padding:8px}
+.bmPromo b{background:#24221d;color:white;border-radius:9px;padding:10px;width:100%}
+.bmPromo:hover b{background:#ad224c}
+@media(max-width:1050px){.bmGrid{grid-template-columns:1.2fr .8fr 1fr}#mpan .bmPromo{grid-column:1/-1;min-height:0;flex-direction:row}.bmPromo img{width:78px;height:78px}.bmPromo small,.bmPromo strong{display:none}.bmPromo b{width:auto;flex:none}}
+@media(max-width:850px){.bmGrid{grid-template-columns:1fr 1fr}.bmGrid>div:first-child{grid-column:1/-1}.bmGrid section{margin-bottom:12px}}
+@media(max-width:640px){#mpan .browseRailB{grid-template-columns:1fr 1fr;max-height:30dvh;overflow:auto}#mpan .browseMainB{padding:12px}.bmGrid{font-size:13px}.bmGrid h3{font-size:15px}.bmGrid section a{padding:7px 0}#mpan .bmPromo{display:grid;grid-template-columns:76px 1fr}.bmPromo img{grid-row:span 2}.browseTopB strong{font-size:13px}}

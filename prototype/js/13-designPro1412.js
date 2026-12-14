@@ -1,0 +1,86 @@
+;(function designPro1412(){
+/* Дизайн-шар рівня великих маркетплейсів у стилі BELES (рожевий + жовтий), 14.12.2026 */
+const css=document.createElement('style');css.textContent=`
+:root{--cardB:#ecebe6;--softB:#f7f6f3}
+/* картки товарів */
+#app .pc{border:1px solid var(--cardB)!important;border-radius:16px!important;box-shadow:none!important;background:#fff;transition:transform .18s ease,box-shadow .18s ease,border-color .18s}
+#app .pc.incart{border-color:var(--pink)!important;box-shadow:0 0 0 1px var(--pink)!important}
+#app .pc .ph{background:var(--softB);border-radius:12px;overflow:hidden}
+#app .pc .ph img{object-fit:contain;mix-blend-mode:multiply}
+#app .pc .pr:has(s) b{color:var(--pink)}
+#app .pc .pr s{color:var(--ink3);font-size:13px}
+#app .pc .avail.in::before{background:#17914f}
+@media(min-width:1024px){
+ #app .pc:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(29,29,27,.12)!important;border-color:transparent!important;z-index:2}
+ #app .pc .nm{font-size:15px;line-height:20px;font-weight:600;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;min-height:60px}
+ #app .pc .fn{font-size:13px;line-height:18px;color:var(--ink2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+ #app .pc .pr b{font-size:22px;font-weight:800;letter-spacing:-.01em}
+ #app .pc .buy .btn{height:44px;border-radius:12px}
+ #app .pc .buy .qty{border-radius:12px}
+ /* заголовки секцій */
+ #app .sec .h2,#app .sech .h2,#app .brandHeading .h2{font-size:26px;line-height:32px;font-weight:800;letter-spacing:-.01em}
+ #app .sech a,#app .brandHeading>a{border:0!important;box-shadow:none!important;background:none!important;color:var(--pink)!important;font-weight:700}
+ /* шапка */
+ #hdr header.main .bar{gap:14px}
+ #hdr #srch .box{height:50px;border-radius:14px;box-shadow:inset 0 0 0 2px var(--pink)!important}
+ #hdr #srch .box .btn{height:40px;border-radius:10px;padding:0 22px}
+ #hdr header.main .bar>.ibtn.desk{width:auto;min-width:64px;height:54px;padding:4px 8px 0;display:inline-flex;flex-direction:column;justify-content:center;gap:2px;box-shadow:none;border-radius:12px;font-size:12px;font-weight:600;color:var(--ink2)}
+ #hdr header.main .bar>.ibtn.desk:hover{background:var(--surface);box-shadow:none}
+ #hdr header.main .bar>a.ibtn.desk::after{content:'Обране'}
+ #hdr header.main .bar>button.ibtn.desk::after{content:'Кабінет'}
+ #hdr header.main .bar>.ibtn.desk .dot{top:2px;right:10px}
+ #hdr nav.cats a{font-weight:600}
+ #hdr nav.cats a:hover{color:var(--pink)}
+ /* герой */
+ #app .hero .slide,#app .hero .bn{border-radius:20px!important;overflow:hidden}
+ /* картка товару: блок купівлі липне */
+ #app .pinfo{position:sticky;top:calc(var(--hdrD,90px) + 16px);align-self:start}
+}
+/* смуга переваг під банером */
+.perksB{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0 8px}
+.perksB a,.perksB div{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:16px;background:#fff;border:1px solid var(--cardB);color:inherit;text-decoration:none;min-width:0}
+.perksB a:hover{border-color:var(--pink)}
+.perksB .ic{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--pinkL);color:var(--pink)}
+.perksB .y .ic,.perksB .y.ic{background:var(--yellowL);color:#8a6a00}
+.perksB b{display:block;font-size:14px;line-height:18px}
+.perksB span.t{display:block;font-size:12.5px;line-height:16px;color:var(--ink2);margin-top:2px}
+.perksB .hl{background:linear-gradient(135deg,#fff6cc,#fde8ef);border-color:transparent}
+@media(max-width:1023px){.perksB{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.perksB{display:flex;overflow-x:auto;scrollbar-width:none;margin:12px -12px 4px;padding:0 12px!important;scroll-padding-inline:12px;gap:8px;scroll-snap-type:x mandatory}.perksB::-webkit-scrollbar{display:none}.perksB>*{flex:0 0 78%;scroll-snap-align:start;padding:10px 12px}.perksB .ic{width:38px;height:38px}}
+/* «Ви переглядали» */
+.viewedB .gridV{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.viewedB .v{display:grid;gap:8px;padding:10px;border:1px solid var(--cardB);border-radius:14px;background:#fff;color:inherit;text-decoration:none}
+.viewedB .v:hover{border-color:var(--pink)}
+.viewedB .v .im{aspect-ratio:1;background:var(--softB);border-radius:10px;display:grid;place-items:center;overflow:hidden}
+.viewedB .v img{max-width:100%;max-height:100%;object-fit:contain;mix-blend-mode:multiply}
+.viewedB .v .n{font-size:13px;line-height:17px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.viewedB .v b{font-size:15px}
+@media(max-width:1023px){.viewedB .gridV{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.viewedB .gridV{display:flex;overflow-x:auto;scrollbar-width:none;margin:0 -12px;padding:0 12px 6px;gap:8px}.viewedB .v{flex:0 0 36%}}
+/* підвал: способи оплати й доставки */
+.payRowB{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
+.payRowB span{height:28px;padding:0 10px;border-radius:6px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);font-size:12px;font-weight:700;display:inline-flex;align-items:center;color:#fff}
+`;document.head.appendChild(css);
+
+function perks(){const r=S.role,w=isW();
+ const it=(icn,b,t,href,cls)=>(href?'<a href="'+href+'"':'<div')+' class="'+(cls||'')+'"><span class="ic">'+ic(icn,22)+'</span><span><b>'+b+'</b><span class="t">'+t+'</span></span>'+(href?'</a>':'</div>');
+ if(w)return [kyivClient()?it('wh','Склад Київ','Усе в наявності, відвантаження зі складу Київ','#catalog/all'):it('wh','Склад '+S.wh+' + Київ','Ваш склад і додатковий склад Київ, доставка 1–2 тижні','#catalog/all'),
+  it('tag','Ціни з 1С у ₴ або $','Курс 1С: 1 $ = '+RATE.toFixed(2).replace('.',',')+' ₴',null,'y'),
+  it('upload','Швидке замовлення','Вставте артикули або завантажте Excel','#cab/quick'),
+  it('user','Ваш менеджер','Орест Ілясевич · +38 (099) 942-85-79','tel:+380999428579','hl')].join('');
+ if(r==='pending')return [it('clock','Заявку на гурт отримано','Менеджер підтвердить її в 1С','#pending','hl'),it('truck','Доставка Новою поштою','До підтвердження — роздрібні умови'),it('tag','Роздрібні ціни','Гуртові відкриються після підтвердження',null,'y'),it('heart','Відкладені товари','Збережуться після підтвердження','#cab/fav')].join('');
+ return [it('truck','Нова пошта 1–2 дні','Відділення, поштомат або кур’єр'),
+  it('tag','Оплата онлайн або при отриманні','Карткою на сайті чи накладеним платежем',null,'y'),
+  it('box','350 000+ товарів','Іграшки, творчість, транспорт, сезонне','#catalog/all'),
+  it('star','Стати гуртовим клієнтом','Гуртові ціни після підтвердження менеджером','#register','hl')].join('')}
+
+function viewed(){const list=P.filter(p=>visible(p)).filter((p,i)=>i%7===3).slice(0,6);return '<section class="sec viewedB"><div class="sech"><div class="h2">Ви переглядали</div><a href="#cab/viewed">Усі переглянуті ›</a></div><div class="gridV">'+list.map(p=>'<a class="v" href="#product/'+p.id+'"><span class="im"><img src="'+p.img+'" alt="" loading="lazy"></span><span class="n">'+p.name+'</span><b>'+money(unitPrice(p))+'</b></a>').join('')+'</div></section>'}
+
+function post(){const h=(location.hash||'#home').slice(1);const app=document.getElementById('app');if(!app)return;
+ if(/^home/.test(h)||h===''){const wrap=app.querySelector('.wrap');const hero=wrap&&wrap.querySelector(':scope>.hero');
+  if(wrap&&S.role!=='guest'&&!wrap.querySelector('.viewedB')){const news=wrap.querySelector(':scope>.homeNews');const t=document.createElement('div');t.innerHTML=viewed();const sec=t.firstElementChild;news?news.before(sec):wrap.appendChild(sec)}}
+}
+let raf=0;const sched=()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;post()})};
+['app','foot'].forEach(id=>{const el=document.getElementById(id);el&&new MutationObserver(sched).observe(el,{childList:true})});
+addEventListener('hashchange',()=>setTimeout(sched,80));setTimeout(sched,300);
+})();

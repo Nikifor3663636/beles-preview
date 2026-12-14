@@ -1,0 +1,6 @@
+
+.pc .fav{top:4px;right:4px;width:36px;height:36px;color:#25282c;background:transparent;box-shadow:none}
+.pc .fav:hover{background:#fff3f7}
+.pc .fav:focus-visible{outline:2px solid #cf2d60;outline-offset:1px}
+.pc .fav.on{color:#cf2d60}
+.pc .fav.on svg{fill:#cf2d60}

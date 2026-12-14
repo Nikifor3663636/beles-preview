@@ -1,0 +1,1 @@
+addEventListener('hashchange',()=>{if(location.hash==='#cart'&&innerWidth<=760)scrollTo({top:0,behavior:'instant'})})

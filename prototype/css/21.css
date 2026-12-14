@@ -1,0 +1,8 @@
+
+@media(max-width:760px){
+#hdr header.main .bar{display:flex!important;justify-content:center!important;flex-wrap:wrap!important;gap:6px 0!important;padding-block:6px 9px!important}
+#hdr header.main .bar>:not(.logo):not(.search){display:none!important}
+#hdr header.main .bar .logo{display:flex!important;align-items:center;justify-content:center;flex:0 0 100%!important;width:100%!important;max-width:none!important;height:auto!important;padding:0!important;margin:0!important}
+#hdr header.main .bar .logo img{width:clamp(134px,38vw,164px)!important;max-width:100%!important;height:auto!important;max-height:none!important;object-fit:contain}
+#hdr header.main .bar #srch{flex:0 0 100%!important;margin:0!important}
+}

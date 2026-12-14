@@ -1,0 +1,27 @@
+
+@media(max-width:760px){
+body #app .mobileStockB{height:auto!important;min-height:44px;display:flex;align-items:center;overflow:visible;padding:0 12px!important}
+body #app .mobileStockB select{width:100%;max-width:100%;height:44px!important;line-height:normal!important;padding:0 12px!important;appearance:auto;white-space:nowrap;overflow:visible}
+body #app .mobileTiles{display:grid!important;grid-template-columns:1fr 1fr 1.35fr!important;gap:6px!important;margin:0!important;padding:0!important;overflow:visible}
+body #app .mobileTiles a:first-child{display:none!important}
+body #app .mobileTiles a:not(:first-child){display:flex!important;justify-content:center;min-width:0;padding:0 2px!important;font-size:clamp(11px,3.1vw,14px)!important;gap:4px!important;white-space:nowrap;font-weight:650}
+body #app .hero{margin-top:12px!important}
+body #hdr .topbar .wrap{padding-inline:16px;height:32px}
+body #hdr header.main .bar .logo img{width:136px!important}
+body #hdr #srch .box input{font-size:16px}
+
+body,body #hdr .topbar,body #hdr .topbar .wrap{background:white!important;color:#272425!important}
+body #hdr .topbar .mobileDebt{color:#46403a!important;font-size:12px;font-weight:600}
+body #hdr .topbar .cur{background:#f2f1ed!important;border-radius:10px}
+body #hdr .topbar .cur button{color:#272421!important}
+body #hdr header.main .bar{padding-block:3px 0!important;row-gap:10px!important}
+body #hdr header.main{border:0!important;box-shadow:none!important}
+body #hdr #srch .box{background:#f4f4f4!important;border-radius:24px!important;height:46px}
+body #app .mobileStockB{justify-content:center}
+body #app .mobileStockB select{background:transparent;border:none;width:auto!important;color:#373531;text-align:center;padding:0!important}
+body #app .mobileTiles a:not(:first-child){height:42px;border:0;border-radius:12px;background:#f5f4f2}
+body #app .mobileTiles a:nth-child(2){background:#eef8f1;color:#206342}
+body #app .mobileTiles a:nth-child(3){background:#fff3c6;color:#694700}
+body #app .mobileTiles a span{background:transparent!important;color:inherit!important;width:18px!important}
+body #app .mobileTiles a svg{stroke:currentColor}
+}

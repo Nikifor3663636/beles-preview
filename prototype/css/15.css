@@ -1,0 +1,12 @@
+
+.kpis.summaryPair{grid-template-columns:repeat(2,minmax(0,1fr))}
+.balanceTotal{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;border:1px solid var(--line);border-radius:16px;background:white;padding:clamp(16px,3vw,32px)}
+.balanceTotal strong{display:block;margin:8px 0;font-size:clamp(26px,4vw,36px);line-height:1.2}
+#viewPrefsForm{display:grid;gap:5px;max-height:76dvh;overflow:auto;padding:2px}
+#viewPrefsForm h3{margin:14px 0 2px;font-size:16px}
+#viewPrefsForm .prefLine{display:flex;align-items:center;gap:12px;min-height:44px;border-bottom:1px solid var(--line);cursor:pointer}
+#viewPrefsForm input{accent-color:var(--pink);width:20px;height:20px;flex:none}
+#viewPrefsForm .row{justify-content:flex-end;flex-wrap:wrap;margin-top:10px}
+body:has(#viewPrefsForm) #demobar{display:none}
+#balT{overflow-x:auto}
+@media(max-width:680px){.kpis.summaryPair{grid-template-columns:1fr}.balanceTotal button{width:100%}#per{max-width:100%;overflow:auto}}

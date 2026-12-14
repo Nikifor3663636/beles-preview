@@ -1,0 +1,17 @@
+
+@media(max-width:760px){
+body{--dockGap:calc(74px + env(safe-area-inset-bottom,0px))}
+body #tabbarB{left:max(8px,env(safe-area-inset-left));right:max(8px,env(safe-area-inset-right));bottom:calc(8px + env(safe-area-inset-bottom,0px));max-width:520px;margin:auto;padding:3px 5px;border:1px solid #221e1812;border-radius:34px;background:white;box-shadow:0 3px 18px #30251920,0 1px 4px #30251910;z-index:65}
+body #tabbarB [data-r]{height:50px;min-width:0;gap:4px;color:#242421;font-size:clamp(10px,2.8vw,12px);font-weight:550;line-height:1.1;touch-action:manipulation;border-radius:24px}
+body #tabbarB [data-r]:active{background:#fff1f5}
+body #tabbarB [data-r]:focus-visible{outline:2px solid var(--pink)}
+body #tabbarB svg{width:22px;height:22px}
+body #tabbarB .on{color:#d42660;font-weight:750}
+#tabbarB .on:is([data-r="home"],[data-r="cab/fav"]) svg{fill:currentColor}
+#tabbarB .on .door{stroke:white}
+body #tabbarB i{top:0;left:calc(50% + 6px);border:1px solid white;line-height:16px;font-size:10px;padding-inline:4px}
+body.tabbarOnB{padding-bottom:var(--dockGap)!important}
+body.tabbarOnB:is(:has(.mobileTotal),:has(.pdp)){padding-bottom:calc(var(--dockGap) + 80px)!important}
+body.tabbarOnB #app .mobileTotal,body.tabbarOnB #app .pinfo .buy{bottom:var(--dockGap)!important;padding-bottom:9px!important}
+body:has(.drawer.on) #tabbarB,body:has(.modal.on) #tabbarB,body:has(input:focus,textarea:focus) #tabbarB{display:none!important}
+}

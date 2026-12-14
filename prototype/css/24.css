@@ -1,0 +1,14 @@
+
+@media(max-width:760px){
+body #app .selectionRail .pc .ph{position:relative;aspect-ratio:auto!important}
+body #app .selectionRail .pc .ph img{position:absolute!important;inset:0!important;padding:28px 4px 4px!important;width:100%!important;height:100%!important;object-fit:contain!important;transform:none!important}
+body #app .selectionRail .pc .nm{max-height:none!important;display:block!important;overflow:visible!important}
+body #app .selectionRail .pc .mid{align-self:stretch!important}
+body #app .cart .cl .qty button{min-width:0!important}
+body #app .cart .cl .qty{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr)!important}
+body #app .cart .cl .qty input{width:100%!important}
+body #app .cart .cl .qty button svg{flex-shrink:0}
+body:has(#app .cart) #hdr{position:relative!important;top:0!important}
+body #app .cart .blk .bh{flex-wrap:wrap}
+body #app .cart .blk .bh .sp{min-width:110px}
+}
