@@ -1,0 +1,59 @@
+{
+  "widths": {"desktop": 1440, "mobile": 390},
+  "roles": {
+    "guest": "Гість",
+    "retail": "Роздріб",
+    "pending": "Гурт · очікує",
+    "wholesale": "Гурт",
+    "manager": "Менеджер"
+  },
+  "screens": [
+    ["guest", "home", "Головна"],
+    ["guest", "catalog/all", "Каталог · усі товари"],
+    ["guest", "dept/0", "Каталог · категорія"],
+    ["guest", "search/лялька", "Пошук"],
+    ["guest", "product/1", "Картка товару"],
+    ["guest", "cart", "Кошик"],
+    ["guest", "login", "Вхід"],
+    ["guest", "register", "Реєстрація"],
+    ["guest", "contacts", "Контакти"],
+    ["guest", "news", "Новини"],
+
+    ["retail", "home", "Головна"],
+    ["retail", "catalog/all", "Каталог"],
+    ["retail", "product/1", "Картка товару"],
+    ["retail", "cart", "Кошик"],
+    ["retail", "checkout", "Оформлення"],
+    ["retail", "done", "Підтвердження"],
+    ["retail", "cab/overview", "Кабінет · огляд"],
+    ["retail", "cab/orders", "Мої замовлення"],
+    ["retail", "cab/fav", "Відкладені"],
+    ["retail", "cab/profile", "Персональні дані"],
+
+    ["pending", "home", "Головна"],
+    ["pending", "pending", "Очікування підтвердження"],
+    ["pending", "product/1", "Картка товару"],
+    ["pending", "cab/overview", "Кабінет · огляд"],
+
+    ["wholesale", "home", "Головна"],
+    ["wholesale", "catalog/all", "Каталог"],
+    ["wholesale", "dept/0", "Каталог · категорія"],
+    ["wholesale", "product/1", "Картка товару"],
+    ["wholesale", "cart", "Кошик"],
+    ["wholesale", "checkout", "Оформлення"],
+    ["wholesale", "done", "Підтвердження"],
+    ["wholesale", "cab/overview", "Кабінет · огляд"],
+    ["wholesale", "cab/orders", "Мої замовлення"],
+    ["wholesale", "cab/order", "Деталі замовлення"],
+    ["wholesale", "cab/balance", "Взаєморозрахунки"],
+    ["wholesale", "cab/quick", "Швидке замовлення"],
+    ["wholesale", "cab/often", "Я часто замовляю"],
+    ["wholesale", "cab/bonus", "Мої бонуси"],
+    ["wholesale", "cab/feeds", "Експорт для Prom"],
+    ["wholesale", "cab/viewed", "Переглянуті"],
+    ["wholesale", "cab/profile", "Персональні дані"],
+    ["wholesale", "network", "Мережа"],
+
+    ["manager", "manager", "Кабінет менеджера"]
+  ]
+}

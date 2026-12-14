@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BELES · екрани для Figma</title>
+<link rel="preload" href="assets/fonts/opensans.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Open Sans";font-weight:300 800;src:url(assets/fonts/opensans.woff2) format("woff2");font-display:swap}
+:root{--pink:#e94275;--pinkL:#fde8ef;--yellow:#ffcc03;--ink:#1d1d1b;--ink2:#4f4f55;--ink3:#86868c;--line:#e5e5e1}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 "Open Sans",system-ui,sans-serif;color:var(--ink);background:#f6f5f2}
+.wrap{max-width:1180px;margin:0 auto;padding:32px 20px 64px}
+h1{font-size:32px;line-height:1.2;margin:0 0 8px}
+.lead{color:var(--ink2);max-width:760px;margin:0 0 24px}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-bottom:28px}
+.how div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}
+.how b{display:block;margin-bottom:4px}
+.how code{background:var(--pinkL);color:#a3123f;padding:1px 6px;border-radius:6px;font-size:13px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
+.tools button{height:36px;padding:0 14px;border-radius:18px;border:0;background:#fff;box-shadow:inset 0 0 0 1px var(--line);font:inherit;font-weight:600;cursor:pointer}
+.tools button.on{background:var(--ink);color:#fff;box-shadow:none}
+.tools .sp{flex:1}
+section{margin-bottom:28px}
+h2{font-size:20px;margin:0 0 12px;display:flex;align-items:center;gap:10px}
+h2 small{font-size:13px;font-weight:600;color:var(--ink3)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.it{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;gap:8px}
+.it .t{font-weight:700}
+.it .r{font-size:12px;color:var(--ink3);word-break:break-all}
+.it .a{display:flex;gap:6px;flex-wrap:wrap}
+.it a,.it button{font:inherit;font-size:13px;font-weight:600;height:30px;padding:0 10px;border-radius:8px;display:inline-flex;align-items:center;text-decoration:none;border:0;cursor:pointer}
+.it a.o{background:var(--yellow);color:var(--ink)}
+.it a.i{background:var(--pinkL);color:#a3123f}
+.it button{background:#f1f0ec;color:var(--ink2)}
+.it button.ok{background:#e3f4ea;color:#17914f}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>BELES — екрани для макетів Figma</h1>
+<p class="lead">Усі екрани прототипу за ролями: гість, роздріб, гурт (очікує), гурт і менеджер. Кожне посилання відкриває екран у чистому режимі для Figma: без демо-панелі, тостів і анімацій, усі зображення завантажуються одразу.</p>
+<div class="how">
+ <div><b>1. Редаговані шари</b>У Figma встановіть плагін <code>html.to.design</code>, натисніть «Копіювати URL» біля екрана, вставте посилання в плагін і виберіть ширину: <code>1440</code> для десктопу або <code>390</code> для мобільного.</div>
+ <div><b>2. Готові зображення</b>Повносторінкові знімки лежать у папці <code>figma/desktop</code> і <code>figma/mobile</code>. Перетягніть їх у Figma, кожен стане окремим фреймом.</div>
+ <div><b>3. Свій стан</b>Параметри посилання: <code>?figma=1</code>, <code>role=guest|retail|pending|wholesale|manager</code>, <code>lang=UA|RU</code>, а екран задається після <code>#</code>.</div>
+</div>
+<div class="tools" id="tools"><span>Знімок:</span><button data-v="desktop" class="on">Десктоп 1440</button><button data-v="mobile">Мобільний 390</button><span class="sp"></span><span id="total"></span></div>
+<div id="list"></div>
+</div>
+<script>
+(async()=>{
+ const cfg=await fetch('figma/screens.json').then(r=>r.json());
+ let view='desktop';
+ const base=location.href.replace(/figma\.html.*$/,'');
+ const slug=(role,hash)=>role+'-'+hash.replace(/[^a-z0-9]+/gi,'-').replace(/-+$/,'');
+ const url=(role,hash)=>base+'index.html?figma=1&role='+role+'#'+hash;
+ const draw=()=>{
+  const by={};cfg.screens.forEach(s=>(by[s[0]]=by[s[0]]||[]).push(s));
+  document.getElementById('total').textContent=cfg.screens.length+' екранів × 2 ширини';
+  document.getElementById('list').innerHTML=Object.keys(cfg.roles).filter(r=>by[r]).map(r=>'<section><h2>'+cfg.roles[r]+' <small>'+by[r].length+'</small></h2><div class="grid">'+by[r].map(([role,hash,name])=>{
+   const u=url(role,hash),img='figma/'+view+'/'+slug(role,hash)+'.jpg';
+   return '<div class="it"><span class="t">'+name+'</span><span class="r">#'+hash+'</span><span class="a"><a class="o" href="'+u+'" target="_blank" rel="noopener">Відкрити</a><button type="button" data-u="'+u+'">Копіювати URL</button><a class="i" href="'+img+'" target="_blank" rel="noopener">Знімок</a></span></div>'}).join('')+'</div></section>').join('');
+ };
+ document.getElementById('tools').onclick=e=>{const b=e.target.closest('button');if(!b)return;view=b.dataset.v;document.querySelectorAll('#tools button').forEach(x=>x.classList.toggle('on',x===b));draw()};
+ document.getElementById('list').onclick=async e=>{const b=e.target.closest('button[data-u]');if(!b)return;try{await navigator.clipboard.writeText(b.dataset.u);b.textContent='Скопійовано';b.classList.add('ok');setTimeout(()=>{b.textContent='Копіювати URL';b.classList.remove('ok')},1500)}catch(err){prompt('URL',b.dataset.u)}};
+ draw();
+})();
+</script>
+</body>
+</html>

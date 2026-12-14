@@ -79,8 +79,8 @@ function post(){if(busy)return;busy=true;try{
  const wrap=app&&app.querySelector('.wrap.homePage, .wrap');
  if(/^home/.test(h)&&wrap){const cats=wrap.querySelector(':scope>.openCategoriesB'),brands=wrap.querySelector(':scope>.brandStrip');
   if(w&&!wrap.dataset.reB){wrap.dataset.reB=1;const news=wrap.querySelector(':scope>.homeNews');[cats,brands].forEach(x=>{if(x){news?news.before(x):wrap.appendChild(x)}})}}
- // ярлик TOP замість «Хіт» (FR-02.3)
- app&&app.querySelectorAll('.badge, .productBadgeB, .productBadgeB *').forEach(b=>{if(!b.children.length&&b.textContent.trim()==='Хіт')b.textContent='TOP'});
+ // ярлик TOP замість «Хіт» (FR-02.3); при розкритті — «Хіт»
+ app&&app.querySelectorAll('.badge, .productBadgeB, .productBadgeB *').forEach(b=>{if(!b.children.length&&b.textContent.trim()==='Хіт'&&!b.classList.contains('productBadgeLabelB'))b.textContent='TOP'});
  // сортування «За популярністю»
  const dd=document.getElementById('sortdd');
  if(dd&&!dd.querySelector('.popB')){const m=dd.querySelector('.menu');if(m){const b=document.createElement('button');b.className='popB'+(S.sort==='pop'?' on':'');b.textContent='За популярністю';b.onclick=()=>{S.sort='pop';render()};m.prepend(b)}

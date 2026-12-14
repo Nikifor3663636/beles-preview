@@ -9,7 +9,7 @@ const photo=r=>demo.get(r[0])?.img||storePic(r);
 const dest=r=>demo.has(r[0])?'#product/'+demo.get(r[0]).id:'https://beles.com.ua/ua/'+r[2];
 const opt=(v,l)=>'<option value="'+esc(v)+'">'+esc(l)+'</option>';
 const brandCard=b=>'<a class="storeBrand" href="#brand/'+enc(b)+'"><img decoding="async" loading="lazy" src="'+logos[b]+'" alt="">'+esc(b)+'</a>';
-const previous=route;const nativeCatalog=catalog;
+window.storeApiB={list,indexed,demo,photo,dest,norm,esc,keys,tree,brands};const previous=route;const nativeCatalog=catalog;
 document.addEventListener('error',ev=>{const img=ev.target;if(img.tagName!=='IMG'||!img.closest('.extItem,.st,.it')||img.dataset.tried)return;img.dataset.tried='yes';img.src='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="250" height="190"><rect width="250" height="190" rx="16" fill="#f7f6f4"/><text x="125" y="100" text-anchor="middle" font-family="Arial" font-size="16" fill="#716d68">Фото на сайті BELES</text></svg>')},true);
 route=keep=>{
  let [key,a='',v='']=location.hash.slice(1).split('/').map(t=>{try{return decodeURIComponent(t)}catch{return t}});

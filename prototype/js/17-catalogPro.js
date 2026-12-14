@@ -1,0 +1,229 @@
+;(function catalogPro1412(){
+/* Повноцінний каталог: категорії, бренди, сортування, активні фільтри, «Показати ще», мобільна шторка фільтрів */
+const A=window.storeApiB;if(!A||typeof route!=='function')return;
+const {list,indexed,demo,photo,dest,norm,esc,keys,tree,brands}=A;
+const enc=encodeURIComponent,phone=()=>matchMedia('(max-width:760px)').matches;
+const brandSet=new Set(brands),PAGE=24;
+const plural=n=>{const a=n%10,b=n%100;return a===1&&b!==11?'товар':a>=2&&a<=4&&(b<10||b>=20)?'товари':'товарів'};
+const fmt=n=>n.toLocaleString('uk-UA');
+const brandOf=r=>{for(const t of r[5])if(brandSet.has(t))return t;return demo.get(r[0])?.brand||''};
+/* кількість товарів у кожній категорії — один прохід */
+const groupCount=new Array(tree.length).fill(0);
+list.forEach(r=>r[4].forEach(g=>{if(g<groupCount.length)groupCount[g]++}));
+
+const css=document.createElement('style');css.id='catalogProCss';css.textContent=`
+#catProB{padding-top:18px;padding-bottom:40px}
+#catProB .crB{display:flex;flex-wrap:wrap;gap:6px;font-size:13px;color:var(--ink3);margin-bottom:10px}
+#catProB .crB a{color:var(--ink2);text-decoration:none}#catProB .crB a:hover{color:var(--pink)}
+#catProB .hdB{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+#catProB .hdB h1{margin:0;font-size:clamp(24px,3vw,34px);line-height:1.15}
+#catProB .hdB .cnt{color:var(--ink3);font-size:15px}
+#catProB .chipsB{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 0 14px;margin-bottom:4px}
+#catProB .chipsB::-webkit-scrollbar{display:none}
+#catProB .chipsB a{flex:none;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:18px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);font-size:14px;font-weight:600;color:var(--ink);text-decoration:none;white-space:nowrap;transition:.15s}
+#catProB .chipsB a small{font-weight:500;color:var(--ink3);font-size:12px}
+#catProB .chipsB a:hover{box-shadow:inset 0 0 0 1px var(--pink);color:var(--pink)}
+#catProB .chipsB a.on{background:var(--ink);color:#fff;box-shadow:none}#catProB .chipsB a.on small{color:#cfcdc7}
+#catProB .cpB{display:grid;grid-template-columns:272px minmax(0,1fr);gap:28px;align-items:start}
+#catProB .cfB{position:sticky;top:96px;max-height:calc(100vh - 110px);overflow:auto;scrollbar-width:thin;background:#fff;border:1px solid var(--line);border-radius:16px;padding:6px 0}
+#catProB .cfB .shH,#catProB .cfB .shF{display:none}
+#catProB .fsB{padding:14px 18px;border-bottom:1px solid var(--line)}#catProB .fsB:last-of-type{border-bottom:0}
+#catProB .fsB h4{margin:0 0 10px;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink);font-weight:800}
+#catProB .catL{display:grid;gap:1px;margin:0 -8px}
+#catProB .catL a{display:flex;justify-content:space-between;gap:8px;padding:7px 8px;border-radius:8px;font-size:14px;line-height:18px;color:var(--ink2);text-decoration:none}
+#catProB .catL a small{color:var(--ink3);font-size:12px;flex:none}
+#catProB .catL a:hover{background:var(--softB,#f7f6f3);color:var(--ink)}
+#catProB .catL a.on{color:var(--pink);font-weight:700;background:var(--pinkL)}
+#catProB .catL .subL{display:grid;gap:1px;margin:2px 0 6px 12px;padding-left:8px;border-left:2px solid var(--pinkL)}
+#catProB .catL .subL a{font-size:13px;padding:5px 8px}
+#catProB .bq{width:100%;height:38px;border:1px solid var(--line);border-radius:10px;padding:0 12px;font:inherit;font-size:14px;margin-bottom:8px;background:#fff}
+#catProB .bq:focus{outline:0;border-color:var(--pink)}
+#catProB .chk{display:flex;align-items:center;gap:10px;padding:6px 0;font-size:14px;cursor:pointer;color:var(--ink2)}
+#catProB .chk input{width:18px;height:18px;accent-color:var(--pink);flex:none;margin:0}
+#catProB .chk span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#catProB .chk small{color:var(--ink3);font-size:12px}
+#catProB .chk.zero{opacity:.45}
+#catProB .moreBr{color:var(--pink);font-weight:600;font-size:14px;padding:6px 0}
+#catProB .rst{width:calc(100% - 36px);margin:12px 18px 8px;height:40px;border-radius:10px;box-shadow:inset 0 0 0 1px var(--line);font-weight:600;font-size:14px;color:var(--ink2)}
+#catProB .rst:hover{box-shadow:inset 0 0 0 1px var(--pink);color:var(--pink)}
+#catProB .ctB{display:flex;gap:10px;align-items:center;margin-bottom:12px}
+#catProB .ctB .sq{flex:1;position:relative;min-width:0}
+#catProB .ctB .sq svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--ink3)}
+#catProB .ctB input{width:100%;height:44px;border:1px solid var(--line);border-radius:12px;padding:0 14px 0 40px;font:inherit;font-size:15px;background:#fff}
+#catProB .ctB input:focus{outline:0;border-color:var(--pink)}
+#catProB .ctB select{height:44px;border:1px solid var(--line);border-radius:12px;padding:0 36px 0 14px;font:inherit;font-size:14px;font-weight:600;background:#fff;cursor:pointer;max-width:220px}
+#catProB .ctB .fb{display:none;height:44px;padding:0 14px;border-radius:12px;background:var(--ink);color:#fff;font-weight:700;font-size:14px;align-items:center;gap:8px;flex:none}
+#catProB .ctB .fb i{font-style:normal;background:var(--pink);border-radius:9px;min-width:18px;height:18px;line-height:18px;font-size:11px;text-align:center;padding:0 5px}
+#catProB .actB{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}#catProB .actB:empty{display:none}
+#catProB .actB button{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 10px;border-radius:15px;background:var(--pinkL);color:var(--pinkD);font-size:13px;font-weight:600}
+#catProB .actB button b{font-size:15px;line-height:1}
+#catProB .actB .clrA{background:none;color:var(--ink3);text-decoration:underline}
+#catProB .storeGrid{margin-top:0;grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+#catProB .extItem{position:relative;transition:transform .18s,box-shadow .18s,border-color .18s;text-decoration:none;color:inherit}
+#catProB .extItem:hover{transform:translateY(-2px);box-shadow:0 10px 24px -14px rgba(29,29,27,.3)}
+#catProB .extItem span.im,#catProB .extItem span.br{margin:0;padding:0;background:none;text-align:left;border-radius:0;font-size:inherit;color:inherit}
+#catProB .extItem span.im{display:grid;border-radius:10px!important;place-items:center;aspect-ratio:1.15;background:#fff;border-radius:10px;overflow:hidden}
+#catProB .extItem .im img{width:100%;height:100%;object-fit:contain;aspect-ratio:auto}
+#catProB .extItem span.br{font-size:11px;letter-spacing:.04em;text-transform:uppercase;font-weight:700;color:var(--ink3);margin-top:2px}
+#catProB .extItem b{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-weight:600;font-size:14px;line-height:19px}
+#catProB .extItem span.go{margin-top:auto;text-align:center;background:var(--pinkL);color:var(--pinkD);font-weight:700;font-size:13px;padding:10px 4px;border-radius:10px}
+#catProB .extItem:hover .go{background:var(--pink);color:#fff}
+#catProB .moreB{display:grid;justify-items:center;gap:10px;margin-top:24px}
+#catProB .moreB .bar{width:220px;height:4px;border-radius:2px;background:var(--line);overflow:hidden}
+#catProB .moreB .bar i{display:block;height:100%;background:var(--pink)}
+#catProB .moreB small{color:var(--ink3);font-size:13px}
+#catProB .moreB button{height:46px;padding:0 28px;border-radius:12px;background:var(--yellow);font-weight:700;font-size:15px}
+#catProB .moreB button:hover{background:var(--yellowD)}
+#catProB .emptyB{grid-column:1/-1;text-align:center;padding:48px 16px;border:1px dashed var(--lineS);border-radius:16px;color:var(--ink2)}
+#catProB .emptyB b{display:block;font-size:18px;color:var(--ink);margin-bottom:6px}
+#catProB .emptyB button{margin-top:14px;height:40px;padding:0 18px;border-radius:10px;background:var(--yellow);font-weight:700}
+@media(max-width:1023px){#catProB .cpB{grid-template-columns:232px minmax(0,1fr);gap:18px}}
+@media(max-width:760px){
+ #catProB{padding-top:10px}
+ #catProB .crB{display:none}
+ #catProB .hdB{margin-bottom:10px}
+ #catProB .chipsB{margin:0 -12px;padding:2px 12px 12px}
+ #catProB .cpB{display:block}
+ #catProB .ctB{position:sticky;top:0;z-index:30;background:#fff;margin:0 -12px 10px;padding:8px 12px;box-shadow:0 1px 0 var(--line)}
+ #catProB .ctB .fb{display:inline-flex}
+ #catProB .ctB select{max-width:44%;padding:0 26px 0 10px;font-size:13px}
+ #catProB .ctB .sq{display:none}
+ #catProB .cfB{position:fixed;inset:auto 0 0 0;top:auto;z-index:300;max-height:86vh;border-radius:20px 20px 0 0;border:0;padding:0;transform:translateY(105%);visibility:hidden;transition:transform .25s ease,visibility .25s;box-shadow:0 -10px 40px rgba(0,0,0,.2);display:flex;flex-direction:column;overflow:hidden}
+ #catProB .cfB .shH{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--line);font-weight:800;font-size:17px;flex:none}
+ #catProB .cfB .shH button{width:36px;height:36px;border-radius:50%;background:var(--surface);font-size:20px;line-height:1}
+ #catProB .cfB .shB{overflow:auto;flex:1;overscroll-behavior:contain}
+ #catProB .cfB .sqM{padding:14px 18px 0}
+ #catProB .cfB .shF{display:flex;gap:8px;padding:12px 18px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line);flex:none;background:#fff}
+ #catProB .cfB .shF button{flex:1;height:48px;border-radius:12px;font-weight:700;font-size:15px}
+ #catProB .cfB .shF .ok{background:var(--pink);color:#fff;flex:2}
+ #catProB .cfB .shF .rs{box-shadow:inset 0 0 0 1px var(--line)}
+ #catProB .cfB .rst{display:none}
+ body.catSheetB #catProB .cfB{transform:none;visibility:visible}
+ body.catSheetB::after{content:"";position:fixed;inset:0;background:rgba(29,29,27,.45);z-index:299}
+ body.catSheetB{overflow:hidden}
+ #catProB .storeGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ #catProB .extItem{padding:8px;gap:6px}
+ #catProB .extItem b{font-size:13px;line-height:17px}
+}
+@media(min-width:761px){#catProB .cfB .sqM{display:none}}
+/* популярні категорії на мобільному: сітка 3×2 замість обрізаної стрічки кружечків */
+@media(max-width:760px){
+ html body #app .photoCategories{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;overflow:visible!important;margin:0!important;padding:0!important}
+ html body #app .photoCategories .tile{width:auto!important;display:flex!important;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px!important;padding:8px 6px 10px!important;border-radius:16px!important;background:#fff6d7!important;min-height:0!important;text-align:center}
+ html body #app .photoCategories .tile:nth-child(3n+2){background:#fceaf1!important}
+ html body #app .photoCategories .tile:nth-child(3n){background:#eaf5fb!important}
+ html body #app .photoCategories .tile>img{width:100%!important;height:auto!important;aspect-ratio:1;border-radius:12px!important;border:0!important;background:#fff!important;padding:6px!important;object-fit:contain}
+ html body #app .photoCategories .tile b{font-size:12px!important;line-height:15px!important;font-weight:700!important;min-height:30px;display:flex;align-items:center;justify-content:center;overflow-wrap:anywhere}
+}`;
+document.head.appendChild(css);
+
+let st={ctx:'',brands:new Set(),sort:'rec',priced:false,q:'',shown:PAGE,bq:'',allBr:false};
+const prev=route;
+route=keep=>{
+ let [key,a='',v='']=location.hash.slice(1).split('/').map(t=>{try{return decodeURIComponent(t)}catch{return t}});
+ let group,sub='';
+ if(key==='dept'){group=+a;if(!(group>=0&&group<tree.length))group=undefined;sub=v}
+ else if(key==='catalog'&&(a==='all'||keys[a]!==undefined)){group=a==='all'?undefined:keys[a];sub=v}
+ else if(key==='brand'||key==='search'||key==='inventory'){}
+ else return prev(keep);
+ if(typeof clearInterval==='function'&&typeof slideT!=='undefined')clearInterval(slideT);
+ try{closeModal();closeDrawer();toggleMega(false)}catch(e){}
+ document.body.classList.remove('catSheetB');
+ const ctx=location.hash;
+ if(st.ctx!==ctx){
+  st={ctx,brands:new Set(),sort:st.sort,priced:false,q:'',shown:PAGE,bq:'',allBr:false};
+  if(key==='brand'){const b=brands.find(x=>norm(x)===norm(a));if(b)st.brands.add(b);else st.q=a}
+  if(key==='search')st.q=a;
+ }
+ render(key,a,group,sub);
+ if(!keep)scrollTo(0,0);
+};
+
+function render(key,a,group,sub){
+ const host=document.getElementById('app');
+ const gName=group!==undefined?tree[group][0]:'';
+ const title=key==='search'?'Пошук: «'+st.q+'»':key==='brand'&&st.brands.size?[...st.brands][0]:sub||gName||'Усі товари';
+ const subs=group!==undefined?tree[group][1]:[];
+ /* підрахунок підкатегорій у межах категорії */
+ let subCount={};if(subs.length){const ss=new Set(subs);list.forEach(r=>{if(r[4].includes(group))r[5].forEach(t=>{if(ss.has(t))subCount[t]=(subCount[t]||0)+1})})}
+ const crumbs='<nav class="crB" aria-label="Навігація"><a href="#home">Головна</a>›<a href="#catalog/all">Каталог</a>'+(gName?'›<a href="#dept/'+group+'">'+esc(gName)+'</a>':'')+(sub?'›<span>'+esc(sub)+'</span>':'')+'</nav>';
+ const chips=subs.length
+  ?'<a href="#dept/'+group+'" class="'+(!sub?'on':'')+'">Усі <small>'+fmt(groupCount[group])+'</small></a>'+subs.filter(s=>subCount[s]).map(s=>'<a href="#dept/'+group+'/'+enc(s)+'" class="'+(s===sub?'on':'')+'">'+esc(s)+' <small>'+fmt(subCount[s])+'</small></a>').join('')
+  :tree.map(([n],i)=>groupCount[i]?'<a href="#dept/'+i+'" class="'+(i===group?'on':'')+'">'+esc(n)+' <small>'+fmt(groupCount[i])+'</small></a>':'').join('');
+ const catList=tree.map(([n,ss],i)=>{if(!groupCount[i])return '';const on=i===group;
+  return '<a href="#dept/'+i+'" class="'+(on&&!sub?'on':'')+'"><span>'+esc(n)+'</span><small>'+fmt(groupCount[i])+'</small></a>'
+   +(on&&ss.length?'<div class="subL">'+ss.filter(s=>subCount[s]).map(s=>'<a href="#dept/'+i+'/'+enc(s)+'" class="'+(s===sub?'on':'')+'"><span>'+esc(s)+'</span><small>'+fmt(subCount[s])+'</small></a>').join('')+'</div>':'')}).join('');
+ host.innerHTML='<div class="wrap" id="catProB">'+crumbs
+  +'<div class="hdB"><h1>'+esc(title)+'</h1><span class="cnt" id="resultCount"></span></div>'
+  +(chips?'<div class="chipsB">'+chips+'</div>':'')
+  +'<div class="cpB"><aside class="cfB" aria-label="Фільтри"><div class="shH">Фільтри<button type="button" data-act="close" aria-label="Закрити">×</button></div><div class="shB">'
+   +'<div class="sqM"><input class="bq" data-act="q" type="search" placeholder="Назва або ID товару" value="'+esc(st.q)+'"></div>'
+   +'<div class="fsB"><h4>Категорії</h4><div class="catL"><a href="#catalog/all" class="'+(group===undefined&&key!=='brand'&&key!=='search'?'on':'')+'"><span>Усі товари</span><small>'+fmt(list.length)+'</small></a>'+catList+'</div></div>'
+   +'<div class="fsB"><h4>Бренди</h4><input class="bq" data-act="bq" type="search" placeholder="Пошук бренду" value="'+esc(st.bq)+'"><div id="brListB"></div></div>'
+   +'<div class="fsB"><h4>Ціни</h4><label class="chk"><input type="checkbox" data-act="priced" '+(st.priced?'checked':'')+'><span>Лише з цінами в прототипі</span></label></div>'
+   +'<button type="button" class="rst" data-act="reset">Скинути фільтри</button></div>'
+   +'<div class="shF"><button type="button" class="rs" data-act="reset">Скинути</button><button type="button" class="ok" data-act="close" id="sheetOkB">Показати</button></div></aside>'
+  +'<section class="cmB"><div class="ctB"><button type="button" class="fb" data-act="open">'+ic('filter',18)+'Фільтри<i id="fCntB" hidden></i></button><label class="sq">'+ic('search',18)+'<input data-act="q" type="search" placeholder="Пошук у каталозі: назва або ID" value="'+esc(st.q)+'" aria-label="Пошук у каталозі"></label>'
+   +'<select data-act="sort" aria-label="Сортування">'+[['rec','Рекомендовані'],['new','Спершу нові'],['priced','Спершу з цінами'],['az','Назва А → Я'],['za','Назва Я → А']].map(([k,l])=>'<option value="'+k+'"'+(st.sort===k?' selected':'')+'>'+l+'</option>').join('')+'</select></div>'
+   +'<div class="actB" id="actB"></div><div class="storeGrid" id="gridB"></div><div class="moreB" id="moreB"></div></section></div></div>';
+ const root=host.querySelector('#catProB');
+ const base=[];for(let i=0;i<list.length;i++){const r=list[i];if(group!==undefined&&!r[4].includes(group))continue;if(sub&&!r[5].includes(sub))continue;base.push(i)}
+ let qT=0;
+ const paint=()=>{
+  const f=norm(st.q);
+  const pre=base.filter(i=>(!f||indexed[i].includes(f))&&(!st.priced||demo.has(list[i][0])));
+  /* лічильники брендів без урахування самого фільтра брендів */
+  const bc=new Map();pre.forEach(i=>{const b=brandOf(list[i]);if(b)bc.set(b,(bc.get(b)||0)+1)});
+  let out=st.brands.size?pre.filter(i=>{const r=list[i];return [...st.brands].some(b=>r[5].includes(b)||norm(demo.get(r[0])?.brand)===norm(b))}):pre;
+  if(st.sort!=='rec'){out=out.slice();const L=i=>list[i];
+   if(st.sort==='new')out.sort((x,y)=>L(y)[0]-L(x)[0]);
+   else if(st.sort==='priced')out.sort((x,y)=>(demo.has(L(y)[0])?1:0)-(demo.has(L(x)[0])?1:0));
+   else{const c=new Intl.Collator('uk');out.sort((x,y)=>c.compare(L(x)[1],L(y)[1])*(st.sort==='za'?-1:1))}}
+  root.querySelector('#resultCount').textContent=fmt(out.length)+' '+plural(out.length);
+  root.querySelector('#sheetOkB').textContent='Показати '+fmt(out.length)+' '+plural(out.length);
+  /* бренди */
+  const bq=norm(st.bq);let bl=[...new Set([...bc.keys(),...st.brands])].filter(b=>!bq||norm(b).includes(bq)).sort((x,y)=>(st.brands.has(y)-st.brands.has(x))||(bc.get(y)||0)-(bc.get(x)||0)||x.localeCompare(y,'uk'));
+  const lim=st.allBr||bq?bl.length:8;
+  root.querySelector('#brListB').innerHTML=(bl.length?bl.slice(0,lim).map(b=>'<label class="chk'+(bc.get(b)?'':' zero')+'"><input type="checkbox" data-act="brand" value="'+esc(b)+'"'+(st.brands.has(b)?' checked':'')+'><span>'+esc(b)+'</span><small>'+fmt(bc.get(b)||0)+'</small></label>').join(''):'<div class="chk zero">Брендів не знайдено</div>')
+   +(bl.length>lim?'<button type="button" class="moreBr" data-act="allbr">Показати всі ('+bl.length+')</button>':'');
+  /* активні фільтри */
+  const act=[...st.brands].map(b=>'<button type="button" data-act="unbrand" data-v="'+esc(b)+'">'+esc(b)+' <b>×</b></button>');
+  if(st.q)act.push('<button type="button" data-act="unq">«'+esc(st.q)+'» <b>×</b></button>');
+  if(st.priced)act.push('<button type="button" data-act="unpriced">З цінами <b>×</b></button>');
+  if(act.length>1)act.push('<button type="button" class="clrA" data-act="reset">Скинути все</button>');
+  root.querySelector('#actB').innerHTML=act.join('');
+  const n=st.brands.size+(st.priced?1:0)+(st.q?1:0),fc=root.querySelector('#fCntB');fc.hidden=!n;fc.textContent=n;
+  /* товари */
+  const shown=Math.min(st.shown,out.length);
+  root.querySelector('#gridB').innerHTML=shown?out.slice(0,shown).map(i=>{const r=list[i];const p=demo.get(r[0]);if(p&&typeof card==='function')return card(p);const b=brandOf(r);
+   return '<a class="extItem" href="'+esc(dest(r))+'" target="_blank" rel="noopener"><span class="im"><img loading="lazy" decoding="async" src="'+esc(photo(r))+'" alt="'+esc(r[1])+'"></span>'+(b?'<span class="br">'+esc(b)+'</span>':'')+'<b>'+esc(r[1])+'</b><small>ID '+r[0]+'</small><span class="go">Ціна на BELES ↗</span></a>'}).join('')
+   :'<div class="emptyB"><b>Нічого не знайдено</b>Спробуйте змінити запит або скинути фільтри.<br><button type="button" data-act="reset">Скинути фільтри</button></div>';
+  root.querySelector('#moreB').innerHTML=out.length>shown?'<div class="bar"><i style="width:'+Math.round(shown/out.length*100)+'%"></i></div><small>Показано '+fmt(shown)+' з '+fmt(out.length)+'</small><button type="button" data-act="more">Показати ще '+Math.min(PAGE,out.length-shown)+'</button>':(out.length>PAGE?'<small>Показано всі '+fmt(out.length)+' '+plural(out.length)+'</small>':'');
+ };
+ const reset=()=>{st.brands.clear();st.priced=false;st.q='';st.bq='';st.shown=PAGE;root.querySelectorAll('input[data-act=q]').forEach(x=>x.value='');root.querySelector('input[data-act=bq]').value='';root.querySelector('input[data-act=priced]').checked=false;paint()};
+ root.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(!t)return;const k=t.dataset.act;
+  if(k==='more'){st.shown+=PAGE;paint()}
+  else if(k==='allbr'){st.allBr=true;paint()}
+  else if(k==='unbrand'){st.brands.delete(t.dataset.v);st.shown=PAGE;paint()}
+  else if(k==='unq'){st.q='';root.querySelectorAll('input[data-act=q]').forEach(x=>x.value='');st.shown=PAGE;paint()}
+  else if(k==='unpriced'){st.priced=false;root.querySelector('input[data-act=priced]').checked=false;st.shown=PAGE;paint()}
+  else if(k==='reset')reset();
+  else if(k==='open')document.body.classList.add('catSheetB');
+  else if(k==='close')document.body.classList.remove('catSheetB');
+ });
+ root.addEventListener('change',e=>{const t=e.target,k=t.dataset.act;
+  if(k==='brand'){t.checked?st.brands.add(t.value):st.brands.delete(t.value);st.shown=PAGE;paint()}
+  else if(k==='priced'){st.priced=t.checked;st.shown=PAGE;paint()}
+  else if(k==='sort'){st.sort=t.value;st.shown=PAGE;paint()}
+ });
+ root.addEventListener('input',e=>{const t=e.target,k=t.dataset.act;
+  if(k==='q'){st.q=t.value.trim();root.querySelectorAll('input[data-act=q]').forEach(x=>{if(x!==t)x.value=t.value});clearTimeout(qT);qT=setTimeout(()=>{st.shown=PAGE;paint()},120)}
+  else if(k==='bq'){st.bq=t.value;paint()}
+ });
+ /* тап поза шторкою закриває її */
+ paint();
+}
+document.addEventListener('click',e=>{if(document.body.classList.contains('catSheetB')&&!e.target.closest('.cfB,[data-act=open]'))document.body.classList.remove('catSheetB')});
+addEventListener('hashchange',()=>document.body.classList.remove('catSheetB'));
+if(/^#(dept|catalog|brand|search|inventory)\//.test(location.hash))route(true);
+})();
