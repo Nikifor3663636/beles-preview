@@ -10,12 +10,12 @@ const css=document.createElement('style');css.textContent=`
 #foot .ftLogo{display:inline-flex;background:#fff;border-radius:14px;padding:10px 14px}
 #foot .ftLogo img{height:34px;width:auto;display:block}
 #foot .ftAbout{margin:16px 0 14px;color:#a9a69e;max-width:300px}
-#foot .ftWh{display:flex;flex-wrap:wrap;gap:6px}
-#foot .ftWh span{height:28px;padding:0 10px;border-radius:14px;background:rgba(255,255,255,.07);display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:#e9e7e1}
+#foot .ftWh{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;max-width:300px}
+#foot .ftWh span{height:30px;padding:0 10px;white-space:nowrap;border-radius:14px;background:rgba(255,255,255,.07);display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:#e9e7e1}
 #foot .ftWh svg{width:14px;height:14px}
 #foot .ftSoc{display:flex;gap:8px;margin-top:18px}
 #foot .ftSoc a{width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.08);display:grid;place-items:center;font-weight:800;font-size:13px}
-#foot .ftSoc a:hover{background:var(--pink)}
+#foot .ftSoc a:hover{background:var(--pink)}#foot .ftSoc a[aria-label=Telegram]:hover{background:#229ed9}#foot .ftSoc a[aria-label=Facebook]:hover{background:#1877f2}#foot .ftSoc svg{display:block}
 #foot .ftCol h4,#foot .ftContact h4{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#fff;margin:0 0 14px;font-weight:800}
 #foot .ftCol a{display:block;padding:5px 0}
 #foot .ftCol a.hlF{color:var(--yellow);font-weight:700}
@@ -28,6 +28,8 @@ const css=document.createElement('style');css.textContent=`
 #foot .ftMgr b{color:#fff;display:block}
 #foot .ftBar{border-top:1px solid rgba(255,255,255,.1)}
 #foot .ftBar .wrap{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:16px 20px;font-size:13px;color:#a9a69e}
+#foot .ftBar .wrap>*{line-height:24px}#foot .ftBar .lg a{display:inline-flex;align-items:center;height:24px}
+#foot .ftLang{display:inline-flex;align-items:center;gap:2px}#foot .ftLang button{height:24px;line-height:24px}
 #foot .ftBar .lg{display:flex;gap:6px 16px;flex-wrap:wrap}
 #foot .ftBar .sp{flex:1}
 #foot .ftPay{display:flex;gap:6px}
@@ -82,12 +84,12 @@ function footHTML(){const r=S.role,w=isW();
  const col=(t,items,open)=>'<div class="ftCol"><details'+(open?' open':'')+'><summary><h4>'+t+'</h4><span class="chev">'+I('down',18)+'</span></summary><div>'+items.map(([h,l,hl])=>'<a href="'+(h.startsWith('javascript')?h:'#'+h)+'"'+(hl?' class="hlF"':'')+(h==='login'?' onclick="event.preventDefault();loginModal()"':'')+'>'+l+'</a>').join('')+'</div></details></div>';
  const pay=(r==='guest'||r==='retail'||r==='pending')?'<div class="ftPay"><span>VISA</span><span>Mastercard</span><span>Нова пошта</span></div>':'';
  return '<footer class="ftB"><div class="wrap ftTop">'+
-  '<div class="ftBrand"><a href="#home" class="ftLogo"><img src="'+logo+'" alt="БЕЛЕС — дитячі товари"></a><p class="ftAbout">Дитячі іграшки та товари гуртом і в роздріб. Понад 350 000 товарів, власна доставка по Україні.</p><div class="ftWh">'+['Київ','Львів','Хмельницький','Мукачево'].map(c=>'<span>'+I('wh',14)+c+'</span>').join('')+'</div><div class="ftSoc"><a href="https://t.me/beles_ukraine" target="_blank" rel="noopener" aria-label="Telegram">TG</a><a href="https://www.facebook.com/beles.com.ua" target="_blank" rel="noopener" aria-label="Facebook">FB</a></div></div>'+
+  '<div class="ftBrand"><a href="#home" class="ftLogo"><img src="'+logo+'" alt="БЕЛЕС — дитячі товари"></a><p class="ftAbout">Дитячі іграшки та товари гуртом і в роздріб. Понад 350 000 товарів, власна доставка по Україні.</p><div class="ftWh">'+['Київ','Львів','Хмельницький','Мукачево'].map(c=>'<span>'+I('wh',14)+c+'</span>').join('')+'</div><div class="ftSoc"><a href="https://t.me/beles_ukraine" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.6 19.9c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L5.9 13.4 1 11.9c-1.1-.3-1.1-1.1.2-1.6L20.5 2.9c.9-.3 1.7.2 1.4 1.4z"/></svg></a><a href="https://www.facebook.com/beles.com.ua" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-8h2.7l.4-3.2h-3.1V7.8c0-.9.3-1.5 1.6-1.5h1.7V3.4c-.3 0-1.3-.1-2.5-.1-2.4 0-4.1 1.5-4.1 4.2v2.3H7.5V13h2.7v8h3.3z"/></svg></a></div></div>'+
   col('Покупцям',[['info','Доставка і оплата'],['info','Умови співпраці'],['info','Питання та відповіді'],['news','Новини'],['contacts','Контакти']])+
   col('Каталог',[['catalog/new','Новинки за 7 днів'],['catalog/sale','СПЕЦПРОПОЗИЦІЯ'],['catalog/brands','Бренди'],['catalog/konstr','Конструктори'],['catalog/lyalky','Ляльки'],['hub','Усі категорії']])+
   col(r==='guest'?'Вхід':'Кабінет',cab)+
   '<div class="ftContact"><h4>Контакти</h4><a class="ph" href="tel:+380680027776">+38 (068) 002-77-76</a><div class="mt">Пн–Пт 9:00–18:00 · Сб–Нд вихідні</div><a class="ln" href="mailto:info@beles.com.ua">'+I('mail')+'info@beles.com.ua</a><a class="ln" href="#contacts">'+I('wh')+'Адреси складів і самовивозу</a>'+
-  (w?'<div class="ftMgr"><span class="small">Ваш менеджер</span><b>Орест Ілясевич</b><a href="tel:+380999428579">+38 (099) 942-85-79</a></div>':'<a class="ftCall" href="tel:+380680027776">'+I('phone',18)+' Зателефонувати</a>')+'</div>'+
+  (w?'<a class="ftCall" href="#cab/overview">'+I('user',18)+' Кабінет</a>':'<a class="ftCall" href="tel:+380680027776">'+I('phone',18)+' Зателефонувати</a>')+'</div>'+
   '</div><div class="ftBar"><div class="wrap"><span>© 2026 ТОВ «Белес Україна»</span><span class="lg"><a href="#info">Публічна оферта</a><a href="#info">Політика конфіденційності</a><a href="javascript:void 0" onclick="typeof displayB===\'function\'?displayB(\'MD12\'):toast(\'Налаштування cookies\',\'info\')">Налаштування cookies</a><a href="#hub">Карта сайту</a></span><span class="sp"></span>'+pay+'<span class="ftLang"><button class="'+(S.lang!=='RU'?'on':'')+'" onclick="setLangB&&setLangB(\'UA\')">UA</button><button class="'+(S.lang==='RU'?'on':'')+'" onclick="setLangB&&setLangB(\'RU\')">RU</button></span></div></div></footer>'}
 footer=()=>{const f=document.getElementById('foot');if(f)f.innerHTML=footHTML()};
 /* на мобільному розділи футера згорнуті, на десктопі відкриті */

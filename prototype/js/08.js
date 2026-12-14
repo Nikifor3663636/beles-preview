@@ -8,7 +8,7 @@ const indexed=list.map(r=>norm(r[0]+r[1]+r[5].join(' ')+(demo.get(r[0])?.art||''
 const photo=r=>demo.get(r[0])?.img||storePic(r);
 const dest=r=>demo.has(r[0])?'#product/'+demo.get(r[0]).id:'https://beles.com.ua/ua/'+r[2];
 const opt=(v,l)=>'<option value="'+esc(v)+'">'+esc(l)+'</option>';
-const brandCard=b=>'<a class="storeBrand" href="#brand/'+enc(b)+'"><img loading="lazy" src="'+logos[b]+'" alt="">'+esc(b)+'</a>';
+const brandCard=b=>'<a class="storeBrand" href="#brand/'+enc(b)+'"><img decoding="async" loading="lazy" src="'+logos[b]+'" alt="">'+esc(b)+'</a>';
 const previous=route;const nativeCatalog=catalog;
 document.addEventListener('error',ev=>{const img=ev.target;if(img.tagName!=='IMG'||!img.closest('.extItem,.st,.it')||img.dataset.tried)return;img.dataset.tried='yes';img.src='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="250" height="190"><rect width="250" height="190" rx="16" fill="#f7f6f4"/><text x="125" y="100" text-anchor="middle" font-family="Arial" font-size="16" fill="#716d68">Фото на сайті BELES</text></svg>')},true);
 route=keep=>{
@@ -40,6 +40,18 @@ route=keep=>{
  q.oninput=()=>draw();if(cat){cat.onchange=()=>{updateSub();draw()};sub.onchange=br.onchange=()=>draw()}
  draw();if(!keep)scrollTo(0,0);
 };
-document.addEventListener('input',e=>{if(e.target.id!=='q')return;const f=norm(e.target.value);if(f.length<2)return;const sg=document.querySelector('#sugg');if(!sg)return;let found=[];for(let i=0;i<list.length&&found.length<6;i++)if(indexed[i].includes(f))found.push(list[i]);sg.innerHTML=found.map(r=>'<a class="it" href="'+esc(dest(r))+'"><img src="'+esc(photo(r))+'" alt=""><span class="small">'+esc(r[1])+'</span></a>').join('')+'<a class="btn sec" href="#search/'+enc(e.target.value)+'">Усі результати →</a>';sg.classList.add('on')});
+let suggQ=0;
+const hiB=(t,v)=>{const x=esc(t);if(!v)return x;const r=new RegExp('('+esc(v).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig');return x.replace(r,'<mark>$1</mark>')};
+const suggB=e=>{if(e.target.id!=='q')return;const el=e.target;cancelAnimationFrame(suggQ);suggQ=requestAnimationFrame(()=>{
+ const raw=el.value.trim(),f=norm(raw),sg=document.querySelector('#sugg');if(!sg)return;
+ if(f.length<2){sg.classList.remove('on');sg.innerHTML='';return}
+ const found=[];let total=0;for(let i=0;i<list.length;i++)if(indexed[i].includes(f)){total++;if(found.length<6)found.push(list[i])}
+ const br=brands.filter(b=>norm(b).includes(f)).slice(0,4);
+ sg.innerHTML=(br.length?'<div class="cap faint" style="padding:4px 8px">Бренди</div><div class="row" style="flex-wrap:wrap;gap:6px;padding:4px 8px 10px">'+br.map(b=>'<a class="chip x" href="#brand/'+enc(b)+'">'+hiB(b,raw)+'</a>').join('')+'</div>':'')
+  +(found.length?'<div class="cap faint" style="padding:4px 8px">Товари</div>'+found.map(r=>{const d=demo.get(r[0]);return '<a class="it" href="'+esc(dest(r))+'"><img src="'+esc(photo(r))+'" alt="" decoding="async" width="44" height="44"><span class="sp" style="min-width:0"><span class="small" style="display:block;font-weight:600">'+hiB(r[1],raw)+'</span><span class="cap faint">Код '+hiB(String(r[0]),raw)+(d?.art?' · Арт. '+hiB(d.art,raw):'')+'</span></span></a>'}).join('')
+   :'<div class="small faint" style="padding:8px">Нічого не знайдено за «'+esc(raw)+'»</div>')
+  +(total?'<a class="btn sec" style="margin-top:6px;width:100%" href="#search/'+enc(raw)+'">Усі результати ('+total+') →</a>':'');
+ sg.classList.add('on');
+})};document.addEventListener('input',suggB);document.addEventListener('focusin',suggB);
 route();
 })();

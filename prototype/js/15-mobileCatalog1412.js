@@ -74,7 +74,7 @@ function build(){root=document.createElement('div');root.id='mCatB';root.setAttr
  root.innerHTML='<div class="lv lv1"><div class="hd"><h2>Каталог</h2><button type="button" data-x aria-label="Закрити">'+ic('close')+'</button></div>'+
   '<button type="button" class="sr" data-s style="width:calc(100% - 24px)">'+ic('search',18)+'Пошук товарів і категорій</button>'+
   '<div class="qk"><a class="yel" href="#dept/0">'+ic('star',16)+'Новинки 7 днів</a><a href="#dept/1">Новинки 15 днів</a><a class="hot" href="#dept/2">'+ic('tag',16)+'СПЕЦПРОПОЗИЦІЯ</a><a href="#catalog/brands">Бренди A–Z</a></div>'+
-  '<h3>Категорії</h3><div class="gr">'+cats.map(([[n,subs],i],k)=>{const im=imgFor(subs,n);return '<button type="button" data-i="'+i+'"><span class="im" style="background:'+PAL[k%PAL.length]+'">'+(im?'<img src="'+im+'" alt="" loading="lazy">':(civg(n)||'<b>'+esc(n[0])+'</b>'))+'</span>'+esc(n)+'</button>'}).join('')+'</div>'+
+  '<h3>Категорії</h3><div class="gr">'+cats.map(([[n,subs],i],k)=>{const im=imgFor(subs,n);return '<button type="button" data-i="'+i+'"><span class="im" style="background:'+PAL[k%PAL.length]+'">'+(im?'<img decoding="async" src="'+im+'" alt="" loading="lazy">':(civg(n)||'<b>'+esc(n[0])+'</b>'))+'</span>'+esc(n)+'</button>'}).join('')+'</div>'+
   '<h3>Бренди</h3><div class="br">'+brands.map(([[n,subs],i])=>'<button type="button" data-i="'+i+'">'+ic(i===5?'heart':'globe',20)+'<span class="sp">'+esc(n)+'</span><small class="faint">'+(subs||[]).length+'</small>'+ic('right',16)+'</button>').join('')+'</div></div>'+
   '<div class="lv lv2" aria-hidden="true"></div>';
  root.addEventListener('click',e=>{const t=e.target.closest('button,a');if(!t)return;
@@ -87,7 +87,7 @@ function build(){root=document.createElement('div');root.id='mCatB';root.setAttr
 function openSub(i){const [n,subs]=TREE[i];const lv=root.querySelector('.lv2');
  lv.innerHTML='<div class="hd"><button type="button" data-back aria-label="Назад">'+ic('left')+'</button><h2>'+esc(n)+'</h2><button type="button" data-x aria-label="Закрити">'+ic('close')+'</button></div>'+
   '<a class="all" href="#dept/'+i+'">Усі товари категорії '+ic('right',18)+'</a>'+
-  '<div class="ls">'+(subs||[]).map(s=>{const im=imgFor([s],s);const c=countFor(s);return '<a href="#dept/'+i+'/'+encodeURIComponent(s)+'"><span class="th">'+(im?'<img src="'+im+'" alt="" loading="lazy">':(civg(n)?civg(n).replace('width="30" height="30"','width="22" height="22"'):'<b>'+esc(s[0])+'</b>'))+'</span><span class="sp">'+esc(s)+(c?'<br><small>'+c+' у прототипі</small>':'')+'</span>'+ic('right',16)+'</a>'}).join('')+'</div>';
+  '<div class="ls">'+(subs||[]).map(s=>{const im=imgFor([s],s);const c=countFor(s);return '<a href="#dept/'+i+'/'+encodeURIComponent(s)+'"><span class="th">'+(im?'<img decoding="async" src="'+im+'" alt="" loading="lazy">':(civg(n)?civg(n).replace('width="30" height="30"','width="22" height="22"'):'<b>'+esc(s[0])+'</b>'))+'</span><span class="sp">'+esc(s)+(c?'<br><small>'+c+' у прототипі</small>':'')+'</span>'+ic('right',16)+'</a>'}).join('')+'</div>';
  lv.scrollTop=0;lv.setAttribute('aria-hidden','false');root.classList.add('sub')}
 function openCat(){if(!root)build();root.classList.remove('sub');root.classList.add('on');document.body.classList.add('mCatOnB');root.querySelector('.lv1').scrollTop=0;
  document.querySelectorAll('#tabbarB [data-r]').forEach(a=>a.classList.toggle('on',a.dataset.r==='catalog'))}

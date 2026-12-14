@@ -1,0 +1,6 @@
+/* Білий фон під фото товарів скрізь (без сірих підкладок) */
+html body .pc .ph,html body #app .pc .ph,html body .catalogB .cat .grid .ph,
+html body .gal .main,html body .gal .th img,
+html body .viewedB .v .im,html body #mCatB .ls a .th,
+html body .officialNewsB img,html body .sugg img{background:#fff!important}
+html body .pc .ph img,html body .viewedB .v img,html body #mCatB .ls a .th img{mix-blend-mode:normal!important}
