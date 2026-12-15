@@ -42,7 +42,7 @@ route=keep=>{
 };
 let suggQ=0;
 const hiB=(t,v)=>{const x=esc(t);if(!v)return x;const r=new RegExp('('+esc(v).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig');return x.replace(r,'<mark>$1</mark>')};
-const suggB=e=>{if(e.target.id!=='q')return;const el=e.target;cancelAnimationFrame(suggQ);suggQ=requestAnimationFrame(()=>{
+const suggB=e=>{if(window.suggProB||e.target.id!=='q')return;const el=e.target;cancelAnimationFrame(suggQ);suggQ=requestAnimationFrame(()=>{
  const raw=el.value.trim(),f=norm(raw),sg=document.querySelector('#sugg');if(!sg)return;
  if(f.length<2){sg.classList.remove('on');sg.innerHTML='';return}
  const found=[];let total=0;const okB=r=>demo.has(r[0])||!!(window.BP_PRICE&&BP_PRICE[r[0]]);for(let i=0;i<list.length;i++)if(indexed[i].includes(f)&&okB(list[i])){total++;if(found.length<6)found.push(list[i])}
