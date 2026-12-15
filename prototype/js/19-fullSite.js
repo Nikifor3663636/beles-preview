@@ -74,6 +74,7 @@ function bannerHref(b){const t=b.to||{};
   const g=tree.findIndex(([n])=>norm(n).includes(c)||c.includes(norm(n)));if(g>=0)return '#dept/'+g}
  if(t.brand){const br=brands.find(x=>norm(x)===norm(t.brand));if(br)return '#brand/'+encodeURIComponent(br)}
  return '#catalog/all'}
+if(BAN.length)document.body.classList.add('realBanB');
 const realNew=[],realSale=[];
 (function pick(){const ids=Object.keys(PR).map(Number).sort((a,b)=>b-a);for(const sid of ids){const x=PR[sid];if(!rowIx.has(sid))continue;if(x[3]&1&&realNew.length<12)realNew.push(sid);if(x[1]&&realSale.length<6)realSale.push(sid);if(realNew.length>=12&&realSale.length>=6)break}})();
 const home0=home;home=()=>{home0();if(!BAN.length)return;const app=document.getElementById('app');const hero=app.querySelector('.hero');

@@ -1,0 +1,15 @@
+/* Банери з beles.com.ua: рамки точно під пропорції картинок, без обрізання
+   десктоп 750×250 (3:1), мобільні 890×1100 */
+@media(min-width:761px){
+ body.realBanB #app .hero{display:grid!important;grid-template-columns:minmax(0,2fr) minmax(0,1fr)!important;gap:12px!important;align-items:start;height:auto!important}
+ body.realBanB #app .hero .slides{aspect-ratio:3/1!important;height:auto!important;min-height:0!important;width:100%}
+ body.realBanB #app .hero .slide{height:100%!important;min-height:0!important;aspect-ratio:auto!important}
+ body.realBanB #app .hero .slide img,body.realBanB #app .hero .side a.bn img{width:100%!important;height:100%!important;object-fit:cover!important;aspect-ratio:auto!important}
+ body.realBanB #app .hero .side{display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:none!important;gap:12px!important;height:auto!important}
+ body.realBanB #app .hero .side a.bn{aspect-ratio:3/1!important;height:auto!important;min-height:0!important;display:block}
+}
+@media(min-width:761px) and (max-width:960px){body.realBanB #app .hero{grid-template-columns:minmax(0,1fr)!important}body.realBanB #app .hero .side{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:760px){
+ body.realBanB #app .mHeroB .tr a{aspect-ratio:890/1100!important}
+ body.realBanB #app .mHeroB .tr img{object-fit:cover!important}
+}
