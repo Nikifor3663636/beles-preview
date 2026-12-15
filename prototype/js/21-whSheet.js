@@ -14,8 +14,7 @@ const css=document.createElement('style');css.id='whSheetCss';css.textContent=`
 .whChipB.kyiv{background:var(--yellowL)}
 .whChipB.kyiv .whI{color:#8a6a00}
 .whChipB.order .whI{color:var(--ink2)}
-#app .mobileStockB{display:flex!important;justify-content:flex-start!important;padding:10px 12px 0!important}
-#hdr .mobileStock:has(.whChipB){display:flex;padding:6px 12px}
+@media(max-width:700px){#app .mobileStockB{display:flex!important;justify-content:flex-start!important;padding:10px 12px 0!important}}
 .whShB{position:fixed;inset:0;z-index:300;visibility:hidden}
 .whShB.on{visibility:visible}
 .whShB .dimB{position:absolute;inset:0;background:rgba(29,29,27,.45);opacity:0;transition:opacity .2s}
