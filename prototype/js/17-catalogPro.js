@@ -155,8 +155,7 @@ function render(key,a,group,sub){
   ?'<a href="#dept/'+group+'" class="'+(!sub?'on':'')+'">Усі <small>'+fmt(groupCount[group])+'</small></a>'+subs.filter(s=>subCount[s]).map(s=>'<a href="#dept/'+group+'/'+enc(s)+'" class="'+(s===sub?'on':'')+'">'+esc(s)+' <small>'+fmt(subCount[s])+'</small></a>').join('')
   :tree.map(([n],i)=>groupCount[i]?'<a href="#dept/'+i+'" class="'+(i===group?'on':'')+'">'+esc(n)+' <small>'+fmt(groupCount[i])+'</small></a>':'').join('');
  const catList=tree.map(([n,ss],i)=>{if(!groupCount[i])return '';const on=i===group;
-  return '<a href="#dept/'+i+'" class="'+(on&&!sub?'on':'')+'"><span>'+esc(n)+'</span><small>'+fmt(groupCount[i])+'</small></a>'
-   +(on&&ss.length?'<div class="subL">'+ss.filter(s=>subCount[s]).map(s=>'<a href="#dept/'+i+'/'+enc(s)+'" class="'+(s===sub?'on':'')+'"><span>'+esc(s)+'</span><small>'+fmt(subCount[s])+'</small></a>').join('')+'</div>':'')}).join('');
+  return '<a href="#dept/'+i+'" class="'+(on?'on':'')+'"><span>'+esc(n)+'</span><small>'+fmt(groupCount[i])+'</small></a>'}).join('');
  host.innerHTML='<div class="wrap" id="catProB">'+crumbs
   +'<div class="hdB"><h1>'+esc(title)+'</h1><span class="cnt" id="resultCount"></span></div>'
   +(chips?'<div class="chipsB">'+chips+'</div>':'')
