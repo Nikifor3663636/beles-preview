@@ -2,6 +2,7 @@
 /* Мобільний каталог як у застосунках: категорії → підкатегорії, кнопка «Назад» */
 const phone=()=>matchMedia('(max-width:760px)').matches;
 const TREE=window.storeTree||[];
+const rzd=k=>{const d=k%10,h=k%100;return d===1&&h!==11?'розділ':d>=2&&d<=4&&(h<12||h>14)?'розділи':'розділів'};
 const css=document.createElement('style');css.textContent=`
 #mCatB{position:fixed;left:0;right:0;top:0;bottom:calc(60px + env(safe-area-inset-bottom));z-index:74;background:#f5f4f1;display:none;overflow:hidden}
 #mCatB.on{display:block}
@@ -38,6 +39,14 @@ const css=document.createElement('style');css.textContent=`
 #mCatB .ls a small{color:var(--ink3);font-size:12px}
 #mCatB .ls a:active,#mCatB .gr button:active,#mCatB .br button:active{background:#f2efe8}
 body.mCatOnB{overflow:hidden}
+/* категорії 1-го рівня — список рядків (повні назви, кількість розділів, стрілка) */
+#mCatB .gr{grid-template-columns:minmax(0,1fr);gap:8px}
+#mCatB .gr button{display:flex;align-items:center;justify-items:start;gap:12px;min-height:64px;padding:8px 14px 8px 8px;border-radius:14px;text-align:left;font-size:15px;line-height:19px;font-weight:700;box-shadow:inset 0 0 0 1px #ebe8e0}
+#mCatB .gr .im{flex:none;width:48px;height:48px;border-radius:12px}
+#mCatB .gr .im img{width:42px;height:42px}
+#mCatB .gr .sp{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+#mCatB .gr .sp small{font-size:12px;line-height:15px;font-weight:500;color:var(--ink3)}
+#mCatB .gr button>svg{flex:none;color:var(--ink3)}
 body.mCatOnB #hdr{visibility:hidden}
 `;document.head.appendChild(css);
 
@@ -74,7 +83,7 @@ function build(){root=document.createElement('div');root.id='mCatB';root.setAttr
  root.innerHTML='<div class="lv lv1"><div class="hd"><h2>Каталог</h2><button type="button" data-x aria-label="Закрити">'+ic('close')+'</button></div>'+
   '<button type="button" class="sr" data-s style="width:calc(100% - 24px)">'+ic('search',18)+'Пошук товарів і категорій</button>'+
   '<div class="qk"><a class="yel" href="#dept/0">'+ic('star',16)+'Новинки 7 днів</a><a href="#dept/1">Новинки 15 днів</a><a class="hot" href="#dept/2">'+ic('tag',16)+'СПЕЦПРОПОЗИЦІЯ</a><a href="#catalog/brands">Бренди A–Z</a></div>'+
-  '<h3>Категорії</h3><div class="gr">'+cats.map(([[n,subs],i],k)=>{const im=imgFor(subs,n);return '<button type="button" data-i="'+i+'"><span class="im" style="background:'+PAL[k%PAL.length]+'">'+(im?'<img decoding="async" src="'+im+'" alt="" loading="lazy">':(civg(n)||'<b>'+esc(n[0])+'</b>'))+'</span>'+esc(n)+'</button>'}).join('')+'</div>'+
+  '<h3>Категорії</h3><div class="gr">'+cats.map(([[n,subs],i],k)=>{const im=imgFor(subs,n);return '<button type="button" data-i="'+i+'"><span class="im" style="background:'+PAL[k%PAL.length]+'">'+(im?'<img decoding="async" src="'+im+'" alt="" loading="lazy">':(civg(n)||'<b>'+esc(n[0])+'</b>'))+'</span>'+'<span class="sp">'+esc(n)+(subs&&subs.length?'<small>'+subs.length+' '+rzd(subs.length)+'</small>':'')+'</span>'+ic('right',16)+'</button>'}).join('')+'</div>'+
   '<h3>Бренди</h3><div class="br">'+brands.map(([[n,subs],i])=>'<button type="button" data-i="'+i+'">'+ic(i===5?'heart':'globe',20)+'<span class="sp">'+esc(n)+'</span><small class="faint">'+(subs||[]).length+'</small>'+ic('right',16)+'</button>').join('')+'</div></div>'+
   '<div class="lv lv2" aria-hidden="true"></div>';
  root.addEventListener('click',e=>{const t=e.target.closest('button,a');if(!t)return;

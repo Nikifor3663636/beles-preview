@@ -84,9 +84,9 @@ const css=document.createElement('style');css.id='catalogProCss';css.textContent
  #catProB .hdB{margin-bottom:10px}
  #catProB .chipsB{margin:0 -12px;padding:2px 12px 12px}
  #catProB .cpB{display:block}
- #catProB .ctB{position:sticky;top:0;z-index:30;background:#fff;margin:0 -12px 10px;padding:8px 12px;box-shadow:0 1px 0 var(--line)}
- #catProB .ctB .fb{display:inline-flex}
- #catProB .ctB select{max-width:44%;padding:0 26px 0 10px;font-size:13px}
+ #catProB .ctB{position:sticky;top:var(--hdrStuckB,0px);z-index:30;background:#fff;margin:0 -12px 10px;padding:8px 12px;box-shadow:0 1px 0 var(--line)}
+ #catProB .ctB .fb{display:inline-flex;flex:1;justify-content:center}
+ #catProB .ctB select{flex:1;max-width:none;min-width:0;padding:0 24px 0 10px;font-size:13px;text-overflow:ellipsis}
  #catProB .ctB .sq{display:none}
  #catProB .cfB{position:fixed;inset:auto 0 0 0;top:auto;z-index:300;max-height:86vh;border-radius:20px 20px 0 0;border:0;padding:0;transform:translateY(105%);visibility:hidden;transition:transform .25s ease,visibility .25s;box-shadow:0 -10px 40px rgba(0,0,0,.2);display:flex;flex-direction:column;overflow:hidden}
  #catProB .cfB .shH{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--line);font-weight:800;font-size:17px;flex:none}
@@ -224,4 +224,14 @@ function render(key,a,group,sub){
 document.addEventListener('click',e=>{if(document.body.classList.contains('catSheetB')&&!e.target.closest('.cfB,[data-act=open]'))document.body.classList.remove('catSheetB')});
 addEventListener('hashchange',()=>document.body.classList.remove('catSheetB'));
 if(/^#(dept|catalog|brand|search|inventory)\//.test(location.hash))route(true);
+})();
+
+/* мобільний каталог: панель «Фільтри / Сортування» прилипає під шапкою, а не ховається під неї */
+;(function(){
+ const set=()=>{const h=document.getElementById('hdr');if(!h)return;const cs=getComputedStyle(h);const top=cs.position==='sticky'?(parseFloat(cs.top)||0):0;
+  document.documentElement.style.setProperty('--hdrStuckB',Math.max(0,Math.round(h.offsetHeight+top))+'px')};
+ let q=0;const later=()=>{if(!q)q=requestAnimationFrame(()=>{q=0;set()})};
+ addEventListener('resize',later);addEventListener('hashchange',()=>setTimeout(set,50));
+ document.readyState==='loading'?addEventListener('DOMContentLoaded',set):set();
+ new MutationObserver(later).observe(document.getElementById('hdr')||document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
 })();
