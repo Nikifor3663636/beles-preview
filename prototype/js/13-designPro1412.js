@@ -48,7 +48,7 @@ const css=document.createElement('style');css.textContent=`
 @media(max-width:1023px){.perksB{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.perksB{display:flex;overflow-x:auto;scrollbar-width:none;margin:12px -12px 4px;padding:0 12px!important;scroll-padding-inline:12px;gap:8px;scroll-snap-type:x mandatory}.perksB::-webkit-scrollbar{display:none}.perksB>*{flex:0 0 78%;scroll-snap-align:start;padding:10px 12px}.perksB .ic{width:38px;height:38px}}
 /* «Ви переглядали» */
-.viewedB{position:relative;background:linear-gradient(180deg,#fff7fa 0%,#fff 100%);border:1px solid #f6dfe7;border-radius:20px;padding:20px 20px 18px}
+.viewedB{position:relative;background:linear-gradient(180deg,#fff7fa 0%,#fff 100%);border:0;border-radius:20px;padding:20px 20px 18px}
 .viewedB .sech{display:flex;align-items:center;gap:12px;margin-bottom:14px}
 .viewedB .sech .h2{display:flex;align-items:center;gap:10px}
 .viewedB .sech .h2 .cnt{font-size:12px;font-weight:700;line-height:20px;padding:0 8px;border-radius:10px;background:var(--pink);color:#fff}
