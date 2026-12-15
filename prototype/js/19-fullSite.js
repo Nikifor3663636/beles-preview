@@ -136,5 +136,13 @@ const navHref=txt=>{for(const [a,b] of NAVR)if(a.test(txt)){const g=tree.findInd
 const fixNav=()=>document.querySelectorAll('nav.cats a').forEach(a=>{const h=navHref(a.textContent.trim());if(!h)return;a.setAttribute('href',h);const cur=decodeURIComponent(location.hash);a.classList.toggle('on',cur===h||cur.startsWith(h+'/'))});
 if(typeof header==='function'){const h0=header;header=function(){const r=h0.apply(this,arguments);try{fixNav()}catch(e){}return r}}
 addEventListener('hashchange',()=>setTimeout(fixNav,0));fixNav();
+/* «Каталог» (#hub): реальні розділи BELES замість демо-категорій */
+if(typeof hubPage==='function'){
+ const hubPic=g=>{const r=window.storeRows.find(r=>r[4].includes(g)&&r[3]&&(window.BP_PRICE&&BP_PRICE[r[0]]));return r?photo(r):''};
+ const hubCnt=tree.map((_,g)=>window.storeRows.reduce((n,r)=>n+(r[4].includes(g)&&window.BP_PRICE&&BP_PRICE[r[0]]?1:0),0));
+ hubPage=function(){const app=document.getElementById('app');
+  app.innerHTML='<div class="wrap page extra hubB"><h1 class="h1">Каталог товарів</h1><div class="hubL">'+tree.map(([n,ss],g)=>{if(!hubCnt[g])return '';const pic=hubPic(g);
+   return '<a class="hubI'+(/^СПЕЦ/.test(n)?' hot':'')+(COLL.test(n)&&!/^СПЕЦ/.test(n)?' bl':'')+'" href="#dept/'+g+'">'+(pic?'<img src="'+esc(pic)+'" alt="" loading="lazy" decoding="async">':'<i></i>')+'<span><b>'+esc(n)+'</b><small>'+hubCnt[g].toLocaleString('uk-UA')+' товарів'+(ss.length?' · '+ss.length+' підкатегорій':'')+'</small></span><em>›</em></a>'}).join('')+'</div></div>'}
+}
 try{route(true)}catch(e){console.error(e)}
 })();

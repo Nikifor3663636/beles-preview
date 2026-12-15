@@ -1,0 +1,24 @@
+/* Мобільна адаптація + плашки товару стовпчиком */
+/* плашки на сторінці товару: одна під одною (Бонус під «Новинкою» / «Акцією») */
+html body .pdp .bd{display:flex!important;flex-direction:column;align-items:flex-start;gap:4px}
+
+/* «Каталог» (#hub): список реальних розділів як на beles.com.ua */
+.hubB .h1{margin:14px 0 10px}
+.hubL{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:0 24px;background:#fff;border-radius:14px;padding:4px 14px}
+.hubI{display:flex;align-items:center;gap:12px;padding:10px 2px;border-bottom:1px dotted #d6d2c8;color:#2b2b2b;text-decoration:none}
+.hubI img,.hubI i{width:48px;height:48px;object-fit:contain;border-radius:8px;background:#f6f4f0;flex:none}
+.hubI span{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.hubI b{font-weight:600;font-size:15px;line-height:1.25}
+.hubI.bl b{font-weight:800}
+.hubI.hot b{color:var(--pink,#e5306f);font-weight:800;text-transform:uppercase}
+.hubI small{color:#8a8579;font-size:12.5px}
+.hubI em{font-style:normal;font-size:22px;color:#a7a294;flex:none}
+.hubI:hover b{color:var(--pink,#e5306f)}
+
+@media(max-width:760px){
+ .hubL{grid-template-columns:100%;padding:2px 12px;border-radius:12px}
+ /* стрічки товарів на головній: горизонтальний скрол замість довгої сітки */
+ html body #app .homePage .selectionRail{display:flex!important;grid-template-columns:none!important;overflow-x:auto!important;overflow-y:hidden;scroll-snap-type:x mandatory;gap:10px!important;margin-inline:0;padding:2px 0 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ html body #app .homePage .selectionRail::-webkit-scrollbar{display:none}
+ html body #app .homePage .selectionRail>*{flex:0 0 47%!important;max-width:none!important;min-width:0;scroll-snap-align:start}
+}
