@@ -25,3 +25,5 @@
 #catFlyB a:hover{background:#f3f2ef;color:var(--pink,#e5306f)}
 #catFlyB a.on{color:var(--pink,#e5306f);font-weight:600}
 #catFlyB .flyAll{font-weight:700;border-bottom:1px dotted #d6d2c8;margin-bottom:4px}
+/* Ряд підкатегорій над сіткою на десктопі не потрібен — є спливна панель у бічному дереві */
+@media(min-width:761px){#catProB .chipsB{display:none!important}}
