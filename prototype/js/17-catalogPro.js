@@ -170,6 +170,8 @@ function render(key,a,group,sub){
    +'<select data-act="sort" aria-label="Сортування">'+[['rec','Рекомендовані'],['new','Спершу нові'],['priced','Спершу з цінами'],['az','Назва А → Я'],['za','Назва Я → А']].map(([k,l])=>'<option value="'+k+'"'+(st.sort===k?' selected':'')+'>'+l+'</option>').join('')+'</select></div>'
    +'<div class="actB" id="actB"></div><div class="storeGrid" id="gridB"></div><div class="moreB" id="moreB"></div></section></div></div>';
  const root=host.querySelector('#catProB');
+ /* панель категорій прокручується до вибраного розділу, щоб розкриті підкатегорії було видно */
+ if(group!==undefined)requestAnimationFrame(()=>{const cf=root.querySelector('.cfB'),el=root.querySelector('.catL > a[href="#dept/'+group+'"]');if(!cf||!el)return;const shB=cf.querySelector('.shB');const box=getComputedStyle(cf).overflowY==='auto'?cf:shB;if(!box)return;box.scrollTop+=el.getBoundingClientRect().top-box.getBoundingClientRect().top-56});
  const base=[];for(let i=0;i<list.length;i++){const r=list[i];if(group!==undefined&&!r[4].includes(group))continue;if(sub&&!r[5].includes(sub))continue;base.push(i)}
  let qT=0;
  const paint=()=>{

@@ -633,7 +633,6 @@ function productBadgesB(product){
   }
   if(product.isNew)badges.push(productBadgeB('new','NEW','Новинка'));
   if(product.top)badges.push(productBadgeB('top','★','Хіт'));
-  if(isW()&&product.avail==='kyiv')badges.push(productBadgeB('stock','К','Склад Київ'));
   return '<div class="bd productBadgesB">'+badges.join('')+'</div>';
 }
 card=product=>{

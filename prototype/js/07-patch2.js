@@ -14,8 +14,10 @@ P.forEach((p,i)=>{p.bonus=i%4===1});
 S.bonusClient=S.bonusClient!==false;
 const bonusSum=4870;
 const showBonus=p=>isW()&&S.bonusClient&&p.bonus;
+/* % нарахування бонусу (демо; у робочій версії — з 1С) */
+const bonusPct=p=>p.bonusPct||[3,5,2,4][p.id%4];window.bonusPctB=bonusPct;
 const prevBadges=productBadgesB;
-productBadgesB=p=>{const out=prevBadges(p);return showBonus(p)?out.replace('</div>',productBadgeB('bonus','Б','Бонус')+'</div>'):out};
+productBadgesB=p=>{const out=prevBadges(p);return showBonus(p)?out.replace('</div>',productBadgeB('bonus','+'+bonusPct(p)+'%','Бонус '+bonusPct(p)+'%')+'</div>'):out};
 const bonusBlock=()=>'<div class="bonusCardB"><span class="small muted">Накопичені бонуси · дані з 1С</span><b>'+money(bonusSum)+'</b><span class="small muted">Бонуси списує ваш персональний менеджер під час підтвердження замовлення. На сайті списання недоступне.</span></div>';
 CAB.bonus=m=>{m.innerHTML=head('Мої бонуси','Бонусна програма для гуртових клієнтів')+(S.bonusClient?bonusBlock()+'<p class="small muted" style="margin-top:14px">Товари, на які нараховуються бонуси, позначені плашкою «Бонус» у каталозі.</p><div class="grid c3" style="margin-top:12px">'+P.filter(p=>visible(p)&&p.bonus).slice(0,8).map(card).join('')+'</div>':'<div class="card">Ви не берете участі в бонусній програмі. Щоб долучитися, зверніться до персонального менеджера.</div>')};
 if(!CABW.some(x=>x[0]==='bonus')){const at=CABW.findIndex(x=>x[0]==='balance');CABW.splice(at+1,0,['bonus','Мої бонуси','star'])}
@@ -23,7 +25,7 @@ const prevOverview=CAB.overview;CAB.overview=m=>{prevOverview(m);if(S.bonusClien
 const prevBalance=CAB.balance;CAB.balance=(m,e)=>{prevBalance(m,e);if(S.bonusClient){const d=document.createElement('div');d.style.marginTop='16px';d.innerHTML=bonusBlock();m.appendChild(d)}};
 // bonus badge on the product page (main gallery badges are rendered by older code)
 const app=document.querySelector('#app');
-let bonusQ=0;new MutationObserver(()=>{if(bonusQ||!location.hash.startsWith('#product/'))return;bonusQ=requestAnimationFrame(()=>{bonusQ=0;const m=/^#product\/(\d+)/.exec(location.hash);if(!m)return;const p=P.find(x=>x.id===+m[1]);if(!p||!showBonus(p))return;const bd=[...app.querySelectorAll('.bd')].find(e=>!e.closest('.pc'));if(bd&&!bd.querySelector('.badge-bonus'))bd.insertAdjacentHTML('beforeend','<span class="badge badge-bonus" style="padding:4px 10px">Бонус</span>')})}).observe(app,{childList:true,subtree:true});
+let bonusQ=0;new MutationObserver(()=>{if(bonusQ||!location.hash.startsWith('#product/'))return;bonusQ=requestAnimationFrame(()=>{bonusQ=0;const m=/^#product\/(\d+)/.exec(location.hash);if(!m)return;const p=P.find(x=>x.id===+m[1]);if(!p||!showBonus(p))return;const bd=[...app.querySelectorAll('.bd')].find(e=>!e.closest('.pc'));if(bd&&!bd.querySelector('.badge-bonus'))bd.insertAdjacentHTML('beforeend','<span class="badge badge-bonus" style="padding:4px 10px">Бонус '+bonusPct(p)+'%</span>')})}).observe(app,{childList:true,subtree:true});
 const bar=document.querySelector('#demobar .dtog');
 if(bar){const b=document.createElement('button');const lbl=()=>'Бонусна програма: '+(S.bonusClient?'так':'ні');b.textContent=lbl();b.onclick=()=>{S.bonusClient=!S.bonusClient;b.textContent=lbl();route()};bar.after(b)}
 
