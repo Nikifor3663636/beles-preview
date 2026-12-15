@@ -7,7 +7,7 @@ st.textContent='#gtEl,.goog-te-banner-frame,iframe.skiptranslate,#goog-gt-tt,.go
 document.head.appendChild(st);
 /* назви брендів, ціни та логотип не перекладаємо */
 const noTr=()=>{
-  document.querySelectorAll('.logo,.br,.pr,.ftLang,.langB,.badge-top').forEach(e=>e.classList.add('notranslate'));
+  document.querySelectorAll('.logo,.br,.pr,.ftLang,.langB,.badge-top,.badge-new .productBadgeCoreB').forEach(e=>e.classList.add('notranslate'));
   /* «Хіт»: Google перекладає як «TOP», тому підставляємо слово вручну */
   const hit=S.lang==='RU'?'Хит':'Хіт';
   document.querySelectorAll('.badge-top').forEach(b=>{
