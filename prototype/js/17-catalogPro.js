@@ -36,7 +36,6 @@ const css=document.createElement('style');css.id='catalogProCss';css.textContent
 #catProB .whNoteB{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 14px;border-radius:12px;background:var(--surface);font-size:14px;margin:-4px 0 14px}
 #catProB .whNoteB.kyiv{background:var(--yellowL)}
 #catProB .whNoteB .sp{flex:1}
-#catProB .whNoteB .whPickB{height:32px;background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
 #catProB .whNoteB button{height:32px;padding:0 12px;border-radius:8px;font-size:13px;font-weight:600;color:var(--ink2);box-shadow:inset 0 0 0 1px var(--line);background:#fff}
 #catProB .whNoteB button.on{color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
 #catProB .chipsB{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 0 14px;margin-bottom:4px}

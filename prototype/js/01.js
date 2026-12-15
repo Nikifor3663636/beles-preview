@@ -117,7 +117,13 @@ function header(){
 }
 function setCur(c){S.cur=c;render();toast(c==='USD'?'Ціни перераховано в $ за курсом 1С':'Ціни в гривнях')}
 const WHS=['Львів','Хмельницький','Мукачево','Київ'];
-function whPick(){return '<label class="whPickB" title="Склад обслуговування">'+ic('wh',16)+'<span>Склад:</span><select aria-label="Склад обслуговування" onchange="setWh(this.value)">'+WHS.map(x=>'<option'+(x===S.wh?' selected':'')+'>'+x+'</option>').join('')+'</select></label>'}
+const WH_SUB={'Львів':'Західний регіон','Хмельницький':'Поділля','Мукачево':'Закарпаття','Київ':'Усе в наявності, без режимів'};
+function whPick(){return '<div class="whPickB"><button type="button" class="whBtnB" aria-haspopup="listbox" aria-expanded="false" onclick="whMenuB(this)">'+ic('wh',18)+'<span class="whTxB"><small>Склад</small><b>'+S.wh+'</b></span>'+ic('down',16)+'</button>'
+ +'<div class="whMenuB" role="listbox" aria-label="Склад обслуговування"><div class="whCapB">Склад обслуговування</div>'
+ +WHS.map(x=>'<button type="button" role="option" aria-selected="'+(x===S.wh)+'" class="'+(x===S.wh?'on':'')+'" onclick="whMenuB();setWh(\''+x+'\')"><span class="whIcB">'+ic(x==='Київ'?'truck':'wh',18)+'</span><span class="whTxB"><b>'+x+'</b><small>'+WH_SUB[x]+'</small></span>'+(x===S.wh?ic('check',18):'')+'</button>').join('')
+ +'<div class="whFootB">'+ic('info',14)+' Від складу залежать наявність і строки відвантаження</div></div></div>'}
+function whMenuB(btn){document.querySelectorAll('.whPickB.open').forEach(w=>{if(!btn||w!==btn.parentNode){w.classList.remove('open');w.firstChild.setAttribute('aria-expanded','false')}});if(!btn)return;const w=btn.parentNode,o=w.classList.toggle('open');btn.setAttribute('aria-expanded',o)}
+document.addEventListener('click',e=>{if(!e.target.closest('.whPickB'))whMenuB()});document.addEventListener('keydown',e=>{if(e.key==='Escape')whMenuB()});
 function setWh(v){if(!WHS.includes(v))return;S.wh=v;S.mode='in';S.page=1;render();toast(v==='Київ'?'Склад Київ: усі товари в наявності, перемикача режимів немає (AC-05.5)':'Склад обслуговування: '+v)}
 function setMode(m){if(String(m).startsWith('wh:'))return setWh(m.slice(3));S.mode=m;S.page=1;render();toast(m==='kyiv'?'Товари додаткового складу Київ · доставка 1–2 тижні':m==='order'?'Товари під замовлення':'Товари в наявності на складі '+S.wh)}
 function exitImp(){S.imp=false;S.role='manager';go('manager');render()}
