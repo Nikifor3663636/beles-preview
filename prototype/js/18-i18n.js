@@ -6,7 +6,15 @@ const st=document.createElement('style');
 st.textContent='#gtEl,.goog-te-banner-frame,iframe.skiptranslate,#goog-gt-tt,.goog-te-balloon-frame,.goog-te-spinner-pos,body>.skiptranslate{display:none!important}body{top:0!important;position:static!important}.goog-text-highlight{background:none!important;box-shadow:none!important}font{background:none!important;box-shadow:none!important}';
 document.head.appendChild(st);
 /* назви брендів, ціни та логотип не перекладаємо */
-const noTr=()=>document.querySelectorAll('.logo,.br,.pr,.ftLang,.langB').forEach(e=>e.classList.add('notranslate'));
+const noTr=()=>{
+  document.querySelectorAll('.logo,.br,.pr,.ftLang,.langB,.badge-top').forEach(e=>e.classList.add('notranslate'));
+  /* «Хіт»: Google перекладає як «TOP», тому підставляємо слово вручну */
+  const hit=S.lang==='RU'?'Хит':'Хіт';
+  document.querySelectorAll('.badge-top').forEach(b=>{
+    if(b.title!==hit){b.title=hit;b.setAttribute('aria-label',hit)}
+    const l=b.querySelector('.productBadgeLabelB'); if(l&&l.textContent!==hit)l.textContent=hit;
+  });
+};
 
 function cookie(v){
   const h=location.hostname, exp=v?'':';expires=Thu, 01 Jan 1970 00:00:00 GMT';
@@ -35,7 +43,7 @@ window.setLangB=l=>{
   typeof header==='function'&&header();
   document.querySelectorAll('.ftLang button,.langB button').forEach(b=>b.classList.toggle('on',b.textContent.trim()===l));
   document.documentElement.lang=l==='RU'?'ru':'uk';
-  apply(l);
+  noTr();apply(l);
 };
 let saved=null;try{saved=localStorage.getItem(KEY)}catch(e){}
 const q=new URLSearchParams(location.search).get('lang');
@@ -45,5 +53,5 @@ want=TGT[S.lang]; cookie('/auto/'+want);
 const box=document.createElement('div');box.id='gtEl';document.body.appendChild(box);
 const s=document.createElement('script');s.src='https://translate.google.com/translate_a/element.js?cb=gtInitB';s.async=true;document.body.appendChild(s);
 /* нові блоки (SPA-рендер) — позначаємо, що не перекладати */
-let mq=0;new MutationObserver(()=>{if(ready&&!mq)mq=requestAnimationFrame(()=>{mq=0;noTr()})}).observe(document.body,{childList:true,subtree:true});
+let mq=0;new MutationObserver(()=>{if(!mq)mq=requestAnimationFrame(()=>{mq=0;noTr()})}).observe(document.body,{childList:true,subtree:true});
 })();
