@@ -68,9 +68,12 @@ const attr=(d,k)=>((d.a||[]).find(a=>a[0]===k)||[])[2];
 
 /* ---------- головна: реальні банери та товари ---------- */
 function bannerHref(b){const t=b.to||{};
+ const pm=(b.src||'').match(/\/ua\/(\d+)-[^/]*\/?$/);if(pm&&window.BELES_PROMO&&BELES_PROMO[pm[1]])return '#promo/'+pm[1];
  if(t.news)return '#news/'+encodeURIComponent(t.news);
  if(t.brand&&!t.cat){const br=brands.find(x=>norm(x)===norm(t.brand));return br?'#brand/'+encodeURIComponent(br):'#search/'+encodeURIComponent(t.brand)}
  const c=norm(t.cat);if(c){for(let g=0;g<tree.length;g++){if(norm(tree[g][0])===c)return '#dept/'+g;const s=tree[g][1].find(x=>norm(x)===c);if(s)return '#dept/'+g+'/'+encodeURIComponent(s)}
+  // підкатегорія глибшого рівня (напр. «Штучні ялинки і сосни»): шукаємо за тегом товарів
+  {const cnt={};let tag='';window.storeRows.forEach(r=>{const t=r[5].find(x=>norm(x)===c);if(!t)return;tag=t;r[4].forEach(g=>{if(tree[g]&&!COLL.test(tree[g][0]))cnt[g]=(cnt[g]||0)+1})});const best=Object.keys(cnt).sort((x,y)=>cnt[y]-cnt[x])[0];if(best!==undefined)return '#dept/'+best+'/'+encodeURIComponent(tag)}
   const g=tree.findIndex(([n])=>norm(n).includes(c)||c.includes(norm(n)));if(g>=0)return '#dept/'+g}
  if(t.brand){const br=brands.find(x=>norm(x)===norm(t.brand));if(br)return '#brand/'+encodeURIComponent(br)}
  return '#catalog/all'}
@@ -127,5 +130,11 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href="#info"],
 /* прямий перехід на реальний товар: ранній роутер ще не мав даних — повертаємо початкову адресу */
 const ih=window.__initHashB||'',im=ih.match(/^#product\/(\d+)/);if(im&&+im[1]>=BASE&&location.hash!==ih){const row=list[+im[1]-BASE];if(row&&ensureP(row))history.replaceState(null,'',ih)}
 /* перемальовуємо поточну сторінку вже з реальними даними */
+/* верхнє меню веде в ті ж розділи, що й на beles.com.ua */
+const NAVR=[[/^Новинки$/,/за останні 7/],[/^СПЕЦ/,/^СПЕЦ/],[/^Світові бренди$/,/^Світові бренди$/],[/^Іграшка Україна$/,/^Іграшка Україна$/],[/^Конструктори$/,/^Конструктори$/],[/^Ляльки$/,/^Ляльки/],[/^Дитячий транспорт$/,/^Дитячий транспорт$/],[/^Творчість/,/^Творчість/],[/^Спорт/,/^Спорт/],[/^Канцтовари$/,/^Канцелярські/],[/^Сезонні/,/^Сезонні/]];
+const navHref=txt=>{for(const [a,b] of NAVR)if(a.test(txt)){const g=tree.findIndex(([n])=>b.test(n));if(g>=0)return '#dept/'+g}return null};
+const fixNav=()=>document.querySelectorAll('nav.cats a').forEach(a=>{const h=navHref(a.textContent.trim());if(!h)return;a.setAttribute('href',h);const cur=decodeURIComponent(location.hash);a.classList.toggle('on',cur===h||cur.startsWith(h+'/'))});
+if(typeof header==='function'){const h0=header;header=function(){const r=h0.apply(this,arguments);try{fixNav()}catch(e){}return r}}
+addEventListener('hashchange',()=>setTimeout(fixNav,0));fixNav();
 try{route(true)}catch(e){console.error(e)}
 })();
