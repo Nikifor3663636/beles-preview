@@ -6,8 +6,9 @@ const enc=encodeURIComponent,phone=()=>matchMedia('(max-width:760px)').matches;
 const brandSet=new Set(brands),PAGE=48;
 const plural=n=>{const a=n%10,b=n%100;return a===1&&b!==11?'товар':a>=2&&a<=4&&(b<10||b>=20)?'товари':'товарів'};
 const fmt=n=>n.toLocaleString('uk-UA');
-/* категорія «А»: для демо-товарів — з картки, для решти каталогу — демо-розмітка */
-const isA=r=>{const p=demo.get(r[0]);return p?!!p.catA:r[0]%3===0};
+/* категорія «А»: реальні дані з beles.com.ua (js/17-catA-data.js) */
+const A_SET=window.storeCatA||new Set();
+const isA=r=>A_SET.has(r[0]);
 const brandOf=r=>{for(const t of r[5])if(brandSet.has(t))return t;return demo.get(r[0])?.brand||''};
 /* кількість товарів у кожній категорії — один прохід */
 const groupCount=new Array(tree.length).fill(0);
