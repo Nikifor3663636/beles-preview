@@ -148,29 +148,20 @@ const logoOf=n=>{const L=window.BRAND_LOGOS_B||{};const k=Object.keys(L).find(x=
 const catKey=(n,i)=>i<=2?null:catByName(n)||null;
 const poolOf=(n,i)=>{const v=P.filter(p=>p.img&&visible(p));if(i===0||i===1)return v.filter(p=>p.isNew);if(i===2)return v.filter(p=>p.sale);const k=catKey(n,i);if(k)return v.filter(p=>p.cat===k);if(BRANDLIKE.has(n))return v.filter(p=>p.brand&&p.brand!=='Без ТМ');return []};
 const mini=p=>'<a class="mp" href="#product/'+p.id+'"><span class="mi"><img src="'+p.img+'" alt="" loading="lazy">'+(p.sale?'<em>−'+Math.round((1-p.price/p.sale)*100)+'%</em>':p.isNew?'<em class="nw">NEW</em>':'')+'</span><span class="mn">'+esc(p.name)+'</span><span class="mpr"><b>'+money(p.price)+'</b>'+(p.sale?'<s>'+money(p.sale)+'</s>':'')+'</span></a>';
-const pane=i=>{const [n,subs]=TREE[i];const k=catKey(n,i);const pool=poolOf(n,i);
- const subList=k?[...new Set(P.filter(p=>p.cat===k&&p.sub).map(p=>p.sub))]:[];
- let body='';
- if(BRANDLIKE.has(n)&&i!==2){
-  body='<div class="btiles">'+subs.map(s=>{const lg=logoOf(s);return '<a class="bt'+(lg?'':' txt')+'" href="'+subHref(n,s,i)+'" title="'+esc(s)+'">'+(lg?'<img src="'+lg+'" alt="'+esc(s)+'">':'<span>'+esc(s)+'</span>')+'</a>'}).join('')+'</div>';
- } else if(subs.length){
-  body='<div class="stiles">'+subs.map(s=>{const j=subList.indexOf(s);const ps=window.storeRows.filter(r=>r[4].includes(i)&&r[5].includes(s));const ph=ps.length?{img:window.storePic(ps[0])}:null;
-   return '<a class="st" href="'+subHref(n,s,i)+'"><span class="sp">'+(ph?'<img src="'+ph.img+'" alt="" loading="lazy">':'<span class="ini">'+svg(ICO[i])+'</span>')+'</span><span class="stx"><b>'+esc(s)+'</b>'+(ps.length?'<small>'+ps.length+' товарів</small>':'')+'</span></a>'}).join('')+'</div>';
- } else body='<p class="muted">Підкатегорій немає.</p>';
- const strip=pool.length?'<div class="pop"><div class="poph"><b>'+(i===2?'Найбільші знижки':i<=1?'Щойно надійшли':'Популярне в розділі')+'</b><a href="'+topHref(n,i)+'">Усі товари ›</a></div><div class="mps">'+(i===2?pool.slice().sort((a,b)=>(b.sale-b.price)/b.sale-(a.sale-a.price)/a.sale):pool).slice(0,4).map(mini).join('')+'</div></div>':'';
- return '<div class="ph3"><h3>'+n+'</h3><a class="all" href="'+topHref(n,i)+'">Дивитися всі ›</a></div>'+body+strip+'<div class="foot"><a href="#hub">Всі категорії</a></div>'};
+const pane=i=>{const [n,subs]=TREE[i];
+ const body=subs.length?'<div class="slist">'+subs.map(x=>'<a href="'+subHref(n,x,i)+'">'+esc(x)+'</a>').join('')+'</div>':'<p class="muted">Підкатегорій немає.</p>';
+ return '<div class="ph3"><h3>'+n+'</h3><a class="all" href="'+topHref(n,i)+'">Усі товари розділу ›</a></div>'+body};
 const banProd=i=>{const [n]=TREE[i];const ps=poolOf(n,i).filter(p=>p.sale);const g=P.filter(p=>p.sale&&p.img&&visible(p));return (ps.length?ps:g).sort((a,b)=>(b.sale-b.price)/b.sale-(a.sale-a.price)/a.sale)[0]};
 const banHtml=i=>{const p=banProd(i);if(!p)return '';return '<a class="ban" href="#product/'+p.id+'"><small>BELES · гурт</small><b>СПЕЦПРОПОЗИЦІЯ<br>до −90%</b><span class="bimg"><img src="'+p.img+'" alt=""><em>−'+Math.round((1-p.price/p.sale)*100)+'%</em></span><span class="bnm">'+esc(p.name)+'</span><span class="bpr"><b>'+money(p.price)+'</b><s>'+money(p.sale)+'</s></span><span class="btn2">Дивитися</span></a>'};
 const isPhone=()=>matchMedia("(max-width:760px)").matches;
-const render=()=>{root.classList.remove('sub');root.innerHTML='<div class="bg"></div><div class="box"><div class="mhead"><button class="mback" type="button" aria-label="Назад">‹</button><b>Каталог товарів</b><button class="mx" type="button" aria-label="Закрити">×</button></div><nav class="rail">'+TREE.map(([n],i)=>'<a href="'+topHref(n,i)+'" data-i="'+i+'" class="'+(i===cur?'on':'')+'">'+svg(ICO[i])+'<span>'+n+'</span></a>').join('')+'</nav><div class="pane">'+pane(cur)+'</div>'+
- banHtml(cur)+'</div>';
+const render=()=>{root.classList.remove('sub');root.innerHTML='<div class="bg"></div><div class="box"><div class="mhead"><button class="mback" type="button" aria-label="Назад">‹</button><b>Каталог товарів</b><button class="mx" type="button" aria-label="Закрити">×</button></div><nav class="rail">'+TREE.map(([n],i)=>'<a href="'+topHref(n,i)+'" data-i="'+i+'" class="'+(i===cur?'on':'')+(BRANDLIKE.has(n)&&i!==2?' bl':'')+(i===2?' hot':'')+'"><span>'+n+'</span>'+(TREE[i][1].length?'<i class="chev">›</i>':'')+'</a>').join('')+'</nav><div class="pane">'+pane(cur)+'</div></div>';
  root.querySelector('.bg').onclick=()=>toggleMega(false);
  const title=root.querySelector('.mhead b');
  root.querySelector('.mx').onclick=()=>{openedAt=0;toggleMega(false)};
  root.querySelector('.mback').onclick=()=>{root.classList.remove('sub');title.textContent='Каталог товарів'};
  root.querySelectorAll('.rail a').forEach(a=>a.addEventListener('click',e=>{if(!isPhone())return;const i=+a.dataset.i;if(!TREE[i][1].length)return;
   e.preventDefault();e.stopImmediatePropagation();cur=i;const p=root.querySelector('.pane');p.innerHTML=pane(i);p.scrollTop=0;p.querySelectorAll('a').forEach(x=>x.addEventListener('click',()=>{openedAt=0;toggleMega(false)}));title.textContent=TREE[i][0];root.classList.add('sub')}));
- root.querySelectorAll('.rail a').forEach(a=>a.addEventListener('mouseenter',()=>{const i=+a.dataset.i;if(i===cur)return;cur=i;root.querySelectorAll('.rail a').forEach(x=>x.classList.toggle('on',x===a));root.querySelector('.pane').innerHTML=pane(i);const ob=root.querySelector('.box>.ban');if(ob){ob.outerHTML=banHtml(i)}}));
+ root.querySelectorAll('.rail a').forEach(a=>a.addEventListener('mouseenter',()=>{const i=+a.dataset.i;if(i===cur)return;cur=i;root.querySelectorAll('.rail a').forEach(x=>x.classList.toggle('on',x===a));root.querySelector('.pane').innerHTML=pane(i);}));
  root.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>toggleMega(false)))};
 // catalog button turns into «× Каталог товарів» while the menu is open (as on comfy.ua)
 const btn=()=>[...document.querySelectorAll('button')].find(b=>b.getAttribute('onclick')==='toggleMega()');

@@ -45,10 +45,10 @@ const hiB=(t,v)=>{const x=esc(t);if(!v)return x;const r=new RegExp('('+esc(v).re
 const suggB=e=>{if(e.target.id!=='q')return;const el=e.target;cancelAnimationFrame(suggQ);suggQ=requestAnimationFrame(()=>{
  const raw=el.value.trim(),f=norm(raw),sg=document.querySelector('#sugg');if(!sg)return;
  if(f.length<2){sg.classList.remove('on');sg.innerHTML='';return}
- const found=[];let total=0;for(let i=0;i<list.length;i++)if(indexed[i].includes(f)){total++;if(found.length<6)found.push(list[i])}
+ const found=[];let total=0;const okB=r=>demo.has(r[0])||!!(window.BP_PRICE&&BP_PRICE[r[0]]);for(let i=0;i<list.length;i++)if(indexed[i].includes(f)&&okB(list[i])){total++;if(found.length<6)found.push(list[i])}
  const br=brands.filter(b=>norm(b).includes(f)).slice(0,4);
  sg.innerHTML=(br.length?'<div class="cap faint" style="padding:4px 8px">Бренди</div><div class="row" style="flex-wrap:wrap;gap:6px;padding:4px 8px 10px">'+br.map(b=>'<a class="chip x" href="#brand/'+enc(b)+'">'+hiB(b,raw)+'</a>').join('')+'</div>':'')
-  +(found.length?'<div class="cap faint" style="padding:4px 8px">Товари</div>'+found.map(r=>{const d=demo.get(r[0]);return '<a class="it" href="'+esc(dest(r))+'"><img src="'+esc(photo(r))+'" alt="" decoding="async" width="44" height="44"><span class="sp" style="min-width:0"><span class="small" style="display:block;font-weight:600">'+hiB(r[1],raw)+'</span><span class="cap faint">Код '+hiB(String(r[0]),raw)+(d?.art?' · Арт. '+hiB(d.art,raw):'')+'</span></span></a>'}).join('')
+  +(found.length?'<div class="cap faint" style="padding:4px 8px">Товари</div>'+found.map(r=>{const d=demo.get(r[0]);return '<a class="it" href="'+esc(d?dest(r):'#product/'+(100000+list.indexOf(r)))+'"><img src="'+esc(photo(r))+'" alt="" decoding="async" width="44" height="44"><span class="sp" style="min-width:0"><span class="small" style="display:block;font-weight:600">'+hiB(r[1],raw)+'</span><span class="cap faint">Код '+hiB(String(r[0]),raw)+(d?.art?' · Арт. '+hiB(d.art,raw):'')+'</span></span></a>'}).join('')
    :'<div class="small faint" style="padding:8px">Нічого не знайдено за «'+esc(raw)+'»</div>')
   +(total?'<a class="btn sec" style="margin-top:6px;width:100%" href="#search/'+enc(raw)+'">Усі результати ('+total+') →</a>':'');
  sg.classList.add('on');

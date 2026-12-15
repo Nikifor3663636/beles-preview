@@ -4,7 +4,9 @@ const A=window.storeApiB;if(!A||typeof route!=='function')return;
 const {list,indexed,demo,photo,dest,norm,esc,keys,tree,brands}=A;
 const enc=encodeURIComponent,phone=()=>matchMedia('(max-width:760px)').matches;
 const brandSet=new Set(brands),PAGE=48;
-const hasP=id=>window.hasPriceB?hasPriceB(id):demo.has(id);
+const hasP=id=>!!(window.BP_PRICE&&BP_PRICE[id])||demo.has(id);
+const sold=r=>hasP(r[0]);
+const soldCount=list.reduce((n,r)=>n+(sold(r)?1:0),0);
 const plural=n=>{const a=n%10,b=n%100;return a===1&&b!==11?'товар':a>=2&&a<=4&&(b<10||b>=20)?'товари':'товарів'};
 const fmt=n=>n.toLocaleString('uk-UA');
 /* категорія «А»: реальні дані з beles.com.ua (js/17-catA-data.js) */
@@ -13,7 +15,7 @@ const isA=r=>A_SET.has(r[0]);
 const brandOf=r=>{for(const t of r[5])if(brandSet.has(t))return t;return demo.get(r[0])?.brand||''};
 /* кількість товарів у кожній категорії — один прохід */
 const groupCount=new Array(tree.length).fill(0);
-list.forEach(r=>r[4].forEach(g=>{if(g<groupCount.length)groupCount[g]++}));
+list.forEach(r=>{if(sold(r))r[4].forEach(g=>{if(g<groupCount.length)groupCount[g]++})});
 
 const css=document.createElement('style');css.id='catalogProCss';css.textContent=`
 #catProB{padding-top:18px;padding-bottom:40px}
@@ -147,7 +149,7 @@ function render(key,a,group,sub){
  const title=key==='search'?'Пошук: «'+st.q+'»':key==='brand'&&st.brands.size?[...st.brands][0]:sub||gName||'Усі товари';
  const subs=group!==undefined?tree[group][1]:[];
  /* підрахунок підкатегорій у межах категорії */
- let subCount={};if(subs.length){const ss=new Set(subs);list.forEach(r=>{if(r[4].includes(group))r[5].forEach(t=>{if(ss.has(t))subCount[t]=(subCount[t]||0)+1})})}
+ let subCount={};if(subs.length){const ss=new Set(subs);list.forEach(r=>{if(sold(r)&&r[4].includes(group))r[5].forEach(t=>{if(ss.has(t))subCount[t]=(subCount[t]||0)+1})})}
  const crumbs='<nav class="crB" aria-label="Навігація"><a href="#home">Головна</a>›<a href="#catalog/all">Каталог</a>'+(gName?'›<a href="#dept/'+group+'">'+esc(gName)+'</a>':'')+(sub?'›<span>'+esc(sub)+'</span>':'')+'</nav>';
  const chips=subs.length
   ?'<a href="#dept/'+group+'" class="'+(!sub?'on':'')+'">Усі <small>'+fmt(groupCount[group])+'</small></a>'+subs.filter(s=>subCount[s]).map(s=>'<a href="#dept/'+group+'/'+enc(s)+'" class="'+(s===sub?'on':'')+'">'+esc(s)+' <small>'+fmt(subCount[s])+'</small></a>').join('')
@@ -160,19 +162,18 @@ function render(key,a,group,sub){
   +(chips?'<div class="chipsB">'+chips+'</div>':'')
   +'<div class="cpB"><aside class="cfB" aria-label="Фільтри"><div class="shH">Фільтри<button type="button" data-act="close" aria-label="Закрити">×</button></div><div class="shB">'
    +'<div class="sqM"><input class="bq" data-act="q" type="search" placeholder="Назва або ID товару" value="'+esc(st.q)+'"></div>'
-   +'<div class="fsB"><h4>Категорії</h4><div class="catL"><a href="#catalog/all" class="'+(group===undefined&&key!=='brand'&&key!=='search'?'on':'')+'"><span>Усі товари</span><small>'+fmt(list.length)+'</small></a>'+catList+'</div></div>'
+   +'<div class="fsB"><h4>Категорії</h4><div class="catL"><a href="#catalog/all" class="'+(group===undefined&&key!=='brand'&&key!=='search'?'on':'')+'"><span>Усі товари</span><small>'+fmt(soldCount)+'</small></a>'+catList+'</div></div>'
    +'<div class="fsB"><h4>Бренди</h4><input class="bq" data-act="bq" type="search" placeholder="Пошук бренду" value="'+esc(st.bq)+'"><div id="brListB"></div></div>'
    +'<div class="fsB"><h4>Категорія «А»</h4><label class="chk"><input type="checkbox" data-act="catA" '+(st.catA?'checked':'')+'><span>Лише товари категорії «А»</span><small id="catACntB"></small></label></div>'
-   +'<div class="fsB"><h4>Ціни</h4><label class="chk"><input type="checkbox" data-act="priced" '+(st.priced?'checked':'')+'><span>Лише з цінами</span></label></div>'
    +'<button type="button" class="rst" data-act="reset">Скинути фільтри</button></div>'
    +'<div class="shF"><button type="button" class="rs" data-act="reset">Скинути</button><button type="button" class="ok" data-act="close" id="sheetOkB">Показати</button></div></aside>'
   +'<section class="cmB"><div class="ctB"><button type="button" class="fb" data-act="open">'+ic('filter',18)+'Фільтри<i id="fCntB" hidden></i></button><label class="sq">'+ic('search',18)+'<input data-act="q" type="search" placeholder="Пошук у каталозі: назва або ID" value="'+esc(st.q)+'" aria-label="Пошук у каталозі"></label>'
-   +'<select data-act="sort" aria-label="Сортування">'+[['rec','Рекомендовані'],['new','Спершу нові'],['priced','Спершу з цінами'],['az','Назва А → Я'],['za','Назва Я → А']].map(([k,l])=>'<option value="'+k+'"'+(st.sort===k?' selected':'')+'>'+l+'</option>').join('')+'</select></div>'
+   +'<select data-act="sort" aria-label="Сортування">'+[['rec','Рекомендовані'],['new','Спершу нові'],['az','Назва А → Я'],['za','Назва Я → А']].map(([k,l])=>'<option value="'+k+'"'+(st.sort===k?' selected':'')+'>'+l+'</option>').join('')+'</select></div>'
    +'<div class="actB" id="actB"></div><div class="storeGrid" id="gridB"></div><div class="moreB" id="moreB"></div></section></div></div>';
  const root=host.querySelector('#catProB');
  /* панель категорій прокручується до вибраного розділу, щоб розкриті підкатегорії було видно */
  if(group!==undefined)requestAnimationFrame(()=>{const cf=root.querySelector('.cfB'),el=root.querySelector('.catL > a[href="#dept/'+group+'"]');if(!cf||!el)return;const shB=cf.querySelector('.shB');const box=getComputedStyle(cf).overflowY==='auto'?cf:shB;if(!box)return;box.scrollTop+=el.getBoundingClientRect().top-box.getBoundingClientRect().top-56});
- const base=[];for(let i=0;i<list.length;i++){const r=list[i];if(group!==undefined&&!r[4].includes(group))continue;if(sub&&!r[5].includes(sub))continue;base.push(i)}
+ const base=[];for(let i=0;i<list.length;i++){const r=list[i];if(!sold(r))continue;if(group!==undefined&&!r[4].includes(group))continue;if(sub&&!r[5].includes(sub))continue;base.push(i)}
  let qT=0;
  const paint=()=>{
   const f=norm(st.q);
@@ -209,14 +210,14 @@ function render(key,a,group,sub){
    :'<div class="emptyB"><b>Нічого не знайдено</b>Спробуйте змінити запит або скинути фільтри.<br><button type="button" data-act="reset">Скинути фільтри</button></div>';
   root.querySelector('#moreB').innerHTML=out.length>shown?'<div class="bar"><i style="width:'+Math.round(shown/out.length*100)+'%"></i></div><small>Показано '+fmt(shown)+' з '+fmt(out.length)+'</small><button type="button" data-act="more">Показати ще '+Math.min(PAGE,out.length-shown)+'</button>':(out.length>PAGE?'<small>Показано всі '+fmt(out.length)+' '+plural(out.length)+'</small>':'');
  };
- const reset=()=>{st.brands.clear();st.priced=false;st.catA=false;root.querySelector('input[data-act=catA]').checked=false;st.q='';st.bq='';st.shown=PAGE;root.querySelectorAll('input[data-act=q]').forEach(x=>x.value='');root.querySelector('input[data-act=bq]').value='';root.querySelector('input[data-act=priced]').checked=false;paint()};
+ const reset=()=>{st.brands.clear();st.priced=false;st.catA=false;root.querySelector('input[data-act=catA]').checked=false;st.q='';st.bq='';st.shown=PAGE;root.querySelectorAll('input[data-act=q]').forEach(x=>x.value='');root.querySelector('input[data-act=bq]').value='';paint()};
  root.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(!t)return;const k=t.dataset.act;
   if(k==='more'){st.shown+=PAGE;paint()}
   else if(k==='allbr'){st.allBr=true;paint()}
   else if(k==='unbrand'){st.brands.delete(t.dataset.v);st.shown=PAGE;paint()}
   else if(k==='unq'){st.q='';root.querySelectorAll('input[data-act=q]').forEach(x=>x.value='');st.shown=PAGE;paint()}
   else if(k==='uncatA'){st.catA=false;root.querySelector('input[data-act=catA]').checked=false;st.shown=PAGE;paint()}
-  else if(k==='unpriced'){st.priced=false;root.querySelector('input[data-act=priced]').checked=false;st.shown=PAGE;paint()}
+  else if(k==='unpriced'){st.priced=false;st.shown=PAGE;paint()}
   else if(k==='reset')reset();
   else if(k==='open')document.body.classList.add('catSheetB');
   else if(k==='close')document.body.classList.remove('catSheetB');

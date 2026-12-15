@@ -1,0 +1,23 @@
+/* Меню «Каталог товарів» як на beles.com.ua: текстовий список розділів + прості списки підкатегорій */
+html body #megaC .box{grid-template-columns:300px minmax(0,1fr)}
+html body #megaC .rail{padding:6px 0;background:#fff}
+html body #megaC .rail a{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 14px 9px 16px;border-radius:0;border-bottom:1px dotted #d6d2c8;font-size:14.5px;line-height:1.3;color:#2b2b2b}
+html body #megaC .rail a:last-child{border-bottom:0}
+html body #megaC .rail a .chev{font-style:normal;font-size:20px;line-height:1;color:#8a8579;flex:none}
+html body #megaC .rail a.bl{font-weight:700}
+html body #megaC .rail a.hot{color:var(--pink,#e5306f);font-weight:700;text-transform:uppercase}
+html body #megaC .rail a:hover,html body #megaC .rail a.on{background:#e7e6e3;font-weight:inherit}
+html body #megaC .rail a.bl.on,html body #megaC .rail a.bl:hover{font-weight:700}
+html body #megaC .rail a.on .chev{color:#2b2b2b}
+html body #megaC .pane{padding:12px 28px 22px}
+html body #megaC .ph3{margin-bottom:8px}
+html body #megaC .ph3 h3{font-size:18px}
+html body #megaC .slist{columns:3 220px;column-gap:32px}
+html body #megaC .slist a{display:block;break-inside:avoid;padding:6px 0;color:#2b2b2b;text-decoration:none;font-size:14.5px;line-height:1.35}
+html body #megaC .slist a:hover{color:var(--pink,#e5306f)}
+@media(max-width:760px){
+ html body #megaC .box{grid-template-columns:100%}
+ html body #megaC .rail a{padding:13px 16px;font-size:15px}
+ html body #megaC .slist{columns:1}
+ html body #megaC .slist a{padding:12px 0;border-bottom:1px dotted #d6d2c8}
+}
