@@ -4,6 +4,7 @@ const A=window.storeApiB;if(!A||typeof route!=='function')return;
 const {list,indexed,demo,photo,dest,norm,esc,keys,tree,brands}=A;
 const enc=encodeURIComponent,phone=()=>matchMedia('(max-width:760px)').matches;
 const brandSet=new Set(brands),PAGE=48;
+const hasP=id=>window.hasPriceB?hasPriceB(id):demo.has(id);
 const plural=n=>{const a=n%10,b=n%100;return a===1&&b!==11?'товар':a>=2&&a<=4&&(b<10||b>=20)?'товари':'товарів'};
 const fmt=n=>n.toLocaleString('uk-UA');
 /* категорія «А»: реальні дані з beles.com.ua (js/17-catA-data.js) */
@@ -162,7 +163,7 @@ function render(key,a,group,sub){
    +'<div class="fsB"><h4>Категорії</h4><div class="catL"><a href="#catalog/all" class="'+(group===undefined&&key!=='brand'&&key!=='search'?'on':'')+'"><span>Усі товари</span><small>'+fmt(list.length)+'</small></a>'+catList+'</div></div>'
    +'<div class="fsB"><h4>Бренди</h4><input class="bq" data-act="bq" type="search" placeholder="Пошук бренду" value="'+esc(st.bq)+'"><div id="brListB"></div></div>'
    +'<div class="fsB"><h4>Категорія «А»</h4><label class="chk"><input type="checkbox" data-act="catA" '+(st.catA?'checked':'')+'><span>Лише товари категорії «А»</span><small id="catACntB"></small></label></div>'
-   +'<div class="fsB"><h4>Ціни</h4><label class="chk"><input type="checkbox" data-act="priced" '+(st.priced?'checked':'')+'><span>Лише з цінами в прототипі</span></label></div>'
+   +'<div class="fsB"><h4>Ціни</h4><label class="chk"><input type="checkbox" data-act="priced" '+(st.priced?'checked':'')+'><span>Лише з цінами</span></label></div>'
    +'<button type="button" class="rst" data-act="reset">Скинути фільтри</button></div>'
    +'<div class="shF"><button type="button" class="rs" data-act="reset">Скинути</button><button type="button" class="ok" data-act="close" id="sheetOkB">Показати</button></div></aside>'
   +'<section class="cmB"><div class="ctB"><button type="button" class="fb" data-act="open">'+ic('filter',18)+'Фільтри<i id="fCntB" hidden></i></button><label class="sq">'+ic('search',18)+'<input data-act="q" type="search" placeholder="Пошук у каталозі: назва або ID" value="'+esc(st.q)+'" aria-label="Пошук у каталозі"></label>'
@@ -173,7 +174,7 @@ function render(key,a,group,sub){
  let qT=0;
  const paint=()=>{
   const f=norm(st.q);
-  const pre=base.filter(i=>(!f||indexed[i].includes(f))&&(!st.priced||demo.has(list[i][0])));
+  const pre=base.filter(i=>(!f||indexed[i].includes(f))&&(!st.priced||hasP(list[i][0])));
   /* лічильник «А» без урахування самого фільтра «А» */
   root.querySelector('#catACntB').textContent=fmt(pre.filter(i=>isA(list[i])).length);
   if(st.catA)for(let j=pre.length-1;j>=0;j--)if(!isA(list[pre[j]]))pre.splice(j,1);
@@ -182,7 +183,7 @@ function render(key,a,group,sub){
   let out=st.brands.size?pre.filter(i=>{const r=list[i];return [...st.brands].some(b=>r[5].includes(b)||norm(demo.get(r[0])?.brand)===norm(b))}):pre;
   if(st.sort!=='rec'){out=out.slice();const L=i=>list[i];
    if(st.sort==='new')out.sort((x,y)=>L(y)[0]-L(x)[0]);
-   else if(st.sort==='priced')out.sort((x,y)=>(demo.has(L(y)[0])?1:0)-(demo.has(L(x)[0])?1:0));
+   else if(st.sort==='priced')out.sort((x,y)=>(hasP(L(y)[0])?1:0)-(hasP(L(x)[0])?1:0));
    else{const c=new Intl.Collator('uk');out.sort((x,y)=>c.compare(L(x)[1],L(y)[1])*(st.sort==='za'?-1:1))}}
   root.querySelector('#resultCount').textContent=fmt(out.length)+' '+plural(out.length);
   root.querySelector('#sheetOkB').textContent='Показати '+fmt(out.length)+' '+plural(out.length);
@@ -201,7 +202,7 @@ function render(key,a,group,sub){
   const n=st.brands.size+(st.catA?1:0)+(st.priced?1:0)+(st.q?1:0),fc=root.querySelector('#fCntB');fc.hidden=!n;fc.textContent=n;
   /* товари */
   const shown=Math.min(st.shown,out.length);
-  root.querySelector('#gridB').innerHTML=shown?out.slice(0,shown).map(i=>{const r=list[i];const p=demo.get(r[0]);if(p&&typeof card==='function')return card(p);const b=brandOf(r);
+  root.querySelector('#gridB').innerHTML=shown?out.slice(0,shown).map(i=>{const r=list[i];const p=demo.get(r[0])||(window.ensurePB&&ensurePB(r));if(p&&typeof card==='function')return card(p);const b=brandOf(r);
    return '<a class="extItem" href="'+esc(dest(r))+'" target="_blank" rel="noopener"><span class="im"><img loading="lazy" decoding="async" src="'+esc(photo(r))+'" alt="'+esc(r[1])+'"></span>'+(b?'<span class="br">'+esc(b)+'</span>':'')+'<b>'+esc(r[1])+'</b><small>ID '+r[0]+'</small><span class="go">Ціна на BELES ↗</span></a>'}).join('')
    :'<div class="emptyB"><b>Нічого не знайдено</b>Спробуйте змінити запит або скинути фільтри.<br><button type="button" data-act="reset">Скинути фільтри</button></div>';
   root.querySelector('#moreB').innerHTML=out.length>shown?'<div class="bar"><i style="width:'+Math.round(shown/out.length*100)+'%"></i></div><small>Показано '+fmt(shown)+' з '+fmt(out.length)+'</small><button type="button" data-act="more">Показати ще '+Math.min(PAGE,out.length-shown)+'</button>':(out.length>PAGE?'<small>Показано всі '+fmt(out.length)+' '+plural(out.length)+'</small>':'');
