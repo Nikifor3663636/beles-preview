@@ -14,9 +14,9 @@ body #app .pc.incart .buy .btn svg{display:block!important}
 body #app .pc.incart .st:not(:empty){grid-area:st;display:block!important;color:#992044;font-size:12px;background:#fff1f4;padding:4px;border-radius:7px}
 body #app .pc .pr b{font-size:clamp(13px,3.95vw,17px)!important;letter-spacing:-.35px}
 body #app .homePage .brandWrapB{margin:0!important;overflow:hidden}
-body #app #brandRail.allB{grid-template-rows:repeat(2,75px)!important;grid-auto-columns:calc((100% - 16px)/3)!important;grid-auto-flow:column!important;gap:8px!important;padding:0!important;margin:0!important;scroll-snap-type:x mandatory}
-body #app #brandRail.allB .brandTile{border-radius:12px!important;border:1px solid #e8e5e0!important;height:75px!important;padding:7px!important;box-shadow:none!important;scroll-snap-align:start}
-body #app #brandRail.allB .brandTile img{max-height:57px!important;max-width:100%!important;object-fit:contain}
+body #app #brandRail.allB{grid-template-rows:repeat(2,84px)!important;grid-auto-columns:calc((100% - 8px)/2)!important;grid-auto-flow:column!important;gap:8px!important;padding:0!important;margin:0!important;scroll-snap-type:x mandatory}
+body #app #brandRail.allB .brandTile{border-radius:12px!important;border:1px solid #e8e5e0!important;height:84px!important;padding:10px!important;box-shadow:none!important;scroll-snap-align:start}
+body #app #brandRail.allB .brandTile img{max-height:62px!important;max-width:100%!important;object-fit:contain}
 body #app .homeNews .grid{display:grid!important;grid-template-columns:none!important;grid-auto-flow:column!important;grid-auto-columns:100%!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px!important;padding:0!important;margin:0!important}
 body #app .homeNews .grid>*{width:100%!important;scroll-snap-align:center;min-width:0}
 body #app .homeNews .grid img{width:100%!important;height:auto!important;object-fit:contain}
