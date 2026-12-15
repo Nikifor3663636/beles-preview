@@ -75,10 +75,10 @@ function post(){if(busy)return;busy=true;try{
  const ms=document.querySelector('#hdr .mobileStock select');const app=document.getElementById('app');
  if(ms&&app&&phone()&&w&&!kyivClient()&&/^(product|search|cart|demoCatalog)/.test(h)&&!app.querySelector('.mobileStockB')){const d=document.createElement('div');d.className='mobileStock mobileStockB';const s2=ms.cloneNode(true);s2.value=S.mode;s2.onchange=()=>setMode(s2.value);d.appendChild(s2);app.prepend(d)}
  document.querySelectorAll('.mobileStock select').forEach(s=>s.classList.toggle('kyivB',S.mode==='kyiv'));
- // головна гурта: спочатку новинки й пропозиції, категорії та бренди — внизу
+ // головна (усі ролі, як у гурта): спочатку новинки й пропозиції, категорії та бренди — внизу
  const wrap=app&&app.querySelector('.wrap.homePage, .wrap');
  if(/^home/.test(h)&&wrap){const cats=wrap.querySelector(':scope>.openCategoriesB'),brands=wrap.querySelector(':scope>.brandStrip');
-  if(w&&!wrap.dataset.reB){wrap.dataset.reB=1;const news=wrap.querySelector(':scope>.homeNews');[cats,brands].forEach(x=>{if(x){news?news.before(x):wrap.appendChild(x)}})}}
+  if(!wrap.dataset.reB){wrap.dataset.reB=1;const news=wrap.querySelector(':scope>.homeNews');[cats,brands].forEach(x=>{if(x){news?news.before(x):wrap.appendChild(x)}})}}
  // ярлик ★ замість «Хіт» (FR-02.3); при розкритті — «Хіт»
  app&&app.querySelectorAll('.badge, .productBadgeB, .productBadgeB *').forEach(b=>{if(!b.children.length&&b.textContent.trim()==='Хіт'&&!b.classList.contains('productBadgeLabelB'))b.textContent='★'});
  // сортування «За популярністю»

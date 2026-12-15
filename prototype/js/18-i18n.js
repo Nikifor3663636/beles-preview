@@ -14,6 +14,9 @@ const noTr=()=>{
     if(b.title!==hit){b.title=hit;b.setAttribute('aria-label',hit)}
     const l=b.querySelector('.productBadgeLabelB'); if(l&&l.textContent!==hit)l.textContent=hit;
   });
+  /* «ТОП бренди»: Google перекладає як «Бренди TOP» */
+  const tb=S.lang==='RU'?'ТОП бренды':'ТОП бренди';
+  document.querySelectorAll('.brandStrip .h2,.brandStrip h2').forEach(h=>{if([...h.children].some(c=>c.tagName!=='FONT'))return;h.classList.add('notranslate');if(h.textContent!==tb)h.textContent=tb});
   document.querySelectorAll('.bd>.badge.b-top').forEach(b=>{b.classList.add('notranslate');if(b.textContent!=='★ '+hit)b.textContent='★ '+hit});
   /* UA: інтерфейс уже український — перекладаємо лише дані товарів (назви, залишки), щоб Google не псував текст сайту */
   const b=document.body;

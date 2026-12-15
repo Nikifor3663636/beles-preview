@@ -123,7 +123,7 @@ window.viewedSyncB=vSync;
 
 function post(){const h=(location.hash||'#home').slice(1);const app=document.getElementById('app');if(!app)return;
  if(/^home/.test(h)||h===''){const wrap=app.querySelector('.wrap');const hero=wrap&&wrap.querySelector(':scope>.hero');
-  if(wrap&&S.role!=='guest'&&!wrap.querySelector('.viewedB')){const news=wrap.querySelector(':scope>.homeNews');const spec=[...wrap.querySelectorAll(':scope>.sec.selection')].find(x=>x.querySelector('a[href="#catalog/sale"]'));const t=document.createElement('div');t.innerHTML=viewed();const sec=t.firstElementChild;if(sec){/* «Ви переглядали» — одразу після «Спеціальних пропозицій» */spec?spec.after(sec):news?news.before(sec):wrap.appendChild(sec);requestAnimationFrame(()=>vSync(sec.querySelector('.gridV')))}}}
+  if(wrap&&!wrap.querySelector('.viewedB')){const news=wrap.querySelector(':scope>.homeNews');const spec=[...wrap.querySelectorAll(':scope>.sec.selection')].find(x=>x.querySelector('a[href="#catalog/sale"]'));const t=document.createElement('div');t.innerHTML=viewed();const sec=t.firstElementChild;if(sec){/* «Ви переглядали» — одразу після «Спеціальних пропозицій» */spec?spec.after(sec):news?news.before(sec):wrap.appendChild(sec);requestAnimationFrame(()=>vSync(sec.querySelector('.gridV')))}}}
 }
 let raf=0;const sched=()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;post()})};
 ['app','foot'].forEach(id=>{const el=document.getElementById(id);el&&new MutationObserver(sched).observe(el,{childList:true})});
