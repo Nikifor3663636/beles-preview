@@ -56,7 +56,8 @@ window.setColsB=c=>{if(c==='list'){S.view='list'}else{S.view='grid';S.colsB=c}re
 /* FR-03.15: неактивний клієнт */
 const doLogin0=doLogin;doLogin=from=>{const v=(document.getElementById('lg')?.value||'').toLowerCase();if(v.includes('block')){openModal('<div class="blockedB"><div class="h2">Доступ призупинено</div><p class="muted">Ви не входили на сайт понад 30 днів. Для повторної активації зверніться до вашого менеджера.</p><span class="ava">ОІ</span><b>Орест Ілясевич</b><a class="btn pri" href="tel:+380999428579">'+ic('phone',18)+' +38 (099) 942-85-79</a><button class="btn sec" onclick="closeModal()">Зрозуміло</button></div>');return}return doLogin0(from)};
 
-function pdpNav(h){const id=+h.split('/')[1];const p=P[id];if(!p)return;const app=document.getElementById('app');if(app.querySelector('.pdpNavB'))return;
+/* панель «Попередній / Повернутись у каталог / Наступний товар» прибрано на прохання замовника */
+function pdpNav(h){return;const id=+h.split('/')[1];const p=P[id];if(!p)return;const app=document.getElementById('app');if(app.querySelector('.pdpNavB'))return;
  const list=P.filter(x=>visible(x)&&x.cat===p.cat);const i=list.findIndex(x=>x.id===id);const prev=list[i-1],next=list[i+1];
  const nav=document.createElement('div');nav.className='pdpNavB';nav.innerHTML=(prev?'<a href="#product/'+prev.id+'">'+ic('left',16)+' Попередній товар</a>':'<a class="dis">'+ic('left',16)+' Попередній товар</a>')+'<a class="backB" href="#catalog/'+p.cat+'">Повернутись у каталог</a><span class="sp"></span>'+(next?'<a href="#product/'+next.id+'">Наступний товар '+ic('right',16)+'</a>':'<a class="dis">Наступний товар '+ic('right',16)+'</a>');
  const pin=app.querySelector('.pinfo');if(matchMedia('(max-width:760px)').matches&&pin){pin.appendChild(nav);return}const cr=app.querySelector('.crumbs');if(cr)cr.after(nav);else{const w=app.querySelector('.wrap')||app;w.prepend(nav)}}
