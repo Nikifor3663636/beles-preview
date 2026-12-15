@@ -13,7 +13,10 @@ const fmt=n=>n.toLocaleString('uk-UA');
 const A_SET=window.storeCatA||new Set();
 const isA=r=>A_SET.has(r[0]);
 /* склад товару: демо-товар — його avail; реальний — стабільно за ID (≈10% Київ, ≈15% під замовлення, решта в наявності) */
-const availOf=r=>{const d=demo.get(r[0]);if(d&&d.avail)return d.avail;const h=(Math.imul(r[0],2654435761)>>>0)%20;return h<2?'kyiv':h<5?'order':'in'};
+/* наявність залежить від складу обслуговування: у Львові, Хмельницькому й Мукачеві свої залишки; додатковий склад Київ спільний */
+const WH_SALT={'Львів':0,'Хмельницький':0x9e37,'Мукачево':0x51ed,'Київ':0x2545};
+const availOf=r=>{const d=demo.get(r[0]);if(d&&d.avail)return d.avail;const h=(Math.imul(r[0],2654435761)>>>0)%20;if(h<2)return 'kyiv';
+ const h2=(Math.imul(r[0]^(WH_SALT[S.wh]||0),0x85ebca6b)>>>0)%(S.wh==='Львів'?6:4);return h2===0?'order':'in'};
 window.availOfB=availOf;
 const modeOn=()=>typeof isW==='function'&&isW()&&!(typeof kyivClient==='function'&&kyivClient());
 const modeOk=r=>!modeOn()||availOf(r)===(S.mode||'in');
@@ -33,6 +36,7 @@ const css=document.createElement('style');css.id='catalogProCss';css.textContent
 #catProB .whNoteB{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 14px;border-radius:12px;background:var(--surface);font-size:14px;margin:-4px 0 14px}
 #catProB .whNoteB.kyiv{background:var(--yellowL)}
 #catProB .whNoteB .sp{flex:1}
+#catProB .whNoteB .whPickB{height:32px;background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
 #catProB .whNoteB button{height:32px;padding:0 12px;border-radius:8px;font-size:13px;font-weight:600;color:var(--ink2);box-shadow:inset 0 0 0 1px var(--line);background:#fff}
 #catProB .whNoteB button.on{color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
 #catProB .chipsB{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 0 14px;margin-bottom:4px}
@@ -151,7 +155,7 @@ route=keep=>{
   if(key==='brand'){const b=brands.find(x=>norm(x)===norm(a));if(b)st.brands.add(b);else st.q=a}
   if(key==='search')st.q=a;
  }
- if(st.mode!==S.mode){st.mode=S.mode;st.shown=PAGE}
+ if(st.mode!==S.mode+S.wh){st.mode=S.mode+S.wh;st.shown=PAGE}
  render(key,a,group,sub);
  if(!keep)scrollTo(0,0);
 };
@@ -172,7 +176,7 @@ function render(key,a,group,sub){
   return '<a href="#dept/'+i+'" data-g="'+i+'" class="'+(on?'on':'')+(ss.length?' hasSubB':'')+'"><span>'+esc(n)+'</span><small>'+fmt(groupCount[i])+'</small></a>'}).join('');
  host.innerHTML='<div class="wrap" id="catProB">'+crumbs
   +'<div class="hdB"><h1>'+esc(title)+'</h1><span class="cnt" id="resultCount"></span></div>'
-  +(modeOn()?(()=>{const [i,t,d]=(MODE_NOTE[S.mode]||MODE_NOTE.in)();return '<div class="whNoteB '+esc(S.mode)+'">'+ic(i,18)+'<span><b>'+esc(t)+'.</b> <span class="muted">'+esc(d)+'</span></span><span class="sp"></span>'+[['in',S.wh],['order','Під замовлення'],['kyiv','Київ']].map(([k,l])=>'<button type="button" class="'+(S.mode===k?'on':'')+'" onclick="setMode(\''+k+'\')">'+esc(l)+'</button>').join('')+'</div>'})():'')
+  +(modeOn()?(()=>{const [i,t,d]=(MODE_NOTE[S.mode]||MODE_NOTE.in)();return '<div class="whNoteB '+esc(S.mode)+'">'+ic(i,18)+'<span><b>'+esc(t)+'.</b> <span class="muted">'+esc(d)+'</span></span><span class="sp"></span>'+(typeof whPick==='function'?whPick():'')+[['in','В наявності'],['order','Під замовлення'],['kyiv','Київ']].map(([k,l])=>'<button type="button" class="'+(S.mode===k?'on':'')+'" onclick="setMode(\''+k+'\')">'+esc(l)+'</button>').join('')+'</div>'})():'')
   +(chips?'<div class="chipsB">'+chips+'</div>':'')
   +'<div class="cpB"><aside class="cfB" aria-label="Фільтри"><div class="shH">Фільтри<button type="button" data-act="close" aria-label="Закрити">×</button></div><div class="shB">'
    +'<div class="sqM"><input class="bq" data-act="q" type="search" placeholder="Назва або ID товару" value="'+esc(st.q)+'"></div>'

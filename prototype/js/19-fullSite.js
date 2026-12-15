@@ -27,7 +27,9 @@ function ensureP(r){if(typeof r==='number'){const i=rowIx.get(r);if(i===undefine
  const id=BASE+rowIx.get(r[0]);if(P[id])return P[id];
  const [price,old,pack,fl,pct,bc]=x;const [brand,country]=(bc||'').split(' / ');
  const ck=catKey(r),subs=tree[keys[ck]]?.[1]||[];const p={id,cat:ck,sub:r[5].find(t=>subs.includes(t))||r[5].find(t=>!brands.includes(t))||CATS[ck][0],name:r[1],price,sale:old||0,salePct:pct||0,img:photo(r),art:'ID '+r[0],brand:brand||'Без ТМ',country:country||'—',age:'3+',
-  pack:pack||1,box:false,avail:window.availOfB?availOfB(r):'in',stock:9999,top:!!(fl&2),isNew:!!(fl&1),vip:false,bonus:r[0]%4===1,catA:!!(window.storeCatA&&storeCatA.has(r[0])),siteUrl:'https://beles.com.ua/ua/'+r[0]+'/',real:r[0]};
+  pack:pack||1,box:false,stock:9999,top:!!(fl&2),isNew:!!(fl&1),vip:false,bonus:r[0]%4===1,catA:!!(window.storeCatA&&storeCatA.has(r[0])),siteUrl:'https://beles.com.ua/ua/'+r[0]+'/',real:r[0]};
+ /* наявність рахується щоразу: змінюється разом зі складом обслуговування */
+ Object.defineProperty(p,'avail',{get:()=>window.availOfB?availOfB(r):'in',set(){},enumerable:true,configurable:true});
  P[id]=p;return p}
 window.ensurePB=ensureP;
 

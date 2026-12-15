@@ -76,3 +76,9 @@ html body nav.cats .wrap::-webkit-scrollbar{display:none}
 }
 /* ── Заголовок товару: пропорційний розмір ── */
 @media(min-width:761px){html body #app .pdp .h1,html body #app .pdp h1{font-size:clamp(22px,2.1vw,30px);line-height:1.2}}
+
+/* ── Вибір складу обслуговування ── */
+.whPickB{display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 4px 0 12px;border-radius:var(--r-m,12px);background:var(--surface);font-size:14px;font-weight:600;color:var(--ink2);white-space:nowrap;flex:none;cursor:pointer}
+.whPickB span{color:var(--ink3);font-weight:500}
+.whPickB select{border:0;background:transparent;font:inherit;font-weight:700;color:var(--ink);height:100%;padding:0 6px;cursor:pointer;outline-offset:2px}
+@media(min-width:961px) and (max-width:1180px){html body header .whrow .whPickB>span{display:none}}
