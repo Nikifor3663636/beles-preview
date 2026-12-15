@@ -8,7 +8,7 @@ const css=document.createElement('style');css.id='whSheetCss';css.textContent=`
 .whChipB:active{transform:scale(.98)}
 .whChipB .whI{display:grid;place-items:center;width:30px;height:30px;flex:none;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.08)}
 .whChipB b{font-weight:700}
-.whChipB .dot{width:4px;height:4px;border-radius:50%;background:var(--ink3);flex:none}
+.whChipB .sepB{display:block;width:4px;height:4px;padding:0;border-radius:50%;background:var(--ink3);flex:none}
 .whChipB .md{color:var(--ink2);font-weight:600;overflow:hidden;text-overflow:ellipsis}
 .whChipB>.i:last-child{color:var(--ink3);flex:none}
 .whChipB.kyiv{background:var(--yellowL)}
@@ -41,13 +41,14 @@ const css=document.createElement('style');css.id='whSheetCss';css.textContent=`
 .whShB .lsB button>.i:last-child{color:var(--pink);flex:none}
 .whShB .ntB{display:flex;gap:8px;align-items:flex-start;margin:12px 4px 0;font-size:12.5px;color:var(--ink3)}
 @media(max-width:760px){
- #catProB .whNoteB{padding:10px 12px;font-size:13px;gap:8px}
+ #catProB .whNoteB{padding:10px 12px;font-size:13px;gap:8px;flex-wrap:nowrap;align-items:flex-start}
+ #catProB .whNoteB>.i{flex:none;margin-top:1px}
  #catProB .whNoteB>.sp,#catProB .whNoteB>.whPickB,#catProB .whNoteB>button{display:none}
 }`;document.head.appendChild(css);
 
 const modeOf=()=>MODES.find(m=>m[0]===S.mode)||MODES[0];
 const kyivC=()=>typeof kyivClient==='function'&&kyivClient();
-function chipHtml(){const k=kyivC(),m=modeOf();return '<span class="whI">'+ic(k?'wh':m[1],16)+'</span><b>'+S.wh+'</b><span class="dot"></span><span class="md">'+(k?'усе в наявності':m[2].replace('Додатковий склад: ',''))+'</span>'+ic('down',16)}
+function chipHtml(){const k=kyivC(),m=modeOf();return '<span class="whI">'+ic(k?'wh':m[1],16)+'</span><b>'+S.wh+'</b><span class="sepB"></span><span class="md">'+(k?'усе в наявності':m[2].replace('Додатковий склад: ',''))+'</span>'+ic('down',16)}
 function enhance(){
  document.querySelectorAll('.mobileStock select').forEach(sel=>{
   if(!sel.classList.contains('whHidB')){sel.classList.add('whHidB');const b=document.createElement('button');b.type='button';b.className='whChipB';b.setAttribute('aria-haspopup','dialog');b.onclick=openSheet;sel.after(b)}
@@ -66,7 +67,7 @@ function openSheet(){
    if(w){closeSheet();if(w.dataset.wh!==S.wh)setWh(w.dataset.wh)}else if(m){closeSheet();if(m.dataset.mode!==S.mode)setMode(m.dataset.mode)}});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sh.classList.contains('on'))closeSheet()})}
  sh.querySelector('.pnB').innerHTML=rows();sh.offsetHeight;sh.classList.add('on');document.documentElement.style.overflow='hidden';
- sh.querySelector('.lsB button.on')?.focus({preventScroll:true})}
+}
 function closeSheet(){if(!sh)return;sh.classList.remove('on');document.documentElement.style.overflow=''}
 window.openWhSheetB=openSheet;
 let q=0;new MutationObserver(()=>{if(!q)q=requestAnimationFrame(()=>{q=0;enhance()})}).observe(document.body,{childList:true,subtree:true});
