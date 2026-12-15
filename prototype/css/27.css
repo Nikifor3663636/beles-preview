@@ -14,3 +14,14 @@
  html body #megaC .ph3 h3{font-size:18px}
  html body #megaC .slist a{display:block;padding:12px 0;border-bottom:1px dotted #d6d2c8;color:#2b2b2b;text-decoration:none;font-size:15px;line-height:1.35}
 }
+/* Бічне дерево каталогу: підкатегорії у спливній панелі праворуч, як на beles.com.ua */
+#catProB .catL a.hasSubB{position:relative;padding-right:26px}
+#catProB .catL a.hasSubB::after{content:"›";position:absolute;right:8px;top:50%;transform:translateY(-52%);font-size:18px;line-height:1;color:#8a8579}
+#catProB .catL a.flyOn{background:#e7e6e3}
+#catFlyB{position:fixed;z-index:60;min-width:260px;max-width:340px;max-height:calc(100vh - 16px);overflow:auto;background:#fff;border-radius:10px;box-shadow:0 10px 32px rgba(0,0,0,.16),0 0 0 1px rgba(0,0,0,.05);padding:8px 0}
+#catFlyB[hidden]{display:none}
+#catFlyB a{display:flex;justify-content:space-between;gap:12px;padding:8px 18px;color:#2b2b2b;text-decoration:none;font-size:14.5px;line-height:1.3}
+#catFlyB a small{color:#8a8579;font-size:12.5px;flex:none}
+#catFlyB a:hover{background:#f3f2ef;color:var(--pink,#e5306f)}
+#catFlyB a.on{color:var(--pink,#e5306f);font-weight:600}
+#catFlyB .flyAll{font-weight:700;border-bottom:1px dotted #d6d2c8;margin-bottom:4px}

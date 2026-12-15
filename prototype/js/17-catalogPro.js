@@ -155,7 +155,7 @@ function render(key,a,group,sub){
   ?'<a href="#dept/'+group+'" class="'+(!sub?'on':'')+'">Усі <small>'+fmt(groupCount[group])+'</small></a>'+subs.filter(s=>subCount[s]).map(s=>'<a href="#dept/'+group+'/'+enc(s)+'" class="'+(s===sub?'on':'')+'">'+esc(s)+' <small>'+fmt(subCount[s])+'</small></a>').join('')
   :tree.map(([n],i)=>groupCount[i]?'<a href="#dept/'+i+'" class="'+(i===group?'on':'')+'">'+esc(n)+' <small>'+fmt(groupCount[i])+'</small></a>':'').join('');
  const catList=tree.map(([n,ss],i)=>{if(!groupCount[i])return '';const on=i===group;
-  return '<a href="#dept/'+i+'" class="'+(on?'on':'')+'"><span>'+esc(n)+'</span><small>'+fmt(groupCount[i])+'</small></a>'}).join('');
+  return '<a href="#dept/'+i+'" data-g="'+i+'" class="'+(on?'on':'')+(ss.length?' hasSubB':'')+'"><span>'+esc(n)+'</span><small>'+fmt(groupCount[i])+'</small></a>'}).join('');
  host.innerHTML='<div class="wrap" id="catProB">'+crumbs
   +'<div class="hdB"><h1>'+esc(title)+'</h1><span class="cnt" id="resultCount"></span></div>'
   +(chips?'<div class="chipsB">'+chips+'</div>':'')
@@ -170,6 +170,18 @@ function render(key,a,group,sub){
    +'<select data-act="sort" aria-label="Сортування">'+[['rec','Рекомендовані'],['new','Спершу нові'],['az','Назва А → Я'],['za','Назва Я → А']].map(([k,l])=>'<option value="'+k+'"'+(st.sort===k?' selected':'')+'>'+l+'</option>').join('')+'</select></div>'
    +'<div class="actB" id="actB"></div><div class="storeGrid" id="gridB"></div><div class="moreB" id="moreB"></div></section></div></div>';
  const root=host.querySelector('#catProB');
+ if(!phone()){const fly=document.getElementById('catFlyB')||document.body.appendChild(Object.assign(document.createElement('div'),{id:'catFlyB'}));fly.hidden=true;let hideT=0,curG=-1;
+  const close=()=>{fly.hidden=true;curG=-1;root.querySelectorAll('.catL a.flyOn').forEach(x=>x.classList.remove('flyOn'))};
+  const counts=g=>{const c={};list.forEach(r=>{if(sold(r)&&r[4].includes(g))r[5].forEach(t=>{c[t]=(c[t]||0)+1})});return c};
+  root.querySelectorAll('.catL a[data-g]').forEach(a=>{
+   a.addEventListener('mouseenter',()=>{clearTimeout(hideT);const g=+a.dataset.g;const ss=(tree[g]||[])[1]||[];if(!ss.length){close();return}
+    if(g!==curG){const c=counts(g);const items=ss.filter(x=>c[x]);if(!items.length){close();return}
+     fly.innerHTML='<a class="flyAll" href="#dept/'+g+'">Усі товари <small>'+fmt(groupCount[g])+'</small></a>'+items.map(x=>'<a href="#dept/'+g+'/'+enc(x)+'"'+(g===group&&x===sub?' class="on"':'')+'>'+esc(x)+' <small>'+fmt(c[x])+'</small></a>').join('');curG=g}
+    root.querySelectorAll('.catL a.flyOn').forEach(x=>x.classList.remove('flyOn'));a.classList.add('flyOn');
+    const b=a.getBoundingClientRect();fly.hidden=false;fly.style.left=Math.round(b.right+4)+'px';const h=fly.offsetHeight;fly.style.top=Math.round(Math.max(8,Math.min(b.top-8,innerHeight-h-8)))+'px'});
+   a.addEventListener('mouseleave',()=>{hideT=setTimeout(close,180)})});
+  fly.onmouseenter=()=>clearTimeout(hideT);fly.onmouseleave=()=>{hideT=setTimeout(close,180)};fly.onclick=e=>{if(e.target.closest('a'))close()};
+  root.querySelector('.cfB')?.addEventListener('scroll',close,{passive:true});window.__catFlyCloseB=close;if(!window.__catFlyRegB){window.__catFlyRegB=1;const c=()=>window.__catFlyCloseB&&__catFlyCloseB();addEventListener('hashchange',c);addEventListener('scroll',c,{passive:true})}}
  /* панель категорій прокручується до вибраного розділу, щоб розкриті підкатегорії було видно */
  if(group!==undefined)requestAnimationFrame(()=>{const cf=root.querySelector('.cfB'),el=root.querySelector('.catL > a[href="#dept/'+group+'"]');if(!cf||!el)return;const shB=cf.querySelector('.shB');const box=getComputedStyle(cf).overflowY==='auto'?cf:shB;if(!box)return;box.scrollTop+=el.getBoundingClientRect().top-box.getBoundingClientRect().top-56});
  const base=[];for(let i=0;i<list.length;i++){const r=list[i];if(!sold(r))continue;if(group!==undefined&&!r[4].includes(group))continue;if(sub&&!r[5].includes(sub))continue;base.push(i)}
