@@ -22,3 +22,9 @@ html body .pdp .bd{display:flex!important;flex-direction:column;align-items:flex
  html body #app .homePage .selectionRail::-webkit-scrollbar{display:none}
  html body #app .homePage .selectionRail>*{flex:0 0 47%!important;max-width:none!important;min-width:0;scroll-snap-align:start}
 }
+/* плашка «Бонуси» в шапці */
+html body .bonusPillB{background:#efe9fb;text-decoration:none;color:inherit;display:block}
+html body .bonusPillB small{color:#6d3fc0}
+html body .bonusPillB:hover{background:#e5dcf8}
+html body .mobileBonusB{color:#6d3fc0!important;margin-left:6px;white-space:nowrap}
+@media(max-width:420px){html body #hdr .topbar .wrap:has(.mobileBonusB) .rateM{display:none!important}}

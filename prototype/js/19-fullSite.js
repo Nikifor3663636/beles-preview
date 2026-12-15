@@ -134,7 +134,11 @@ const ih=window.__initHashB||'',im=ih.match(/^#product\/(\d+)/);if(im&&+im[1]>=B
 const NAVR=[[/^Новинки$/,/за останні 7/],[/^СПЕЦ/,/^СПЕЦ/],[/^Світові бренди$/,/^Світові бренди$/],[/^Іграшка Україна$/,/^Іграшка Україна$/],[/^Конструктори$/,/^Конструктори$/],[/^Ляльки$/,/^Ляльки/],[/^Дитячий транспорт$/,/^Дитячий транспорт$/],[/^Творчість/,/^Творчість/],[/^Спорт/,/^Спорт/],[/^Канцтовари$/,/^Канцелярські/],[/^Сезонні/,/^Сезонні/]];
 const navHref=txt=>{for(const [a,b] of NAVR)if(a.test(txt)){const g=tree.findIndex(([n])=>b.test(n));if(g>=0)return '#dept/'+g}return null};
 const fixNav=()=>document.querySelectorAll('nav.cats a').forEach(a=>{const h=navHref(a.textContent.trim());if(!h)return;a.setAttribute('href',h);const cur=decodeURIComponent(location.hash);a.classList.toggle('on',cur===h||cur.startsWith(h+'/'))});
-if(typeof header==='function'){const h0=header;header=function(){const r=h0.apply(this,arguments);try{fixNav()}catch(e){}return r}}
+/* плашка «Бонуси» поруч із «Заборгованістю» */
+const bonusPill=()=>{if(S.bonusClient===false||window.bonusSumB==null)return;const sum=money(window.bonusSumB);
+ const d=document.querySelector('#hdr .debt.desk, header .debt.desk');if(d&&!d.nextElementSibling?.classList.contains('bonusPillB'))d.insertAdjacentHTML('afterend','<a class="debt desk bonusPillB" href="#cab/bonus" title="Накопичені бонуси · списує менеджер"><small>Бонуси</small><b>'+sum+'</b></a>');
+ const m=document.querySelector('.mobileDebt:not(.mobileBonusB)');if(m&&!document.querySelector('.mobileBonusB'))m.insertAdjacentHTML('afterend','<a class="mobileDebt mobileBonusB" href="#cab/bonus" title="Бонуси" aria-label="Бонуси '+sum+'">★ '+Math.round(window.bonusSumB).toLocaleString('uk-UA')+' ₴</a>')};
+if(typeof header==='function'){const h0=header;header=function(){const r=h0.apply(this,arguments);try{fixNav()}catch(e){}try{bonusPill()}catch(e){}return r}};setTimeout(bonusPill,0);addEventListener('hashchange',()=>setTimeout(bonusPill,0));
 addEventListener('hashchange',()=>setTimeout(fixNav,0));fixNav();
 /* «Каталог» (#hub): реальні розділи BELES замість демо-категорій */
 if(typeof hubPage==='function'){

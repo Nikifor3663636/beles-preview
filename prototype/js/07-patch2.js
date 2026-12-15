@@ -15,7 +15,7 @@ S.bonusClient=S.bonusClient!==false;
 const bonusSum=4870;
 const showBonus=p=>isW()&&S.bonusClient&&p.bonus;
 /* % нарахування бонусу (демо; у робочій версії — з 1С) */
-const bonusPct=p=>p.bonusPct||[3,5,2,4][p.id%4];window.bonusPctB=bonusPct;
+const bonusPct=p=>p.bonusPct||[3,5,2,4][p.id%4];window.bonusSumB=bonusSum;window.bonusPctB=bonusPct;
 const prevBadges=productBadgesB;
 productBadgesB=p=>{const out=prevBadges(p);return showBonus(p)?out.replace('</div>',productBadgeB('bonus','+'+bonusPct(p)+'%','Бонус '+bonusPct(p)+'%')+'</div>'):out};
 const bonusBlock=()=>'<div class="bonusCardB"><span class="small muted">Накопичені бонуси · дані з 1С</span><b>'+money(bonusSum)+'</b><span class="small muted">Бонуси списує ваш персональний менеджер під час підтвердження замовлення. На сайті списання недоступне.</span></div>';
