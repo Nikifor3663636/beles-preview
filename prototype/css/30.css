@@ -1,0 +1,78 @@
+/* Професійний адаптив: точкові виправлення за аудитом 320–1920 px
+   Брейкпоінти: ≤760 телефон · 761–1023 планшет · 1024–1279 ноутбук · ≥1280 десктоп · ≥1440 широкий */
+
+/* ── Карточка: блок «кількість + У кошик» переноситься, а не вилазить за картку ── */
+html body .pc .buy{flex-wrap:wrap;min-width:0}
+html body .pc .buy>*{min-width:0}
+html body .pc .buy .btn.pri{flex:1 1 120px}
+
+/* ── Сторінка товару: довга назва переноситься, колонки не розпирає ── */
+html body #app .pdp>*{min-width:0}
+html body #app .pdp .h1,html body #app .pdp h1{overflow-wrap:anywhere;hyphens:auto}
+
+/* ── Меню категорій під шапкою: свайп без сірої смуги прокрутки ── */
+html body nav.cats .wrap{scrollbar-width:none;-ms-overflow-style:none}
+html body nav.cats .wrap::-webkit-scrollbar{display:none}
+
+/* ── Ноутбук / планшет горизонтально (961–1279): шапка у два ряди ── */
+@media(min-width:961px) and (max-width:1279px){
+ html body header.main .bar{flex-wrap:wrap;row-gap:10px;height:auto!important;padding-top:10px;padding-bottom:10px}
+ html body header.main .bar .search{order:20;flex:1 1 100%!important;max-width:none!important;width:100%!important;margin:0!important}
+ html body header.main .bar .btn.pri.desk{margin-right:auto}
+ html body header.main .cartbtn{white-space:nowrap}
+ html body nav.cats .wrap{gap:0 18px}
+ html body nav.cats .wrap a{font-size:13.5px;white-space:nowrap}
+}
+
+/* ── Планшет (761–1023) ── */
+@media(min-width:761px) and (max-width:1023px){
+ /* каталог: фільтри в нижній панелі (як на телефоні), товари в 3 колонки */
+ html body #catProB .storeGrid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ html body #catProB .ctB{margin-left:calc(-1 * var(--wrapPadB,14px));margin-right:calc(-1 * var(--wrapPadB,14px));padding-left:var(--wrapPadB,14px);padding-right:var(--wrapPadB,14px)}
+ html body #catProB .chipsB{display:flex!important;margin:0;padding:2px 0 12px}
+ html body #catProB .cfB{max-width:640px;left:50%!important;right:auto!important;width:100%;transform:translate(-50%,105%)}
+ html body.catSheetB #catProB .cfB{transform:translate(-50%,0)}
+ /* головна: стрічки по 3 картки */
+ html body #app .homePage .selectionRail{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ html body #app .homePage .selectionRail>:nth-child(n+4){display:none!important}
+ /* «Каталог» (#hub) у 2 колонки */
+ html body .hubL{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+/* ── Телефон ── */
+@media(max-width:760px){
+ /* читабельність: плашки та дрібні підписи не менше 11px */
+ html body .productBadgeB .productBadgeCoreB,html body .productBadgeB .productBadgeLabelB{font-size:11px}
+ /* зручні зони натискання (≥40px) для текстових посилань і дрібних кнопок */
+ html body #hdr .topbar .mobileDebt{min-height:32px;display:inline-flex;align-items:center}
+ html body #hdr .topbar .cur button,html body #hdr .topbar .langB button{min-width:32px;min-height:32px}
+ html body #app .sech a,html body #app .sec .all,html body #app .selection .sech a{min-height:40px;display:inline-flex;align-items:center}
+ html body #app .pdp .mobileBack{min-height:40px;display:flex;align-items:center}
+ html body #app .pdp .lnks button,html body #app .pdp .lnks a,html body #app .pdp .row>button.lnk{min-height:40px}
+ html body #app .lineNote,html body #app .cart .lnk,html body #app .checkout a.small{min-height:40px;display:inline-flex;align-items:center}
+ html body footer a{min-height:40px;display:inline-flex;align-items:center}
+ html body .hubI{min-height:64px}
+ html body #app .brandHeading>a{min-height:40px;display:inline-flex;align-items:center}
+ html body #app .mobileBack{min-height:40px;display:flex;align-items:center}
+ html body #app .productHelp button{min-height:40px}
+ html body #app .pterms a{min-height:40px;display:inline-flex;align-items:center}
+ html body #hdr .topbar .langB button,html body #hdr .topbar .cur button{min-width:34px;min-height:32px}
+ /* поле пошуку бренду в каталозі */
+ html body #catProB input[data-act=bq]{min-height:40px}
+}
+
+/* ── Рядок складів і менеджер (961–1279): без переносів ── */
+@media(min-width:961px) and (max-width:1279px){
+ html body header .whrow .seg button{white-space:nowrap;font-size:13px;padding-inline:10px}
+ html body header .whrow .mgr{white-space:nowrap;font-size:12.5px}
+}
+@media(min-width:961px) and (max-width:1180px){
+ html body header .whrow .wrap>.small.muted{display:none}
+}
+@media(min-width:961px) and (max-width:1100px){
+ html body header .whrow .mgr>span:not(.ava){font-size:0}
+ html body header .whrow .mgr>span:not(.ava) b{font-size:12.5px}
+ html body header .whrow .mgr>span:not(.ava) .faint,html body header .whrow .mgr>span:not(.ava) br{display:none}
+}
+/* ── Заголовок товару: пропорційний розмір ── */
+@media(min-width:761px){html body #app .pdp .h1,html body #app .pdp h1{font-size:clamp(22px,2.1vw,30px);line-height:1.2}}

@@ -84,7 +84,7 @@ const css=document.createElement('style');css.id='catalogProCss';css.textContent
 #catProB .emptyB b{display:block;font-size:18px;color:var(--ink);margin-bottom:6px}
 #catProB .emptyB button{margin-top:14px;height:40px;padding:0 18px;border-radius:10px;background:var(--yellow);font-weight:700}
 @media(max-width:1023px){#catProB .cpB{grid-template-columns:232px minmax(0,1fr);gap:18px}}
-@media(max-width:760px){
+@media(max-width:1023px){
  #catProB{padding-top:10px}
  #catProB .crB{display:none}
  #catProB .hdB{margin-bottom:10px}
@@ -172,7 +172,7 @@ function render(key,a,group,sub){
    +'<select data-act="sort" aria-label="Сортування">'+[['rec','Рекомендовані'],['new','Спершу нові'],['az','Назва А → Я'],['za','Назва Я → А']].map(([k,l])=>'<option value="'+k+'"'+(st.sort===k?' selected':'')+'>'+l+'</option>').join('')+'</select></div>'
    +'<div class="actB" id="actB"></div><div class="storeGrid" id="gridB"></div><div class="moreB" id="moreB"></div></section></div></div>';
  const root=host.querySelector('#catProB');
- if(!phone()){const fly=document.getElementById('catFlyB')||document.body.appendChild(Object.assign(document.createElement('div'),{id:'catFlyB'}));fly.hidden=true;let hideT=0,curG=-1;
+ if(!matchMedia('(max-width:1023px)').matches){const fly=document.getElementById('catFlyB')||document.body.appendChild(Object.assign(document.createElement('div'),{id:'catFlyB'}));fly.hidden=true;let hideT=0,curG=-1;
   const close=()=>{fly.hidden=true;curG=-1;root.querySelectorAll('.catL a.flyOn').forEach(x=>x.classList.remove('flyOn'))};
   const counts=g=>{const c={};list.forEach(r=>{if(sold(r)&&r[4].includes(g))r[5].forEach(t=>{c[t]=(c[t]||0)+1})});return c};
   root.querySelectorAll('.catL a[data-g]').forEach(a=>{
