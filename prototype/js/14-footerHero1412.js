@@ -38,6 +38,34 @@ const css=document.createElement('style');css.textContent=`
 #foot details{border:0}
 @media(min-width:761px){#foot details>summary{pointer-events:none;list-style:none}#foot details>summary::-webkit-details-marker{display:none}#foot details>summary .chev{display:none}}
 @media(max-width:1100px) and (min-width:761px){#foot .ftTop{grid-template-columns:1fr 1fr 1fr}#foot .ftBrand,#foot .ftContact{grid-column:span 3}}
+/* футер: рівна сітка й групи (десктоп) */
+@media(min-width:761px){
+ #foot .ftTop{grid-template-columns:minmax(240px,1.25fr) repeat(3,minmax(0,1fr)) minmax(280px,1.3fr);gap:40px;padding:56px 20px 44px;align-items:start}
+ #foot .ftCol h4,#foot .ftContact h4{font-size:12px;line-height:20px;letter-spacing:.08em;color:#fff;margin:0 0 14px}
+ #foot .ftCol details>div{display:flex;flex-direction:column;gap:2px}
+ #foot .ftCol a{padding:6px 0;line-height:20px;color:#c9c6be;transition:color .15s}
+ #foot .ftCol a:hover{color:#fff}
+ #foot .ftBrand{display:flex;flex-direction:column;align-items:flex-start}
+ #foot .ftLogo{padding:8px 12px}#foot .ftLogo img{height:30px}
+ #foot .ftAbout{margin:18px 0 0;line-height:21px}
+ #foot .ftSoc{margin-top:20px}
+ #foot .ftContact{margin-top:-24px;padding:24px;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)}
+ #foot .ftContact .ph{font-size:22px;line-height:28px}
+ #foot .ftContact .mt{margin:4px 0 14px;font-size:13px}
+ #foot .ftContact .ln{padding:6px 0;color:#c9c6be}#foot .ftContact .ln:hover{color:#fff}
+ #foot .ftCall{display:flex;width:100%;margin-top:16px}
+ #foot .ftBar .wrap{gap:16px 24px;padding:18px 20px}
+ #foot .ftBar .lg{gap:6px 20px}
+ #foot .ftBar .lg a:hover{color:#fff}
+ #foot .ftLang{gap:0;padding:2px;border-radius:10px;background:rgba(255,255,255,.07)}
+ #foot .ftLang button{height:26px;line-height:26px;padding:0 10px;border-radius:8px;font-size:12px}
+ #foot .ftLang button.on{background:rgba(255,255,255,.14)}
+}
+@media(max-width:1100px) and (min-width:761px){
+ #foot .ftTop{grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+ #foot .ftContact{margin-top:0}
+ #foot .ftCall{width:auto;display:inline-flex}
+}
 @media(max-width:760px){
  #foot .ftB{margin-top:28px}
  #foot .ftTop{display:flex;flex-direction:column;gap:0;padding:24px 16px 8px}
@@ -86,11 +114,11 @@ function footHTML(){const r=S.role,w=isW();
  return '<footer class="ftB"><div class="wrap ftTop">'+
   '<div class="ftBrand"><a href="#home" class="ftLogo"><img src="'+logo+'" alt="БЕЛЕС — дитячі товари"></a><p class="ftAbout">Дитячі іграшки та товари гуртом і в роздріб. Понад 350 000 товарів, власна доставка по Україні.</p><div class="ftSoc"><a href="https://t.me/beles_ukraine" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.6 19.9c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L5.9 13.4 1 11.9c-1.1-.3-1.1-1.1.2-1.6L20.5 2.9c.9-.3 1.7.2 1.4 1.4z"/></svg></a><a href="https://www.facebook.com/beles.com.ua" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-8h2.7l.4-3.2h-3.1V7.8c0-.9.3-1.5 1.6-1.5h1.7V3.4c-.3 0-1.3-.1-2.5-.1-2.4 0-4.1 1.5-4.1 4.2v2.3H7.5V13h2.7v8h3.3z"/></svg></a></div></div>'+
   col('Покупцям',[['info','Доставка і оплата'],['info','Умови співпраці'],['info','Питання та відповіді'],['news','Новини'],['contacts','Контакти']])+
-  col('Каталог',[['catalog/new','Новинки за 7 днів'],['catalog/sale','СПЕЦПРОПОЗИЦІЯ'],['catalog/brands','Бренди'],['catalog/konstr','Конструктори'],['catalog/lyalky','Ляльки'],['hub','Усі категорії']])+
+  col('Каталог',[['catalog/new','Новинки за 7 днів'],['catalog/sale','Спецпропозиції'],['catalog/brands','Бренди'],['catalog/konstr','Конструктори'],['catalog/lyalky','Ляльки'],['hub','Усі категорії']])+
   col(r==='guest'?'Вхід':'Кабінет',cab)+
   '<div class="ftContact"><h4>Контакти</h4><a class="ph" href="tel:+380680027776">+38 (068) 002-77-76</a><div class="mt">Пн–Пт 9:00–18:00 · Сб–Нд вихідні</div><a class="ln" href="mailto:info@beles.com.ua">'+I('mail')+'info@beles.com.ua</a><a class="ln" href="#contacts">'+I('wh')+'Адреси складів і самовивозу</a>'+
   (w?'<a class="ftCall" href="#cab/overview">'+I('user',18)+' Кабінет</a>':'<a class="ftCall" href="tel:+380680027776">'+I('phone',18)+' Зателефонувати</a>')+'</div>'+
-  '</div><div class="ftBar"><div class="wrap"><span>© 2026 ТОВ «Белес Україна»</span><span class="lg"><a href="#info">Публічна оферта</a><a href="#info">Політика конфіденційності</a><a href="javascript:void 0" onclick="typeof displayB===\'function\'?displayB(\'MD12\'):toast(\'Налаштування cookies\',\'info\')">Налаштування cookies</a><a href="#hub">Карта сайту</a></span><span class="sp"></span>'+pay+'<span class="ftLang"><button class="'+(S.lang!=='RU'?'on':'')+'" onclick="setLangB&&setLangB(\'UA\')">UA</button><button class="'+(S.lang==='RU'?'on':'')+'" onclick="setLangB&&setLangB(\'RU\')">RU</button></span></div></div></footer>'}
+  '</div><div class="ftBar"><div class="wrap"><span>© 2026 ТОВ «Белес Україна»</span><span class="lg"><a href="#info">Публічна оферта</a><a href="#info">Політика конфіденційності</a><a href="javascript:void 0" onclick="typeof displayB===\'function\'?displayB(\'MD12\'):toast(\'Налаштування cookies\',\'info\')">Налаштування cookies</a><a href="#hub">Карта сайту</a></span><span class="sp"></span>'+pay+'<span class="ftLang notranslate"><button class="'+(S.lang!=='RU'?'on':'')+'" onclick="setLangB&&setLangB(\'UA\')">UA</button><button class="'+(S.lang==='RU'?'on':'')+'" onclick="setLangB&&setLangB(\'RU\')">RU</button></span></div></div></footer>'}
 footer=()=>{const f=document.getElementById('foot');if(f)f.innerHTML=footHTML()};
 /* на мобільному розділи футера згорнуті, на десктопі відкриті */
 function syncDetails(){document.querySelectorAll('#foot .ftCol details').forEach(d=>{if(!phone())d.open=true;else if(!d.dataset.touched)d.open=false})}
