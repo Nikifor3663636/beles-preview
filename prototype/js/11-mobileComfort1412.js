@@ -58,12 +58,14 @@ const css=document.createElement('style');css.textContent=`
 
  /* пошук на весь екран */
  body.searchOnB{overflow:hidden}
- html body.searchOnB #hdr .wrap.bar{align-items:flex-start!important;position:relative!important;padding-right:104px!important}
+ html body.searchOnB #hdr .wrap.bar{align-items:flex-start!important;position:relative!important;padding-right:58px!important}
+ body.searchOnB #hdr #srch .box{height:48px!important}
+ body.searchOnB #hdr #srch input{font-size:16px}
  body.searchOnB #hdr{position:fixed!important;inset:0!important;top:0!important;z-index:300!important;background:#fff!important;overflow:auto;box-shadow:none!important}
  body.searchOnB #hdr .topbar,body.searchOnB #hdr .mobileStock,body.searchOnB #hdr header.main .bar>.logo{display:none!important}
  body.searchOnB #tabbarB{display:none!important}
  .srchCancelB{display:none}
- html body.searchOnB #hdr .wrap.bar>.srchCancelB{display:block!important;position:absolute!important;right:12px;top:8px;flex:none;font-weight:700;color:var(--pink);font-size:15px;padding:0 2px;height:42px}
+ html body.searchOnB #hdr .wrap.bar>.srchCancelB{display:block!important;position:absolute!important;right:10px;top:8px;flex:none;width:44px;height:48px;padding:0;display:grid!important;place-items:center;color:var(--ink);font-size:30px;line-height:1;font-weight:400}
  body.searchOnB #sugg.on{display:block!important;position:static!important;box-shadow:none!important;border:0!important;margin:6px -12px 0;padding:0 12px;max-height:none!important}
  body.searchOnB #sugg .it{min-height:56px}
  .srchHintB{display:none}
@@ -91,7 +93,7 @@ document.addEventListener('click',e=>{if(!phone())return;const b=e.target.closes
 const RECENT=['конструктор','лялька','біговел','слайм','машинка на радіокеруванні'];
 function hintHTML(){return '<div class="srchHintB"><h4>Часто шукають</h4><div class="chips">'+RECENT.map(r=>'<button type="button" data-q="'+r+'">'+ic('search',14)+r+'</button>').join('')+'</div><h4>Категорії</h4><div class="chips">'+Object.entries(CATS).slice(0,8).map(([k,c])=>'<a href="#catalog/'+k+'">'+c[0]+'</a>').join('')+'</div><h4>Шукайте за артикулом або штрихкодом</h4><div class="small muted">Наприклад: ELab-01-04 або 4820…</div></div>'}
 function openSearchB(){if(!phone()||document.body.classList.contains('searchOnB'))return;document.body.classList.add('searchOnB');const srch=document.getElementById('srch');if(!srch)return;
- const bar=srch.parentNode;if(!bar.querySelector('.srchCancelB')){const c=document.createElement('button');c.type='button';c.className='srchCancelB';c.textContent='Скасувати';c.onclick=closeSearchB;srch.after(c)}
+ const bar=srch.parentNode;if(!bar.querySelector('.srchCancelB')){const c=document.createElement('button');c.type='button';c.className='srchCancelB';c.textContent='×';c.setAttribute('aria-label','Закрити пошук');c.onclick=closeSearchB;srch.after(c)}
  if(!srch.querySelector('.srchHintB')){srch.insertAdjacentHTML('beforeend',hintHTML());srch.querySelectorAll('.srchHintB [data-q]').forEach(b=>b.onclick=()=>{const q=document.getElementById('q');q.value=b.dataset.q;closeSearchB();doSearch()})}}
 function closeSearchB(){document.body.classList.remove('searchOnB');const q=document.getElementById('q');q&&q.blur()}
 window.closeSearchB=closeSearchB;

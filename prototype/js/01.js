@@ -69,7 +69,7 @@ const TILES=[['Конструктори','box','1 240','konstr'],['Ляльки'
 const NAV=[['Новинки','new'],['СПЕЦПРОПОЗИЦІЯ','sale'],['Світові бренди','all'],['Іграшка Україна','all'],['Конструктори','konstr'],['Ляльки','lyalky'],['Дитячий транспорт','transport'],['Творчість','antistres'],['Спорт','transport'],['Канцтовари','all'],['Сезонні товари','all']];
 const plural=(n,a,b,c)=>{const m=n%10,h=n%100;return m===1&&h!==11?a:m>=2&&m<=4&&(h<12||h>14)?b:c};
 /* ---------- state ---------- */
-const S={role:'wholesale',wh:'Львів',mode:'in',cur:'UAH',cart:{},fav:new Set([7,13,22]),imp:false,view:'grid',sort:'new',f:{brand:new Set(),price:[0,6000],chips:new Set(),pk:new Set(),cn:new Set(),age:new Set()},per:9,more:0,page:1,orders:[],qtyDraft:{},promo:false};
+const S={role:'wholesale',wh:'Львів',mode:'in',cur:'UAH',cart:{},fav:new Set([7,13,22]),imp:false,view:'grid',sort:'new',f:{brand:new Set(),price:[0,6000],chips:new Set(),pk:new Set(),cn:new Set(),age:new Set()},per:18,more:0,page:1,orders:[],qtyDraft:{},promo:false};
 const ROLES=[['guest','Гість'],['retail','Роздріб'],['pending','Гурт · очікує'],['wholesale','Гурт'],['manager','Менеджер']];
 const isW=()=>S.role==='wholesale';
 const isRetailLike=()=>['guest','retail','pending'].includes(S.role)||S.role==='manager';
