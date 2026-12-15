@@ -3,7 +3,7 @@
 (function(){
 const KEY='belesLang', TGT={UA:'uk',RU:'ru'};
 const st=document.createElement('style');
-st.textContent='#gtEl,.goog-te-banner-frame,iframe.skiptranslate,#goog-gt-tt,.goog-te-balloon-frame,.goog-te-spinner-pos,body>.skiptranslate{display:none!important}body{top:0!important;position:static!important}.goog-text-highlight{background:none!important;box-shadow:none!important}font{background:none!important;box-shadow:none!important}';
+st.textContent='#gtEl,.goog-te-banner-frame,iframe.skiptranslate,#goog-gt-tt,#goog-gt-vt,.VIpgJd-ZVi9od-aZ2wEe-wOHMyf,.VIpgJd-ZVi9od-aZ2wEe-OiiCO,.VIpgJd-yAWNEb-L7lbkb,.VIpgJd-yAWNEb-hvhgNd,.goog-te-balloon-frame,.goog-te-spinner-pos,body>.skiptranslate{display:none!important}body{top:0!important;position:static!important}.goog-text-highlight{background:none!important;box-shadow:none!important}font{background:none!important;box-shadow:none!important}.VIpgJd-yAWNEb-VIpgJd-fmcmS-sn54Q{background:none!important;box-shadow:none!important}';
 document.head.appendChild(st);
 /* назви брендів, ціни та логотип не перекладаємо */
 const noTr=()=>{
