@@ -55,7 +55,8 @@ const css=document.createElement('style');css.textContent=`
  #foot .ftContact .ln{padding:6px 0;color:#c9c6be}#foot .ftContact .ln:hover{color:#fff}
  #foot .ftCall{display:flex;width:100%;margin-top:16px}
  #foot .ftBar .wrap{gap:16px 24px;padding:18px 20px}
- #foot .ftBar .lg{gap:6px 20px}
+ #foot .ftBar .lg{gap:6px 20px;align-items:center}
+ #foot .ftBar .lg a{margin:0}
  #foot .ftBar .lg a:hover{color:#fff}
  #foot .ftLang{gap:0;padding:2px;border-radius:10px;background:rgba(255,255,255,.07)}
  #foot .ftLang button{height:26px;line-height:26px;padding:0 10px;border-radius:8px;font-size:12px}
