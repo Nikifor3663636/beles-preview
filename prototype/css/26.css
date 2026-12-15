@@ -1,0 +1,19 @@
+/* Широкий режим для великих моніторів: контент на всю ширину, більше товарів у ряд */
+@media (min-width:1440px){
+ html body .wrap{max-width:none;padding-inline:clamp(24px,2.2vw,48px)}
+ html body .demobar .wrap{padding-inline:12px}
+ html body #megaC .box{max-width:none}
+ /* сітки та стрічки товарів: стільки колонок, скільки влізе */
+ html body #app .grid,html body #app .grid.c3{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+ html body #catProB .storeGrid{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+ html body #catProB .cpB{grid-template-columns:288px minmax(0,1fr)}
+ /* сторінка товару і тексти не розтягуються до нечитабельного */
+ html body #app .pdp{max-width:1500px}
+ html body .infoB article{max-width:1100px}
+}
+@media (min-width:2200px){
+ html body #catProB .storeGrid,html body #app .grid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+}
+/* стрічки на головній: 6 товарів на широкому екрані, 4 — на звичайному десктопі */
+@media (min-width:761px) and (max-width:1439px){html body #app .selectionRail>:nth-child(n+5){display:none!important}}
+@media (min-width:1440px){html body #app .selectionRail{grid-template-columns:repeat(6,minmax(0,1fr))!important}}

@@ -75,7 +75,7 @@ function bannerHref(b){const t=b.to||{};
  if(t.brand){const br=brands.find(x=>norm(x)===norm(t.brand));if(br)return '#brand/'+encodeURIComponent(br)}
  return '#catalog/all'}
 const realNew=[],realSale=[];
-(function pick(){const ids=Object.keys(PR).map(Number).sort((a,b)=>b-a);for(const sid of ids){const x=PR[sid];if(!rowIx.has(sid))continue;if(x[3]&1&&realNew.length<8)realNew.push(sid);if(x[1]&&realSale.length<8)realSale.push(sid);if(realNew.length>=8&&realSale.length>=8)break}})();
+(function pick(){const ids=Object.keys(PR).map(Number).sort((a,b)=>b-a);for(const sid of ids){const x=PR[sid];if(!rowIx.has(sid))continue;if(x[3]&1&&realNew.length<12)realNew.push(sid);if(x[1]&&realSale.length<6)realSale.push(sid);if(realNew.length>=12&&realSale.length>=6)break}})();
 const home0=home;home=()=>{home0();if(!BAN.length)return;const app=document.getElementById('app');const hero=app.querySelector('.hero');
  const m=phone();
  if(hero){const main=BAN.slice(0,BAN.length);
@@ -83,8 +83,8 @@ const home0=home;home=()=>{home0();if(!BAN.length)return;const app=document.getE
   const side=hero.querySelector('.side');if(side){const s=BAN.slice(-2);side.innerHTML=s.map(b=>'<a class="bn" href="'+bannerHref(b)+'"><img decoding="async" loading="lazy" src="'+b.d+'" alt=""></a>').join('')}
   clearInterval(slideT);slideT=setInterval(()=>slideTo((slideI+1)%main.length),5000)}
  const secs=[...app.querySelectorAll('.sec')];
- const put=(re,arr)=>{const s=secs.find(x=>re.test(x.querySelector('.h2')?.textContent||''));const g=s&&s.querySelector('.selectionRail,.grid');const ps=arr.map(ensureP).filter(p=>p&&visible(p)).slice(0,4);if(g&&ps.length)g.innerHTML=ps.map(card).join('')};
- put(/Новинки за 7/,realNew.slice(0,4));put(/Новинки за 15/,realNew.slice(4));put(/СПЕЦПРОПОЗИЦІЯ|Спеціальні пропозиції/i,realSale);
+ const put=(re,arr)=>{const s=secs.find(x=>re.test(x.querySelector('.h2')?.textContent||''));const g=s&&s.querySelector('.selectionRail,.grid');const ps=arr.map(ensureP).filter(p=>p&&visible(p)).slice(0,6);if(g&&ps.length)g.innerHTML=ps.map(card).join('')};
+ put(/Новинки за 7/,realNew.slice(0,6));put(/Новинки за 15/,realNew.slice(6));put(/СПЕЦПРОПОЗИЦІЯ|Спеціальні пропозиції/i,realSale);
  /* новини на головній → внутрішні сторінки */
  const slugs=new Set((INFO.news?.posts||[]).map(x=>x.slug));app.querySelectorAll('a[href*="beles.com.ua/ua/blog/"]').forEach(a=>{const sl=a.getAttribute('href').replace(/\/$/,'').split('/').pop();if(slugs.has(sl)){a.href='#news/'+encodeURIComponent(sl);a.removeAttribute('target')}})};
 
