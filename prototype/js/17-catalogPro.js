@@ -106,14 +106,12 @@ const css=document.createElement('style');css.id='catalogProCss';css.textContent
  #catProB .extItem b{font-size:13px;line-height:17px}
 }
 @media(min-width:761px){#catProB .cfB .sqM{display:none}}
-/* популярні категорії на мобільному: сітка 3×2 замість обрізаної стрічки кружечків */
+/* популярні категорії на мобільному: сітка 2 колонки, білі картки як у «Новинках» */
 @media(max-width:760px){
- html body #app .photoCategories{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;overflow:visible!important;margin:0!important;padding:0!important}
- html body #app .photoCategories .tile{width:auto!important;display:flex!important;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px!important;padding:8px 6px 10px!important;border-radius:16px!important;background:#fff6d7!important;min-height:0!important;text-align:center}
- html body #app .photoCategories .tile:nth-child(3n+2){background:#fceaf1!important}
- html body #app .photoCategories .tile:nth-child(3n){background:#eaf5fb!important}
- html body #app .photoCategories .tile>img{width:100%!important;height:auto!important;aspect-ratio:1;border-radius:12px!important;border:0!important;background:#fff!important;padding:6px!important;object-fit:contain}
- html body #app .photoCategories .tile b{font-size:12px!important;line-height:15px!important;font-weight:700!important;min-height:30px;display:flex;align-items:center;justify-content:center;overflow-wrap:anywhere}
+ html body #app .photoCategories{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;overflow:visible!important;margin:0!important;padding:0!important}
+ html body #app .photoCategories .tile,html body #app .photoCategories .tile:nth-child(n){width:auto!important;display:flex!important;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:10px!important;padding:9px 9px 12px!important;border-radius:16px!important;background:#fff!important;border:1px solid #ebe8e3!important;box-shadow:0 2px 6px rgba(64,35,0,.02)!important;min-height:0!important;text-align:left}
+ html body #app .photoCategories .tile>img{width:100%!important;height:auto!important;aspect-ratio:1;border-radius:12px!important;border:0!important;background:#fff!important;padding:0!important;object-fit:contain}
+ html body #app .photoCategories .tile b{font-size:14px!important;line-height:18px!important;font-weight:700!important;min-height:36px;display:flex;align-items:flex-start;justify-content:flex-start;padding:0 2px;overflow-wrap:normal;hyphens:auto}
 }`;
 document.head.appendChild(css);
 
