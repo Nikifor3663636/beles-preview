@@ -1,4 +1,4 @@
-/* 18-i18n: перемикач UA/RU перекладає всю сторінку — інтерфейс і назви товарів (дані каталогу частково російською).
+/* 18-i18n: перемикач UA/RU. RU — перекладає всю сторінку; UA — лише дані товарів (дані каталогу частково російською).
    Переклад — Google Website Translator; мова зберігається в localStorage. */
 (function(){
 const KEY='belesLang', TGT={UA:'uk',RU:'ru'};
@@ -14,7 +14,21 @@ const noTr=()=>{
     if(b.title!==hit){b.title=hit;b.setAttribute('aria-label',hit)}
     const l=b.querySelector('.productBadgeLabelB'); if(l&&l.textContent!==hit)l.textContent=hit;
   });
+  /* UA: інтерфейс уже український — перекладаємо лише дані товарів (назви, залишки), щоб Google не псував текст сайту */
+  const b=document.body;
+  if(S.lang==='RU'){if(b.hasAttribute('translate'))b.removeAttribute('translate');return}
+  if(b.getAttribute('translate')!=='no')b.setAttribute('translate','no');
+  const set=dataTexts(); if(!set)return;
+  b.querySelectorAll('*:not([translate]):not(script):not(style)').forEach(e=>{
+    if(e.children.length)return; const t=e.textContent.trim(); if(t&&set.has(t))e.setAttribute('translate','yes');
+  });
 };
+let dt=null;
+function dataTexts(){
+  if(dt)return dt; if(typeof P==='undefined'||!P.length)return null;
+  dt=new Set(); P.forEach(p=>{p.name&&dt.add(String(p.name).trim());p.lowStock&&dt.add(String(p.lowStock).trim())});
+  return dt;
+}
 
 function cookie(v){
   const h=location.hostname, exp=v?'':';expires=Thu, 01 Jan 1970 00:00:00 GMT';
