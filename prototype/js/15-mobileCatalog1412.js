@@ -47,6 +47,10 @@ body.mCatOnB{overflow:hidden}
 #mCatB .gr .sp{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
 #mCatB .gr .sp small{font-size:12px;line-height:15px;font-weight:500;color:var(--ink3)}
 #mCatB .gr button>svg{flex:none;color:var(--ink3)}
+/* швидкі розділи — сітка 2×2 замість обрізаної стрічки */
+#mCatB .qk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;overflow:visible;padding:0 12px 4px}
+#mCatB .qk a{height:48px;padding:0 10px;border-radius:14px;justify-content:flex-start;gap:6px;font-size:13px;line-height:16px;white-space:nowrap;overflow:hidden;min-width:0}
+#mCatB .qk a svg{flex:none}
 body.mCatOnB #hdr{visibility:hidden}
 `;document.head.appendChild(css);
 
@@ -82,7 +86,7 @@ function build(){root=document.createElement('div');root.id='mCatB';root.setAttr
  const cats=TREE.map((t,i)=>[t,i]).filter(([t,i])=>i>=6);const brands=TREE.map((t,i)=>[t,i]).filter(([t,i])=>i>=3&&i<=5);
  root.innerHTML='<div class="lv lv1"><div class="hd"><h2>Каталог</h2><button type="button" data-x aria-label="Закрити">'+ic('close')+'</button></div>'+
   '<button type="button" class="sr" data-s style="width:calc(100% - 24px)">'+ic('search',18)+'Пошук товарів і категорій</button>'+
-  '<div class="qk"><a class="yel" href="#dept/0">'+ic('star',16)+'Новинки 7 днів</a><a href="#dept/1">Новинки 15 днів</a><a class="hot" href="#dept/2">'+ic('tag',16)+'СПЕЦПРОПОЗИЦІЯ</a><a href="#catalog/brands">Бренди A–Z</a></div>'+
+  '<div class="qk"><a class="yel" href="#dept/0">'+ic('star',16)+'Новинки 7 днів</a><a href="#dept/1">'+ic('clock',16)+'Новинки 15 днів</a><a class="hot" href="#dept/2">'+ic('tag',16)+'Спецпропозиції</a><a href="#catalog/brands">'+ic('star',16)+'Бренди A–Z</a></div>'+
   '<h3>Категорії</h3><div class="gr">'+cats.map(([[n,subs],i],k)=>{const im=imgFor(subs,n);return '<button type="button" data-i="'+i+'"><span class="im" style="background:'+PAL[k%PAL.length]+'">'+(im?'<img decoding="async" src="'+im+'" alt="" loading="lazy">':(civg(n)||'<b>'+esc(n[0])+'</b>'))+'</span>'+'<span class="sp">'+esc(n)+(subs&&subs.length?'<small>'+subs.length+' '+rzd(subs.length)+'</small>':'')+'</span>'+ic('right',16)+'</button>'}).join('')+'</div>'+
   '<h3>Бренди</h3><div class="br">'+brands.map(([[n,subs],i])=>'<button type="button" data-i="'+i+'">'+ic(i===5?'heart':'globe',20)+'<span class="sp">'+esc(n)+'</span><small class="faint">'+(subs||[]).length+'</small>'+ic('right',16)+'</button>').join('')+'</div></div>'+
   '<div class="lv lv2" aria-hidden="true"></div>';
