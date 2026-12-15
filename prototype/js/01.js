@@ -144,7 +144,7 @@ function burger(){ openDrawer(`<div class="row"><a href="#home" class="logo" onc
 function card(p){ const q=S.cart[p.id]||0; const draft=S.qtyDraft[p.id]; const val=q||draft||''; const [ac,al]=availLabel(p); const w=isW();
  const old=p.sale?`<s>${money(p.sale*(w?1:1.32))}</s>`:'';
  return `<div class="pc ${q?'incart':''}" id="pc${p.id}">
-  <div class="ph" onclick="go('product/${p.id}')"><img decoding="async" src="${p.img}" loading="lazy" alt=""><div class="bd">${p.sale?'<span class="badge b-sale">−20%</span>':p.top?'<span class="badge b-top">TOP</span>':p.isNew?'<span class="badge b-new">Новинка</span>':''}${w&&p.avail==='kyiv'?'<span class="badge b-kyiv">Київ</span>':''}</div></div>
+  <div class="ph" onclick="go('product/${p.id}')"><img decoding="async" src="${p.img}" loading="lazy" alt=""><div class="bd">${p.sale?'<span class="badge b-sale">−20%</span>':p.top?'<span class="badge b-top">★ Хіт</span>':p.isNew?'<span class="badge b-new">Новинка</span>':''}${w&&p.avail==='kyiv'?'<span class="badge b-kyiv">Київ</span>':''}</div></div>
   <button type="button" class="fav ${S.fav.has(p.id)?'on':''}" aria-label="Відкладені товари" aria-pressed="${S.fav.has(p.id)}" onclick="favT(${p.id},this)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   <div class="mid col" style="gap:6px"><div class="cap faint">Арт. ${p.art}</div>
   <div class="nm" onclick="go('product/${p.id}')">${p.name}</div>
@@ -231,7 +231,7 @@ function openFilters(){ const {base}=filtered(); openDrawer(`<div class="row"><d
 let pdpImg=0, pdpUnit='pack';
 function pdp(id){ const p=P[id]; if(!visible(p)){ $('#app').innerHTML=`<div class="wrap empty">Товар недоступний для вашої групи клієнтів.</div>`; return }
  const w=isW(); const [ac,al]=availLabel(p); const rel=P.filter(x=>x.cat===p.cat&&x.id!==p.id&&visible(x)).slice(0,4); const imgs=[p.img,...P.filter(x=>x.cat===p.cat&&x.id!==p.id).slice(0,3).map(r=>r.img)]; if(pdpImg>=imgs.length) pdpImg=0;
- const bdg=p.sale?'<span class="badge b-sale">−20%</span>':p.top?'<span class="badge b-top">TOP</span>':p.isNew?'<span class="badge b-new">Новинка</span>':'';
+ const bdg=p.sale?'<span class="badge b-sale">−20%</span>':p.top?'<span class="badge b-top">★ Хіт</span>':p.isNew?'<span class="badge b-new">Новинка</span>':'';
  let h=`<div class="wrap page">${crumbs([['Конструктори'===CATS[p.cat][0]?'Конструктори':CATS[p.cat][0],'catalog/'+p.cat],[p.name.split('«')[0].trim().slice(0,30)||CATS[p.cat][0],'catalog/'+p.cat],[p.name.length>34?p.name.slice(0,34)+'…':p.name]])}<div class="pdp"><div class="gal"><div class="main" onclick="pdpZoom()">${bdg?'<div class="bd">'+bdg+'</div>':''}<img decoding="async" loading="lazy" src="${imgs[pdpImg]}" alt=""></div><div class="th">${imgs.map((src,i)=>`<img decoding="async" loading="lazy" src="${src}" class="${i===pdpImg?'on':''}" onclick="pdpImg=${i};pdp(${id})" alt="">`).join('')}</div></div>
  <div class="pinfo"><div class="cap faint">Арт. ${p.art} · ${p.brand} · ${p.country} · Вік ${p.age}</div>
  <div class="h1">${p.name}</div><div class="muted">${w?p.name+', '+CATS[p.cat][2].toLowerCase():CATS[p.cat][2]}</div>

@@ -14,6 +14,7 @@ const noTr=()=>{
     if(b.title!==hit){b.title=hit;b.setAttribute('aria-label',hit)}
     const l=b.querySelector('.productBadgeLabelB'); if(l&&l.textContent!==hit)l.textContent=hit;
   });
+  document.querySelectorAll('.bd>.badge.b-top').forEach(b=>{b.classList.add('notranslate');if(b.textContent!=='★ '+hit)b.textContent='★ '+hit});
   /* UA: інтерфейс уже український — перекладаємо лише дані товарів (назви, залишки), щоб Google не псував текст сайту */
   const b=document.body;
   if(S.lang==='RU'){if(b.hasAttribute('translate'))b.removeAttribute('translate');return}
