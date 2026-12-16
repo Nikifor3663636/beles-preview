@@ -87,6 +87,10 @@ const css=document.createElement('style');css.textContent=`
 /* ТОП бренди: вужчі плитки без порожніх полів — більше брендів в один ряд */
 @media(min-width:1024px){html body #app #brandRail.allB{grid-auto-columns:calc((100% - 11*10px)/12);gap:10px}html body #app #brandRail{grid-template-rows:none!important}html body #app #brandRail.allB .brandTile{height:92px!important;padding:4px!important;overflow:hidden}html body #app #brandRail.allB .brandTile img{width:100%;height:100%;max-height:none;object-fit:contain}}
 @media(min-width:1024px) and (max-width:1279px){html body #app #brandRail.allB{grid-auto-columns:calc((100% - 9*10px)/10)}}
+@media(max-width:1023px){html body #app #brandRail.allB{grid-auto-columns:calc((100% - 16px)/3)!important;grid-template-rows:repeat(2,72px)!important}html body #app #brandRail.allB .brandTile{height:72px!important;padding:4px!important;overflow:hidden}html body #app #brandRail.allB .brandTile img{width:100%!important;height:100%!important;max-height:none!important;object-fit:contain}}
+@media(min-width:600px) and (max-width:1023px){html body #app #brandRail.allB{grid-auto-columns:calc((100% - 40px)/6)!important}}
+/* логотип вписується в плитку цілком, без обрізання */
+html body #app #brandRail.allB .brandTile{display:flex!important;align-items:center;justify-content:center;box-sizing:border-box}html body #app #brandRail.allB .brandTile img{display:block;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;min-height:0;object-fit:contain!important;transform:scale(1.22)}html body #app #brandRail.allB .brandTile{overflow:hidden}
 /* підвал: способи оплати й доставки */
 .payRowB{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
 .payRowB span{height:28px;padding:0 10px;border-radius:6px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);font-size:12px;font-weight:700;display:inline-flex;align-items:center;color:#fff}
