@@ -96,9 +96,9 @@ const css=document.createElement('style');css.textContent=`
  .mHeroB .tr::-webkit-scrollbar{display:none}
  .mHeroB .tr a{flex:0 0 100%;scroll-snap-align:start;aspect-ratio:3/1;display:block;background:#fff}
  .mHeroB .tr img{width:100%;height:100%;object-fit:contain;display:block}
- .mHeroB .dt{position:static;margin-top:8px;display:flex;justify-content:center;gap:6px;pointer-events:none}
- .mHeroB .dt i{width:7px;height:7px;border-radius:4px;background:#d9d6cf;transition:width .2s;pointer-events:auto}
- .mHeroB .dt i.on{width:20px;background:var(--pink)}
+ .mHeroB .mArr{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:36px;height:36px;border-radius:50%;border:0;padding:0;display:grid;place-items:center;background:rgba(255,255,255,.28);color:#fff;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);-webkit-tap-highlight-color:transparent}
+ .mHeroB .mArr:active{background:rgba(255,255,255,.45)}
+ .mHeroB .mArr.prev{left:20px}.mHeroB .mArr.next{right:20px}
 }
 `;document.head.appendChild(css);
 
@@ -129,11 +129,11 @@ document.addEventListener('toggle',e=>{if(e.target.closest&&e.target.closest('#f
 let timer=0;
 function buildHero(){const app=document.getElementById('app');const wrap=app&&app.querySelector('.wrap');const hero=wrap&&wrap.querySelector(':scope>.hero');if(!hero||wrap.querySelector('.mHeroB'))return;
  const seen=new Set();const items=[...hero.querySelectorAll('a.slide, .side a.bn')].map(a=>{const im=a.querySelector('img');return im&&{href:a.getAttribute('href'),src:im.getAttribute('src'),alt:im.alt}}).filter(x=>x&&!seen.has(x.alt)&&seen.add(x.alt));
- const box=document.createElement('div');box.className='mHeroB';box.innerHTML='<div class="tr">'+items.map(x=>'<a href="'+x.href+'"><img src="'+x.src+'" alt="'+x.alt+'"></a>').join('')+'</div><div class="dt">'+items.map((_,i)=>'<i class="'+(i?'':'on')+'" data-i="'+i+'"></i>').join('')+'</div>';
- hero.before(box);const tr=box.querySelector('.tr');const dots=[...box.querySelectorAll('.dt i')];let cur=0;
+ const box=document.createElement('div');box.className='mHeroB';box.innerHTML='<div class="tr">'+items.map(x=>'<a href="'+x.href+'"><img src="'+x.src+'" alt="'+x.alt+'"></a>').join('')+'</div>'+(items.length>1?'<button type="button" class="mArr prev" aria-label="Попередній банер"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button><button type="button" class="mArr next" aria-label="Наступний банер"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>':'');
+ hero.before(box);const tr=box.querySelector('.tr');let cur=0;
  const show=i=>{cur=(i+items.length)%items.length;tr.scrollTo({left:cur*tr.clientWidth,behavior:'smooth'})};
- tr.addEventListener('scroll',()=>{const i=Math.round(tr.scrollLeft/Math.max(1,tr.clientWidth));if(i!==cur){cur=i}dots.forEach((d,k)=>d.classList.toggle('on',k===i))},{passive:true});
- dots.forEach(d=>d.onclick=()=>{show(+d.dataset.i);restart()});
+ tr.addEventListener('scroll',()=>{const i=Math.round(tr.scrollLeft/Math.max(1,tr.clientWidth));if(i!==cur){cur=i}},{passive:true});
+ box.querySelectorAll('.mArr').forEach(b=>b.onclick=e=>{e.preventDefault();show(cur+(b.classList.contains('prev')?-1:1));restart()});
  const restart=()=>{clearInterval(timer);timer=setInterval(()=>{if(!document.body.contains(tr)){clearInterval(timer);return}if(phone()&&!document.hidden)show(cur+1)},4500)};
  tr.addEventListener('touchstart',()=>clearInterval(timer),{passive:true});tr.addEventListener('touchend',restart,{passive:true});restart()}
 
