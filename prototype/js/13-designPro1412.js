@@ -63,6 +63,7 @@ const css=document.createElement('style');css.textContent=`
 .viewedB .nav button:disabled{opacity:.35;cursor:default}
 .viewedB .gridV{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 5*14px)/6);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;padding:2px 2px 6px;margin:-2px}
 .viewedB .gridV::-webkit-scrollbar{display:none}
+.viewedB .gridV>.pc{scroll-snap-align:start;min-width:0;height:100%}
 .viewedB .v{position:relative;display:flex;flex-direction:column;gap:6px;padding:10px 10px 12px;border:1px solid var(--cardB);border-radius:16px;background:#fff;scroll-snap-align:start;transition:transform .18s,box-shadow .18s,border-color .18s;min-width:0}
 .viewedB .v:hover{transform:translateY(-2px);box-shadow:0 10px 24px -12px rgba(29,29,27,.25);border-color:#f3c4d4}
 .viewedB .v .im{display:grid;place-items:center;aspect-ratio:1;background:#fff;border-radius:12px;overflow:hidden;margin-bottom:2px}
@@ -82,7 +83,7 @@ const css=document.createElement('style');css.textContent=`
 .viewedB .v .fv.on{color:#cf2d60}.viewedB .v .fv.on svg{fill:#cf2d60}
 .viewedB .v .fv svg{width:20px;height:20px}
 @media(max-width:1023px){.viewedB .gridV{grid-auto-columns:calc((100% - 3*12px)/4);gap:12px}}
-@media(max-width:760px){.viewedB{border-radius:16px;padding:14px 12px;margin-left:-4px;margin-right:-4px}.viewedB .nav{display:none}.viewedB .gridV{grid-auto-columns:40%;gap:8px}.viewedB .v{padding:8px 8px 10px;border-radius:14px}.viewedB .v .fv{top:6px;right:6px}.viewedB .v .ft b{font-size:14px}.viewedB .sech .clr{display:none}}
+@media(max-width:760px){.viewedB{border-radius:16px;padding:14px 12px;margin-left:-4px;margin-right:-4px}.viewedB .nav{display:none}.viewedB .gridV{grid-auto-columns:46%;gap:8px}.viewedB .v{padding:8px 8px 10px;border-radius:14px}.viewedB .v .fv{top:6px;right:6px}.viewedB .v .ft b{font-size:14px}.viewedB .sech .clr{display:none}}
 /* підвал: способи оплати й доставки */
 .payRowB{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
 .payRowB span{height:28px;padding:0 10px;border-radius:6px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);font-size:12px;font-weight:700;display:inline-flex;align-items:center;color:#fff}
@@ -111,15 +112,11 @@ const vSync=g=>{const sec=g.closest('.viewedB');const [l,r]=sec.querySelectorAll
 function viewed(){let ids=vRead();const own=ids.length>0;
  let list=own?ids.map(id=>P[id]).filter(p=>p&&visible(p)):P.filter(p=>visible(p)).filter((p,i)=>i%7===3).slice(0,8);
  if(!list.length)return '';
- const card=p=>'<article class="v"><a class="im" href="#product/'+p.id+'"><img decoding="async" loading="lazy" src="'+p.img+'" alt=""></a>'
-  +'<button type="button" class="fv'+(S.fav.has(p.id)?' on':'')+'" aria-label="Відкласти" onclick="favT('+p.id+',this)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>'
-  +(p.brand?'<span class="br">'+p.brand+'</span>':'')
-  +'<a class="n" href="#product/'+p.id+'">'+p.name+'</a>'
-  +'<div class="ft"><b>'+money(unitPrice(p))+'</b><button type="button" class="add'+(S.cart[p.id]?' in':'')+'" aria-label="У кошик" onclick="viewedAddB('+p.id+',this)">'+ic(S.cart[p.id]?'check':'cart',18)+'</button></div></article>';
+ /* картки як у решті сайту — спільна card() (FR-02.18: степер, «У кошик») */
  return '<section class="sec viewedB"><div class="sech"><div class="h2">Ви переглядали'+(own?'<span class="cnt">'+list.length+'</span>':'')+'</div><span class="sp"></span>'
   +(own?'<button type="button" class="clr" onclick="viewedClearB()">Очистити</button>':'')
   +'<a class="all" href="#cab/viewed">Усі ›</a><div class="nav"><button type="button" aria-label="Назад" onclick="viewedNavB(this,-1)">‹</button><button type="button" aria-label="Далі" onclick="viewedNavB(this,1)">›</button></div></div>'
-  +'<div class="gridV" onscroll="this._s||(this._s=requestAnimationFrame(()=>{this._s=0;viewedSyncB(this)}))">'+list.map(card).join('')+'</div></section>'}
+  +'<div class="gridV" onscroll="this._s||(this._s=requestAnimationFrame(()=>{this._s=0;viewedSyncB(this)}))">'+list.map(p=>card(p)).join('')+'</div></section>'}
 window.viewedSyncB=vSync;
 
 function post(){const h=(location.hash||'#home').slice(1);const app=document.getElementById('app');if(!app)return;
