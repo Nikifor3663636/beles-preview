@@ -51,7 +51,8 @@ const css=document.createElement('style');css.textContent=`
 .viewedB{position:relative;background:linear-gradient(180deg,#fff7fa 0%,#fff 100%);border:0;border-radius:20px;padding:20px 20px 18px}
 .viewedB .sech{display:flex;align-items:center;gap:12px;margin-bottom:14px}
 .viewedB .sech .h2{display:flex;align-items:center;gap:10px}
-.viewedB .sech .h2 .cnt{font-size:12px;font-weight:700;line-height:20px;padding:0 8px;border-radius:10px;background:var(--pink);color:#fff}
+/* плашка-лічильник у висоту літер заголовка (масштабується разом із ним) */
+.viewedB .sech .h2 .cnt{display:inline-grid;place-items:center;box-sizing:border-box;font-size:.55em;font-weight:700;height:1.6em;min-width:1.6em;line-height:1;padding:0 .55em;border-radius:999px;background:var(--pink);color:#fff;font-variant-numeric:tabular-nums}
 .viewedB .sech .sp{flex:1}
 .viewedB .sech .clr{font-size:13px;color:var(--ink3);padding:6px 8px;border-radius:8px}
 .viewedB .sech .clr:hover{color:var(--ink);background:#fff}
