@@ -24,6 +24,8 @@ function inject(){
  const app=document.getElementById('app');if(!app)return;
  const h=target(),sub=label(h);
  /* кнопка в блоці «Разом» */
+ /* порожній кошик: там уже є «До каталогу» — свою кнопку не додаємо, щоб не ламати ряд */
+ if(app.querySelector('.card.empty'))return;
  if(!app.querySelector('.contB')){
   const anchor=app.querySelector('a.btn[href="#cab/quick"]')||[...app.querySelectorAll('.btn.pri')].find(b=>/Оформити/.test(b.textContent));
   if(anchor){anchor.insertAdjacentHTML('afterend','<button type="button" class="btn sec full contB" onclick="continueShoppingB()">'+arrow+' Продовжити покупки'+(sub?'<span class="muted contSubB" style="font-weight:500">· '+sub.toLowerCase()+'</span>':'')+'</button>')}
