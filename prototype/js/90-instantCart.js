@@ -7,6 +7,11 @@ html body .pc .buy{display:flex!important;justify-content:center!important;align
 html body .pc .buy>.btn{display:none!important}
 html body .pc .buy .qty{flex:0 0 auto!important;width:160px!important;max-width:100%!important;margin-inline:auto!important}
 html body .pc .st{text-align:center}
+/* сторінка товару: без «Додати в кошик», лічильник по центру, серце праворуч */
+html body #pdpBuy .buy.row{display:flex!important;justify-content:center!important;align-items:center!important;position:relative}
+html body #pdpBuy .buy.row>.btn.pri{display:none!important}
+html body #pdpBuy .buy.row .qty{flex:0 0 auto!important;width:180px!important;max-width:180px!important;margin-inline:auto!important}
+html body #pdpBuy .buy.row .fav2{position:absolute;right:0;top:50%;transform:translateY(-50%)}
 `;
 document.head.append(css);
 
