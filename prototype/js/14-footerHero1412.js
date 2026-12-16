@@ -7,8 +7,8 @@ const css=document.createElement('style');css.textContent=`
 #foot .ftB a{color:inherit;text-decoration:none}
 #foot .ftB a:hover{color:#fff}
 #foot .ftTop{display:grid;grid-template-columns:1.25fr .9fr .9fr .9fr 1.2fr;gap:32px;padding:48px 20px 36px}
-#foot .ftLogo{display:inline-flex;background:#fff;border-radius:14px;padding:10px 14px}
-#foot .ftLogo img{height:34px;width:auto;display:block}
+#foot .ftLogo{display:inline-flex;background:#fff;border-radius:16px;padding:12px 18px}
+#foot .ftLogo img{height:52px;width:auto;display:block}
 #foot .ftAbout{margin:16px 0 14px;color:#a9a69e;max-width:300px}
 #foot .ftWh{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;max-width:300px}
 #foot .ftWh span{height:30px;padding:0 10px;white-space:nowrap;border-radius:14px;background:rgba(255,255,255,.07);display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:#e9e7e1}
@@ -46,7 +46,7 @@ const css=document.createElement('style');css.textContent=`
  #foot .ftCol a{padding:6px 0;line-height:20px;color:#c9c6be;transition:color .15s}
  #foot .ftCol a:hover{color:#fff}
  #foot .ftBrand{display:flex;flex-direction:column;align-items:flex-start}
- #foot .ftLogo{padding:8px 12px}#foot .ftLogo img{height:30px}
+ #foot .ftLogo{padding:10px 14px}#foot .ftLogo img{height:44px}
  #foot .ftAbout{margin:18px 0 0;line-height:21px}
  #foot .ftSoc{margin-top:20px}
  #foot .ftContact{margin-top:-24px;padding:24px;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)}

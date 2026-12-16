@@ -84,6 +84,9 @@ const css=document.createElement('style');css.textContent=`
 .viewedB .v .fv svg{width:20px;height:20px}
 @media(max-width:1023px){.viewedB .gridV{grid-auto-columns:calc((100% - 3*12px)/4);gap:12px}}
 @media(max-width:760px){.viewedB{border-radius:16px;padding:14px 12px;margin-left:-4px;margin-right:-4px}.viewedB .nav{display:none}.viewedB .gridV{grid-auto-columns:46%;gap:8px}.viewedB .v{padding:8px 8px 10px;border-radius:14px}.viewedB .v .fv{top:6px;right:6px}.viewedB .v .ft b{font-size:14px}.viewedB .sech .clr{display:none}}
+/* ТОП бренди: вужчі плитки без порожніх полів — більше брендів в один ряд */
+@media(min-width:1024px){html body #app #brandRail.allB{grid-auto-columns:calc((100% - 11*10px)/12);gap:10px}html body #app #brandRail{grid-template-rows:none!important}html body #app #brandRail.allB .brandTile{height:92px!important;padding:4px!important;overflow:hidden}html body #app #brandRail.allB .brandTile img{width:100%;height:100%;max-height:none;object-fit:contain}}
+@media(min-width:1024px) and (max-width:1279px){html body #app #brandRail.allB{grid-auto-columns:calc((100% - 9*10px)/10)}}
 /* підвал: способи оплати й доставки */
 .payRowB{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
 .payRowB span{height:28px;padding:0 10px;border-radius:6px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);font-size:12px;font-weight:700;display:inline-flex;align-items:center;color:#fff}
