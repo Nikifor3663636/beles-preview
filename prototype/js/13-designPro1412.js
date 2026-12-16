@@ -57,8 +57,8 @@ const css=document.createElement('style');css.textContent=`
 .viewedB .sech .clr{font-size:13px;color:var(--ink3);padding:6px 8px;border-radius:8px}
 .viewedB .sech .clr:hover{color:var(--ink);background:#fff}
 .viewedB .sech .all{font-size:14px;font-weight:600;color:var(--pink);text-decoration:none}
-.viewedB .nav{display:flex;gap:6px}
-.viewedB .nav button{width:36px;height:36px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.08),inset 0 0 0 1px var(--cardB);display:grid;place-items:center;font-size:18px;line-height:1;color:var(--ink);transition:.15s}
+.viewedB .nav{display:flex;gap:8px}
+.viewedB .nav button{width:42px;height:42px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.08),inset 0 0 0 1px var(--cardB);display:grid;place-items:center;font-size:22px;line-height:1;color:var(--ink);transition:.15s}
 .viewedB .nav button:hover:not(:disabled){box-shadow:inset 0 0 0 1px var(--pink);color:var(--pink)}
 .viewedB .nav button:disabled{opacity:.35;cursor:default}
 .viewedB .gridV{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 5*14px)/6);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;padding:2px 2px 6px;margin:-2px}
