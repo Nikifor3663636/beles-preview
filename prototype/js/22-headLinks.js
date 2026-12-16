@@ -2,7 +2,8 @@
    ведуть туди ж, куди й посилання «Дивитися всі» поруч */
 ;(function headLinks(){
 const st=document.createElement('style');
-st.textContent='#app a.h2Link{color:inherit;text-decoration:none;cursor:pointer;transition:color .15s}#app a.h2Link:hover{color:var(--pink)}';
+/* сайт стилізує всі посилання в шапці секції як кнопку/рожеве «Дивитися всі» — тут повертаємо вигляд звичайного заголовка */
+st.textContent='html body #app .h2>a.h2Link,html body #app .h2>a.h2Link:hover,html body #app .h2>a.h2Link:focus,html body #app .h2>a.h2Link:active{display:inline!important;all:unset;font:inherit!important;color:inherit!important;background:none!important;border:0!important;padding:0!important;margin:0!important;box-shadow:none!important;min-height:0!important;border-radius:0!important;text-decoration:none!important;white-space:normal!important;letter-spacing:inherit!important;text-transform:inherit!important;cursor:pointer!important}html body #app .h2>a.h2Link::before,html body #app .h2>a.h2Link::after{content:none!important;display:none!important}';
 document.head.appendChild(st);
 function run(){
  document.querySelectorAll('#app .sech > .h2, #app .brandHeading > .h2').forEach(h=>{
