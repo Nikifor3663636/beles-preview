@@ -36,11 +36,11 @@ const css=document.createElement('style');css.textContent=`
 /* «Новини» на головній — компактно: мініатюра + заголовок */
 html body #app .homeNews .officialNewsGridB{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-flow:row!important;grid-auto-columns:auto!important;gap:12px!important;overflow:visible!important;margin:0!important;padding:0!important}
 html body #app .homeNews .officialNewsB{padding:0!important;min-height:0!important;height:auto!important}
-html body #app .homeNews .officialNewsB>a{display:grid!important;grid-template-columns:132px minmax(0,1fr);gap:14px;align-items:center;padding:10px!important;height:100%}
-html body #app .homeNews .officialNewsB img{width:132px!important;height:84px!important;object-fit:cover;border-radius:10px;margin:0!important;aspect-ratio:auto!important}
-html body #app .homeNews .officialNewsBodyB{padding:0!important;display:grid;gap:4px}
-html body #app .homeNews .officialNewsBodyB h2{font-size:15px!important;line-height:20px!important;margin:0!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-html body #app .homeNews .officialNewsBodyB time{font-size:12px;color:var(--ink3)}
+html body #app .homeNews .officialNewsB>a{display:grid!important;grid-template-columns:172px minmax(0,1fr);gap:18px;align-items:center;padding:12px!important;height:100%}
+html body #app .homeNews .officialNewsB img{width:172px!important;height:110px!important;object-fit:cover;border-radius:10px;margin:0!important;aspect-ratio:auto!important}
+html body #app .homeNews .officialNewsBodyB{padding:0!important;display:grid;gap:6px}
+html body #app .homeNews .officialNewsBodyB h2{font-size:17px!important;line-height:24px!important;margin:0!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+html body #app .homeNews .officialNewsBodyB time{font-size:13px;color:var(--ink3)}
 html body #app .homeNews .officialNewsBodyB .lnk{display:none!important}
 html body #app .homeNews .officialNewsB:nth-child(n+5){display:none!important}
 @media(max-width:760px){
