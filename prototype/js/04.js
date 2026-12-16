@@ -221,20 +221,25 @@ pageScrollButtonB.addEventListener('click',()=>{
   const beh=matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth';
   if(!down){scrollTo({top:0,behavior:beh});return}
   /* Сторінка доростає під час прокрутки (ліниві картинки, блоки) — доганяємо самий низ, доки висота не стабілізується */
+  /* Ліниві картинки вантажимо одразу, щоб висота сторінки встановилась раніше */
+  document.querySelectorAll('img[loading="lazy"]').forEach(i=>{i.loading='eager'});
   const bottom=()=>document.documentElement.scrollHeight-innerHeight;
-  scrollTo({top:bottom(),behavior:beh});
-  const t0=Date.now();let calm=0,lastH=0,off=false;
+  let off=false,rounds=0;
   const quit=()=>{off=true};
   addEventListener('wheel',quit,{once:true,passive:true});addEventListener('touchstart',quit,{once:true,passive:true});
-  const chase=()=>{
-    if(off)return;
-    const h=document.documentElement.scrollHeight,at=bottom()-scrollY<=2;
-    if(at&&h===lastH){if(++calm>=4)return}else calm=0;
-    lastH=h;
-    if(!at&&Date.now()-t0>600)scrollTo({top:bottom(),behavior:'auto'});
-    if(Date.now()-t0<5000)setTimeout(chase,150);
+  /* Кожен наступний «доводчик» стартує лише коли попередня прокрутка зупинилась — без ривків посеред анімації */
+  const go=()=>{
+    if(off||rounds++>6)return;
+    scrollTo({top:bottom(),behavior:beh});
+    let last=-1,still=0;
+    const wait=()=>{
+      if(off)return;
+      if(Math.abs(scrollY-last)<1){if(++still>=6){if(bottom()-scrollY>2)go();return}}else still=0;
+      last=scrollY;requestAnimationFrame(wait);
+    };
+    requestAnimationFrame(wait);
   };
-  setTimeout(chase,150);
+  go();
 });
 addEventListener('scroll',syncPageScrollB,{passive:true});
 addEventListener('resize',syncPageScrollB);
