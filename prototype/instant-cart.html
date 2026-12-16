@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BELES · копія: лічильник одразу в кошик</title>
+
+
+<link rel="preload" href="assets/fonts/opensans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="js/07-patch2.js?v=202612170010" as="script">
+<link rel="stylesheet" href="css/01.css?v=202612161600">
+<!--Copyright 2020 The Open Sans Project Authors (https://github.com/googlefonts/opensans)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://scripts.sil.org/OFL
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font
+creation efforts of academic and linguistic communities, and to
+provide a free and open framework in which fonts may be shared and
+improved in partnership with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply to
+any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software
+components as distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to,
+deleting, or substituting -- in part or in whole -- any of the
+components of the Original Version, by changing formats or by porting
+the Font Software to a new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed,
+modify, redistribute, and sell modified and unmodified copies of the
+Font Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components, in
+Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the
+corresponding Copyright Holder. This restriction only applies to the
+primary font name as presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created using
+the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+--><link rel="stylesheet" href="css/02.css?v=202612161400"><link rel="stylesheet" href="css/03.css?v=202612161400"><link rel="stylesheet" href="css/04.css?v=202612161400"><link rel="stylesheet" href="css/05.css?v=202612161400"><link rel="stylesheet" href="css/06.css?v=202612161400"><link rel="stylesheet" href="css/07.css?v=202612161400"><link rel="stylesheet" href="css/08.css?v=202612161400"><link rel="stylesheet" href="css/09.css?v=202612161400"><link rel="stylesheet" href="css/10.css?v=202612170430"><link rel="stylesheet" href="css/11.css?v=202612161400">
+<link rel="stylesheet" href="css/12.css?v=202612161400"><link rel="stylesheet" href="css/13.css?v=202612161400"><link rel="stylesheet" href="css/14.css?v=202612161400"><link rel="stylesheet" href="css/15.css?v=202612161400"><link rel="stylesheet" href="css/16.css?v=202612161400"></head>
+<body>
+<div class="demobar min" id="demobar"><div class="wrap">
+ <button onclick="displayOptionsB()">Відображення</button><button onclick="showRefs()">Макети Figma</button><button class="dtog" onclick="this.closest('.demobar').classList.toggle('min')" title="Згорнути панель">☰ Прототип</button>
+ <b>Дивитися як:</b>
+ <span id="roles"></span>
+ <span class="sp"></span>
+ <span class="faint">Склад гурту:</span>
+ <select id="whSel"><option>Львів</option><option>Хмельницький</option><option>Мукачево</option><option>Київ</option></select>
+ <button onclick="go('tz')">Відповідність ТЗ</button>
+</div></div>
+<div id="hdr"></div>
+<main id="app"></main>
+<div id="foot"></div>
+<div class="toasts" id="toasts"></div>
+<div class="modal" id="modal"><div class="dim" onclick="closeModal()"></div><div class="box" id="mbox"></div></div>
+<div class="drawer" id="drawer"><div class="dim" onclick="closeDrawer()"></div><div class="pane" id="dpane"></div></div>
+<div class="mega" id="mega"><div class="dim" onclick="toggleMega(false)"></div><div class="pan" id="mpan"></div></div>
+
+<script>window.__initHashB=location.hash;try{window.__lsB={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(/^beles/.test(k))__lsB[k]=localStorage.getItem(k)}}catch(e){}</script>
+<script src="js/01.js?v=202612161400"></script>
+<dialog id="refs"><nav><button onclick="shiftRef(-1)">‹</button><select aria-label="Макет" onchange="paintRef()"><option value="M01">M01 Головна · Гурт</option><option value="D01g">D01g Головна · гість</option><option value="D01r">D01r Головна · роздріб</option><option value="D03">D03 Каталог</option><option value="D06">D06 Товар</option><option value="D07">D07 Кошик</option><option value="D08">D08 Оформлення</option><option value="D08r">D08r Оформлення · роздріб</option><option value="D09">D09 Підтвердження</option><option value="D12">D12 Реєстрація</option><option value="D13">D13 Очікування</option><option value="D14">D14 Огляд</option><option value="D15">D15 Мої замовлення</option><option value="D16">D16 Деталі замовлення</option><option value="D17">D17 Взаєморозрахунки</option><option value="D18">D18 Я часто замовляю</option><option value="D19">D19 Швидке замовлення</option><option value="D21">D21 Персональні дані</option><option value="D22">D22 </option><option value="D23">D23 </option><option value="D24">D24 </option><option value="D25">D25 Менеджер</option><option value="M03">M03 </option><option value="M05">M05 </option><option value="M06">M06 </option><option value="MD01">MD01 Вхід</option><option value="OVcab">OVcab Меню кабінету</option><option value="OVmega">OVmega Категорії</option><option value="OVsearch">OVsearch Пошук</option><option value="OVsort">OVsort Сортування</option></select><button onclick="enterScreen()">Відкрити екран</button><button onclick="shiftRef(1)">›</button><button aria-label="Закрити" onclick="refDialog.close()">×</button></nav><img alt="Макет BELES"></dialog><script src="js/02.js?v=202612161400"></script><script src="js/04.js?v=202612170430"></script><link rel="stylesheet" href="css/17.css?v=202612161400">
+<script src="js/05.js?v=202612161400"></script>
+<link rel="stylesheet" href="css/18.css?v=202612161400">
+
+<script src="js/06.js?v=202612161400"></script>
+<script src="js/07-patch2.js?v=202612170010" id="patch2"></script><!--/patch2--><link rel="stylesheet" href="css/19.css?v=202612161400">
+<script src="js/08.js?v=202612161400"></script>
+<link rel="stylesheet" href="css/20.css?v=202612161400"><link rel="stylesheet" href="css/21.css?v=202612161400"><link rel="stylesheet" href="css/22.css?v=202612161400"><link rel="stylesheet" href="css/23.css?v=202612161400">
+<link rel="stylesheet" href="css/24.css?v=202612161400">
+<script src="js/09.js?v=202612161400"></script>
+<script src="js/10-patchTZ1412.js?v=202612161400" id="patchTZ1412"></script>
+<script src="js/11-mobileComfort1412.js?v=202612161400" id="mobileComfort1412"></script>
+<script src="js/12-desktopPro1412.js?v=202612170320" id="desktopPro1412"></script>
+<script src="js/13-designPro1412.js?v=202612170110" id="designPro1412"></script>
+<script src="js/14-footerHero1412.js?v=202612170030" id="footerHero1412"></script>
+<script src="js/15-mobileCatalog1412.js?v=202612162010" id="mobileCatalog1412"></script>
+<script src="js/16-perf.js?v=202612161400" id="perf1412"></script>
+<script src="js/data/beles-prices.js?v=202612161400"></script>
+<script src="js/17-catA-data.js?v=202612161400"></script>
+<script src="js/17-catalogPro.js?v=202612170210" id="catalogPro1412"></script>
+<link rel="stylesheet" href="css/25.css?v=202612161400"><link rel="stylesheet" id="wideCssB" href="css/26.css?v=202612161400"><script>/* вузька версія (без широкого режиму): narrow.html або ?narrow=1 */if(/[?&]narrow=1/.test(location.search)){document.getElementById("wideCssB").disabled=true;document.documentElement.classList.add("narrowB")}</script><link rel="stylesheet" href="css/27.css?v=202612161400"><link rel="stylesheet" href="css/28.css?v=202612161400"><link rel="stylesheet" href="css/29.css?v=202612161400"><link rel="stylesheet" href="css/30.css?v=202612161400">
+<script src="js/17-cardFix1412.js?v=202612161400" id="cardFix1412"></script>
+<script src="js/data/beles-info.js?v=202612161400"></script>
+<script src="js/19-fullSite.js?v=202612161500" id="fullSite"></script>
+<script src="js/20-suggest.js?v=202612161400"></script>
+<script src="js/21-whSheet.js?v=202612161400"></script>
+<script src="js/22-headLinks.js?v=202612162100"></script>
+<script src="js/23-inviteExchange.js?v=202612162300"></script>
+<script src="js/24-continueShopping.js?v=202612170250"></script>
+<script src="js/18-i18n.js?v=202612161400" id="i18n"></script>
+<script src="js/90-instantCart.js?v=202612170445"></script>
+</body>
+</html>
