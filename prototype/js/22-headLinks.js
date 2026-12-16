@@ -12,8 +12,10 @@ function run(){
   if(!href||href==='#'||/^javascript:/i.test(href))return;
   h.dataset.hl=1;
   const l=document.createElement('a');l.className='h2Link';l.href=href;
-  while(h.firstChild)l.appendChild(h.firstChild);
-  h.appendChild(l);
+  /* лічильник (.cnt, напр. «Ви переглядали 24») лишається поза посиланням — зберігає свій відступ */
+  const badge=h.querySelector(':scope>.cnt');
+  [...h.childNodes].forEach(n=>{if(n!==badge)l.appendChild(n)});
+  h.insertBefore(l,h.firstChild);
  })}
 let raf=0;const sched=()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;run()})};
 const app=document.getElementById('app');if(app)new MutationObserver(sched).observe(app,{childList:true,subtree:true});
