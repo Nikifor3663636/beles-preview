@@ -28,12 +28,6 @@ function inject(){
   const anchor=app.querySelector('a.btn[href="#cab/quick"]')||[...app.querySelectorAll('.btn.pri')].find(b=>/Оформити/.test(b.textContent));
   if(anchor){anchor.insertAdjacentHTML('afterend','<button type="button" class="btn sec full contB" onclick="continueShoppingB()">'+arrow+' Продовжити покупки'+(sub?'<span class="muted contSubB" style="font-weight:500">· '+sub.toLowerCase()+'</span>':'')+'</button>')}
  }
- /* і біля заголовка, щоб не шукати внизу */
- if(!app.querySelector('.contTopB')){
-  const h1=[...app.querySelectorAll('h1,.h1')].find(x=>/Кошик/.test(x.textContent));
-  const row=h1&&h1.parentElement;const clr=row&&[...row.querySelectorAll('button,a')].find(b=>/Очистити/.test(b.textContent));
-  if(clr)clr.insertAdjacentHTML('beforebegin','<a class="contTopB" href="'+h.replace(/"/g,'&quot;')+'">'+arrow+' Продовжити покупки</a>');
- }
 }
 let raf=0;const sched=()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;inject()})};
 const app=document.getElementById('app');app&&new MutationObserver(sched).observe(app,{childList:true,subtree:true});
