@@ -3,5 +3,5 @@
 .pageScrollB[hidden]{display:none}
 .pageScrollB:hover{background:#343432}
 .pageScrollB:focus-visible{outline:2px solid #1d1d1b;outline-offset:3px;box-shadow:0 0 0 3px #fff}
-.pageScrollB[data-direction="down"] svg{transform:rotate(180deg)}
+.pageScrollB svg{transition:transform .35s cubic-bezier(.2,.8,.2,1)}.pageScrollB[data-direction="down"] svg{transform:rotate(180deg)}
 @media(max-width:600px){.pageScrollB{right:10px;bottom:76px;width:44px;height:44px}}

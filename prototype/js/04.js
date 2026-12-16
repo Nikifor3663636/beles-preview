@@ -218,20 +218,29 @@ function syncPageScrollB(){
 }
 pageScrollButtonB.addEventListener('click',()=>{
   const down=pageScrollButtonB.dataset.direction==='down';
-  const beh=matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth';
-  if(!down){scrollTo({top:0,behavior:beh});return}
-  /* Вниз — миттєво, без анімації; якщо сторінка доросла (ліниві картинки), одразу дотягуємо до нового низу */
-  const bottom=()=>document.documentElement.scrollHeight-innerHeight;
-  let off=false;const t0=performance.now();
-  const quit=()=>{off=true};
-  addEventListener('wheel',quit,{once:true,passive:true});addEventListener('touchstart',quit,{once:true,passive:true});
-  const jump=()=>{
-    if(off)return;
-    if(bottom()-scrollY>2)scrollTo({top:bottom(),behavior:'instant'});
-    if(performance.now()-t0<1500)requestAnimationFrame(jump);
-  };
-  jump();
+  glideB(down);
 });
+/* Як на belesbrands.com.ua: власна анімація без затримки — рух стартує на повній швидкості й м'яко гальмує (ease-out sine), 450–1100 мс */
+let glideIdB=0;
+function stopGlideB(){cancelAnimationFrame(glideIdB);glideIdB=0;document.documentElement.style.scrollBehavior=''}
+['wheel','touchstart','keydown'].forEach(ev=>addEventListener(ev,stopGlideB,{passive:true}));
+function glideB(down){
+  stopGlideB();
+  const max=()=>document.documentElement.scrollHeight-innerHeight;
+  const target=()=>down?max():0;
+  const jump=y=>scrollTo({top:y,behavior:'instant'});
+  const y0=scrollY,dist=Math.abs(target()-y0);
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches||dist<2){jump(target());return}
+  const dur=Math.min(1100,Math.max(450,350+dist*.22)),t0=performance.now();
+  document.documentElement.style.scrollBehavior='auto';
+  const step=now=>{
+    const t=Math.min(1,(now-t0)/dur),e=Math.sin(t*Math.PI/2);
+    /* ціль перераховуємо кожен кадр — якщо сторінка доросла (ліниві картинки), доїжджаємо до нового низу */
+    jump(y0+(target()-y0)*e);
+    if(t<1)glideIdB=requestAnimationFrame(step);else stopGlideB();
+  };
+  glideIdB=requestAnimationFrame(step);
+}
 addEventListener('scroll',syncPageScrollB,{passive:true});
 addEventListener('resize',syncPageScrollB);
 new ResizeObserver(syncPageScrollB).observe(document.body);
