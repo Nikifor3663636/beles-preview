@@ -73,16 +73,16 @@ const css=document.createElement('style');css.textContent=`
 .viewedB .v .n:hover{color:var(--pink)}
 .viewedB .v .ft{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:auto}
 .viewedB .v .ft b{font-size:16px;white-space:nowrap}
-.viewedB .v .add{width:34px;height:34px;border-radius:10px;background:var(--yellow);display:grid;place-items:center;flex:none;transition:.15s}
-.viewedB .v .add:hover{background:var(--yellowD)}
+.viewedB .v .add{width:34px;height:34px;border-radius:10px;background:var(--pink);color:#fff;display:grid;place-items:center;flex:none;transition:.15s}
+.viewedB .v .add:hover{background:var(--pinkD)}
 .viewedB .v .add.in{background:var(--greenL);color:var(--green)}
 .viewedB .v .add svg{width:18px;height:18px}
-.viewedB .v .fv{position:absolute;top:14px;right:14px;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.92);box-shadow:0 1px 3px rgba(0,0,0,.1);display:grid;place-items:center;color:var(--ink3);opacity:0;transition:.15s}
-.viewedB .v:hover .fv,.viewedB .v .fv.on,.viewedB .v .fv:focus-visible{opacity:1}
-.viewedB .v .fv.on{color:var(--pink)}.viewedB .v .fv.on svg{fill:var(--pink)}
-.viewedB .v .fv svg{width:16px;height:16px}
+.viewedB .v .fv{position:absolute;top:8px;right:8px;width:36px;height:36px;border-radius:50%;background:transparent;box-shadow:none;display:grid;place-items:center;color:#25282c;transition:.15s}
+.viewedB .v .fv:hover{background:#fff3f7}
+.viewedB .v .fv.on{color:#cf2d60}.viewedB .v .fv.on svg{fill:#cf2d60}
+.viewedB .v .fv svg{width:20px;height:20px}
 @media(max-width:1023px){.viewedB .gridV{grid-auto-columns:calc((100% - 3*12px)/4);gap:12px}}
-@media(max-width:760px){.viewedB{border-radius:16px;padding:14px 12px;margin-left:-4px;margin-right:-4px}.viewedB .nav{display:none}.viewedB .gridV{grid-auto-columns:40%;gap:8px}.viewedB .v{padding:8px 8px 10px;border-radius:14px}.viewedB .v .fv{opacity:1;top:12px;right:12px}.viewedB .v .ft b{font-size:14px}.viewedB .sech .clr{display:none}}
+@media(max-width:760px){.viewedB{border-radius:16px;padding:14px 12px;margin-left:-4px;margin-right:-4px}.viewedB .nav{display:none}.viewedB .gridV{grid-auto-columns:40%;gap:8px}.viewedB .v{padding:8px 8px 10px;border-radius:14px}.viewedB .v .fv{top:6px;right:6px}.viewedB .v .ft b{font-size:14px}.viewedB .sech .clr{display:none}}
 /* підвал: способи оплати й доставки */
 .payRowB{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
 .payRowB span{height:28px;padding:0 10px;border-radius:6px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);font-size:12px;font-weight:700;display:inline-flex;align-items:center;color:#fff}
@@ -112,7 +112,7 @@ function viewed(){let ids=vRead();const own=ids.length>0;
  let list=own?ids.map(id=>P[id]).filter(p=>p&&visible(p)):P.filter(p=>visible(p)).filter((p,i)=>i%7===3).slice(0,8);
  if(!list.length)return '';
  const card=p=>'<article class="v"><a class="im" href="#product/'+p.id+'"><img decoding="async" loading="lazy" src="'+p.img+'" alt=""></a>'
-  +'<button type="button" class="fv'+(S.fav.has(p.id)?' on':'')+'" aria-label="Відкласти" onclick="favT('+p.id+',this)">'+ic('heart',16)+'</button>'
+  +'<button type="button" class="fv'+(S.fav.has(p.id)?' on':'')+'" aria-label="Відкласти" onclick="favT('+p.id+',this)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>'
   +(p.brand?'<span class="br">'+p.brand+'</span>':'')
   +'<a class="n" href="#product/'+p.id+'">'+p.name+'</a>'
   +'<div class="ft"><b>'+money(unitPrice(p))+'</b><button type="button" class="add'+(S.cart[p.id]?' in':'')+'" aria-label="У кошик" onclick="viewedAddB('+p.id+',this)">'+ic(S.cart[p.id]?'check':'cart',18)+'</button></div></article>';
