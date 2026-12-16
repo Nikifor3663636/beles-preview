@@ -85,7 +85,8 @@ const realNew=[],realSale=[];
 const home0=home;home=()=>{home0();if(!BAN.length)return;const app=document.getElementById('app');const hero=app.querySelector('.hero');
  const m=phone();
  if(hero){const main=BAN.slice(0,BAN.length);
-  hero.querySelector('#slides').innerHTML=main.map((b,i)=>'<a class="slide bn '+(i?'':'on')+'" href="'+bannerHref(b)+'"><img decoding="async" '+(i?'loading="lazy"':'fetchpriority="high"')+' src="'+(m?b.m:b.d)+'" alt=""></a>').join('')+'<div class="dots">'+main.map((_,i)=>'<i class="'+(i?'':'on')+'" onclick="slideTo('+i+')"></i>').join('')+'</div>';
+  hero.querySelector('#slides').innerHTML=main.map((b,i)=>'<a class="slide bn '+(i?'':'on')+'" href="'+bannerHref(b)+'"><img decoding="async" '+(i?'loading="lazy"':'fetchpriority="high"')+' src="'+(m?b.m:b.d)+'" alt=""></a>').join('')+(main.length>1?'<button type="button" class="slArr prev" aria-label="Попередній банер" onclick="slideStep(-1)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button><button type="button" class="slArr next" aria-label="Наступний банер" onclick="slideStep(1)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>':'');
+  window.slideStep=d=>{slideTo((slideI+d+main.length)%main.length);clearInterval(slideT);slideT=setInterval(()=>slideTo((slideI+1)%main.length),5000)};
   const side=hero.querySelector('.side');if(side){const s=BAN.slice(-2);side.innerHTML=s.map(b=>'<a class="bn" href="'+bannerHref(b)+'"><img decoding="async" loading="lazy" src="'+b.d+'" alt=""></a>').join('')}
   clearInterval(slideT);slideT=setInterval(()=>slideTo((slideI+1)%main.length),5000)}
  const secs=[...app.querySelectorAll('.sec')];

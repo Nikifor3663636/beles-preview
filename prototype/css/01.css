@@ -123,6 +123,8 @@ header.main .bar{display:flex;align-items:center;gap:16px;height:76px}
 .slides .slide.on{opacity:1;position:relative}
 .dots{position:absolute;bottom:14px;left:36px;display:flex;gap:6px;z-index:2}
 .dots i{width:8px;height:8px;border-radius:4px;background:rgba(255,255,255,.5);cursor:pointer;transition:.2s}.dots i.on{width:24px;background:#fff}
+.slArr{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:56px;height:56px;border-radius:50%;border:0;padding:0;display:grid;place-items:center;background:rgba(255,255,255,.22);color:#fff;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:background .2s}.slArr:hover{background:rgba(255,255,255,.38)}.slArr.prev{left:24px}.slArr.next{right:24px}
+@media(max-width:600px){.slArr{width:36px;height:36px}.slArr svg{width:16px;height:16px}.slArr.prev{left:10px}.slArr.next{right:10px}}
 .side{display:grid;gap:16px}
 .side .slide{min-height:0;padding:20px 24px}
 .bn{display:block;border-radius:var(--r-l);overflow:hidden;position:relative;transition:transform .2s,box-shadow .2s}.bn img{display:block;width:100%;height:100%;object-fit:cover}.bn:hover{transform:translateY(-2px);box-shadow:var(--sh)}
