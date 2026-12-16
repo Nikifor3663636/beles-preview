@@ -96,8 +96,8 @@ const css=document.createElement('style');css.textContent=`
  .mHeroB .tr::-webkit-scrollbar{display:none}
  .mHeroB .tr a{flex:0 0 100%;scroll-snap-align:start;aspect-ratio:3/1;display:block;background:#fff}
  .mHeroB .tr img{width:100%;height:100%;object-fit:contain;display:block}
- .mHeroB .mArr{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:36px;height:36px;border-radius:50%;border:0;padding:0;display:grid;place-items:center;background:rgba(255,255,255,.28);color:#fff;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);-webkit-tap-highlight-color:transparent}
- .mHeroB .mArr:active{background:rgba(255,255,255,.45)}
+ .mHeroB .mArr{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:36px;height:36px;border-radius:50%;border:0;padding:0;display:grid;place-items:center;background:rgba(255,255,255,.14);color:#fff;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);-webkit-tap-highlight-color:transparent}
+ .mHeroB .mArr:active{background:rgba(255,255,255,.28)}
  .mHeroB .mArr.prev{left:20px}.mHeroB .mArr.next{right:20px}
 }
 `;document.head.appendChild(css);
