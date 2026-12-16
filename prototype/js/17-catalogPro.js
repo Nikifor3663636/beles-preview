@@ -2,6 +2,7 @@
 /* Повноцінний каталог: категорії, бренди, сортування, активні фільтри, «Показати ще», мобільна шторка фільтрів */
 const A=window.storeApiB;if(!A||typeof route!=='function')return;
 const {list,indexed,demo,photo,dest,norm,esc,keys,tree,brands}=A;
+const tovB=k=>{const d=k%10,h=k%100;return d===1&&h!==11?'товар':d>=2&&d<=4&&(h<12||h>14)?'товари':'товарів'};
 const enc=encodeURIComponent,phone=()=>matchMedia('(max-width:760px)').matches;
 const brandSet=new Set(brands),PAGE=48;
 const hasP=id=>!!(window.BP_PRICE&&BP_PRICE[id])||demo.has(id);
@@ -44,6 +45,16 @@ const css=document.createElement('style');css.id='catalogProCss';css.textContent
 #catProB .chipsB a small{font-weight:500;color:var(--ink3);font-size:12px}
 #catProB .chipsB a:hover{box-shadow:inset 0 0 0 1px var(--pink);color:var(--pink)}
 #catProB .chipsB a.on{background:var(--ink);color:#fff;box-shadow:none}#catProB .chipsB a.on small{color:#cfcdc7}
+#catProB .subTB{display:none}
+@media(min-width:1024px){#catProB .subTB{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin:0 0 16px}
+#catProB .subTB a{display:grid;gap:8px;padding:10px;border:1px solid var(--line);border-radius:16px;background:#fff;color:var(--ink);text-decoration:none;transition:border-color .15s,box-shadow .15s,transform .15s}
+#catProB .subTB a:hover{border-color:var(--pink);box-shadow:0 6px 16px rgba(229,48,111,.12);transform:translateY(-2px)}
+#catProB .subTB a.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+#catProB .subTB .im{aspect-ratio:4/3;border-radius:12px;background:#f6f3ec;display:grid;place-items:center;overflow:hidden}
+#catProB .subTB .im img{width:86%;height:86%;object-fit:contain;mix-blend-mode:multiply}
+#catProB .subTB .im b{font-size:28px;color:var(--ink3)}
+#catProB .subTB b.nm{font-size:14.5px;font-weight:700;line-height:1.25;padding:0 2px}
+#catProB .subTB small{font-size:12px;color:var(--ink3);padding:0 2px;margin-top:-4px}}
 #catProB .cpB{display:grid;grid-template-columns:272px minmax(0,1fr);gap:28px;align-items:start}
 #catProB .cfB{position:sticky;top:96px;max-height:calc(100vh - 110px);overflow:auto;scrollbar-width:thin;background:#fff;border:1px solid var(--line);border-radius:16px;padding:6px 0}
 #catProB .cfB .shH,#catProB .cfB .shF{display:none}
@@ -173,10 +184,13 @@ function render(key,a,group,sub){
   :tree.map(([n],i)=>groupCount[i]?'<a href="#dept/'+i+'" class="'+(i===group?'on':'')+'">'+esc(n)+' <small>'+fmt(groupCount[i])+'</small></a>':'').join('');
  const catList=tree.map(([n,ss],i)=>{if(!groupCount[i])return '';const on=i===group;
   return '<a href="#dept/'+i+'" data-g="'+i+'" class="'+(on?'on':'')+(ss.length?' hasSubB':'')+'"><span>'+esc(n)+'</span><small>'+fmt(groupCount[i])+'</small></a>'}).join('');
+ const subTiles=(subs.length?(()=>{const first={};list.forEach(r=>{if(sold(r)&&r[4].includes(group))r[5].forEach(t=>{if(!first[t])first[t]=r})});
+    return '<div class="subTB">'+subs.filter(x=>subCount[x]).map(x=>{const im=first[x]&&photo(first[x]);return '<a href="#dept/'+group+'/'+enc(x)+'" class="'+(x===sub?'on':'')+'"><span class="im">'+(im?'<img src="'+esc(im)+'" alt="" loading="lazy" decoding="async">':'<b>'+esc(x[0])+'</b>')+'</span><b class="nm">'+esc(x)+'</b><small>'+fmt(subCount[x])+' '+tovB(subCount[x])+'</small></a>'}).join('')+'</div>'})():'');
  host.innerHTML='<div class="wrap" id="catProB">'+crumbs
   +'<div class="hdB"><h1>'+esc(title)+'</h1><span class="cnt" id="resultCount"></span></div>'
   +(modeOn()?(()=>{const [i,t,d]=(MODE_NOTE[S.mode]||MODE_NOTE.in)();return '<div class="whNoteB '+esc(S.mode)+'">'+ic(i,18)+'<span><b>'+esc(t)+'.</b> <span class="muted">'+esc(d)+'</span></span><span class="sp"></span>'+(typeof whPick==='function'?whPick():'')+[['in','В наявності'],['order','Під замовлення'],['kyiv','Київ']].map(([k,l])=>'<button type="button" class="'+(S.mode===k?'on':'')+'" onclick="setMode(\''+k+'\')">'+esc(l)+'</button>').join('')+'</div>'})():'')
   +(chips?'<div class="chipsB">'+chips+'</div>':'')
+
   +'<div class="cpB"><aside class="cfB" aria-label="Фільтри"><div class="shH">Фільтри<button type="button" data-act="close" aria-label="Закрити">×</button></div><div class="shB">'
    +'<div class="sqM"><input class="bq" data-act="q" type="search" placeholder="Назва або ID товару" value="'+esc(st.q)+'"></div>'
    +'<div class="fsB"><h4>Категорії</h4><div class="catL"><a href="#catalog/all" class="'+(group===undefined&&key!=='brand'&&key!=='search'&&key!=='promo'?'on':'')+'"><span>Усі товари</span><small>'+fmt(soldCount)+'</small></a>'+catList+'</div></div>'
@@ -184,7 +198,7 @@ function render(key,a,group,sub){
    +'<div class="fsB"><h4>Категорія «А»</h4><label class="chk"><input type="checkbox" data-act="catA" '+(st.catA?'checked':'')+'><span>Лише товари категорії «А»</span><small id="catACntB"></small></label></div>'
    +'<button type="button" class="rst" data-act="reset">Скинути фільтри</button></div>'
    +'<div class="shF"><button type="button" class="rs" data-act="reset">Скинути</button><button type="button" class="ok" data-act="close" id="sheetOkB">Показати</button></div></aside>'
-  +'<section class="cmB"><div class="ctB"><button type="button" class="fb" data-act="open">'+ic('filter',18)+'Фільтри<i id="fCntB" hidden></i></button><label class="sq">'+ic('search',18)+'<input data-act="q" type="search" placeholder="Пошук у каталозі: назва або ID" value="'+esc(st.q)+'" aria-label="Пошук у каталозі"></label>'
+  +'<section class="cmB">'+subTiles+'<div class="ctB"><button type="button" class="fb" data-act="open">'+ic('filter',18)+'Фільтри<i id="fCntB" hidden></i></button><label class="sq">'+ic('search',18)+'<input data-act="q" type="search" placeholder="Пошук у каталозі: назва або ID" value="'+esc(st.q)+'" aria-label="Пошук у каталозі"></label>'
    +'<select data-act="sort" aria-label="Сортування">'+[['rec','Рекомендовані'],['new','Спершу нові'],['az','Назва А → Я'],['za','Назва Я → А']].map(([k,l])=>'<option value="'+k+'"'+(st.sort===k?' selected':'')+'>'+l+'</option>').join('')+'</select></div>'
    +'<div class="actB" id="actB"></div><div class="storeGrid" id="gridB"></div><div class="moreB" id="moreB"></div></section></div></div>';
  const root=host.querySelector('#catProB');

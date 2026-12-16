@@ -4,9 +4,10 @@ const phone=()=>matchMedia('(max-width:760px)').matches;
 const TREE=window.storeTree||[];
 const rzd=k=>{const d=k%10,h=k%100;return d===1&&h!==11?'розділ':d>=2&&d<=4&&(h<12||h>14)?'розділи':'розділів'};
 const css=document.createElement('style');css.textContent=`
-#mCatB{position:fixed;left:0;right:0;top:0;bottom:calc(60px + env(safe-area-inset-bottom));z-index:74;background:#f5f4f1;display:none;overflow:hidden}
+#mCatB{position:fixed;left:0;right:0;top:0;bottom:0;z-index:74;background:#f5f4f1;display:none;overflow:hidden}
 #mCatB.on{display:block}
-#mCatB .lv{position:absolute;inset:0;overflow:auto;overscroll-behavior:contain;background:#f5f4f1;transition:transform .26s cubic-bezier(.2,.8,.2,1)}
+body.mCatOnB #tabbarB{z-index:76!important}
+#mCatB .lv{position:absolute;inset:0;overflow:auto;padding-bottom:calc(80px + env(safe-area-inset-bottom));box-sizing:border-box;overscroll-behavior:contain;background:#f5f4f1;transition:transform .26s cubic-bezier(.2,.8,.2,1)}
 #mCatB .lv2{transform:translateX(100%);background:#fff}
 #mCatB.sub .lv2{transform:none}
 #mCatB.sub .lv1{transform:translateX(-25%)}
@@ -58,6 +59,8 @@ const PAL=['#fde8ef','#fff6cc','#e3f4ea','#e8f0fe','#f3e8ff','#ffe9dc'];
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const imgFor=(subs,name)=>{const set=new Set(subs||[]);const p=P.find(p=>p.img&&visible(p)&&(set.has(p.sub)||p.sub===name));return p&&p.img};
 const countFor=n=>P.filter(p=>visible(p)&&p.sub===n).length;
+const rowsFor=(i,s)=>(window.storeRows||[]).filter(r=>r[4].includes(i)&&r[5].includes(s));
+const tov=k=>{const d=k%10,h=k%100;return d===1&&h!==11?'товар':d>=2&&d<=4&&(h<12||h>14)?'товари':'товарів'};
 const CI={
  'Дитячі меблі':'<path d="M6 11V5h12v6M5 11h14v4H5zM7 15v5M17 15v5"/>',
  'Догляд за малюками':'<path d="M9 3h6M10 3v3l-2 3v11a1 1 0 001 1h6a1 1 0 001-1V9l-2-3V3M8 13h8"/>',
@@ -100,7 +103,7 @@ function build(){root=document.createElement('div');root.id='mCatB';root.setAttr
 function openSub(i){const [n,subs]=TREE[i];const lv=root.querySelector('.lv2');
  lv.innerHTML='<div class="hd"><button type="button" data-back aria-label="Назад">'+ic('left')+'</button><h2>'+esc(n)+'</h2><button type="button" data-x aria-label="Закрити">'+ic('close')+'</button></div>'+
   '<a class="all" href="#dept/'+i+'">Усі товари категорії '+ic('right',18)+'</a>'+
-  '<div class="ls">'+(subs||[]).map(s=>{const im=imgFor([s],s);const c=countFor(s);return '<a href="#dept/'+i+'/'+encodeURIComponent(s)+'"><span class="th">'+(im?'<img decoding="async" src="'+im+'" alt="" loading="lazy">':(civg(n)?civg(n).replace('width="30" height="30"','width="22" height="22"'):'<b>'+esc(s[0])+'</b>'))+'</span><span class="sp">'+esc(s)+(c?'<br><small>'+c+' у прототипі</small>':'')+'</span>'+ic('right',16)+'</a>'}).join('')+'</div>';
+  '<div class="ls">'+(subs||[]).map(s=>{const rs=rowsFor(i,s);const im=rs.length&&window.storePic?window.storePic(rs[0]):imgFor([s],s);const c=rs.length||countFor(s);return '<a href="#dept/'+i+'/'+encodeURIComponent(s)+'"><span class="th">'+(im?'<img decoding="async" src="'+im+'" alt="" loading="lazy">':(civg(n)?civg(n).replace('width="30" height="30"','width="22" height="22"'):'<b>'+esc(s[0])+'</b>'))+'</span><span class="sp">'+esc(s)+(c?'<br><small>'+c+' '+tov(c)+'</small>':'')+'</span>'+ic('right',16)+'</a>'}).join('')+'</div>';
  lv.scrollTop=0;lv.setAttribute('aria-hidden','false');root.classList.add('sub')}
 function openCat(){if(!root)build();root.classList.remove('sub');root.classList.add('on');document.body.classList.add('mCatOnB');root.querySelector('.lv1').scrollTop=0;
  document.querySelectorAll('#tabbarB [data-r]').forEach(a=>a.classList.toggle('on',a.dataset.r==='catalog'))}
