@@ -22,7 +22,7 @@ body #app .homeNews .grid>*{width:100%!important;scroll-snap-align:center;min-wi
 body #app .homeNews .grid img{width:100%!important;height:auto!important;object-fit:contain}
 body #app .sech,body #app .brandHeading{gap:4px!important;align-items:center}
 body #app .homePage .sech .h2,body #app .homePage .brandHeading .h2{font-size:clamp(15px,4.55vw,19px)!important;letter-spacing:-.3px}
-body #app .homePage :is(.brandHeading,.sech)>a{font-size:12px!important;white-space:nowrap}
+body #app .homePage :is(.brandHeading,.sech)>a{font-size:14px!important;white-space:nowrap}
 body:has(#app .cart) #hdr #srch,body #app .page:has(.cart)>.crumbs{display:none!important}
 body:has(#app .cart) #hdr header.main .bar .logo img{width:100px!important}
 body #app .page:has(.cart)>.row{display:grid;grid-template-columns:1fr auto;gap:4px;margin:12px 0 16px!important;align-items:center!important}
