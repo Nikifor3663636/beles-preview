@@ -59,6 +59,7 @@ const css=document.createElement('style');css.textContent=`
 .viewedB .sech .all{font-size:14px;font-weight:600;color:var(--pink);text-decoration:none}
 .viewedB .nav{display:flex;gap:8px}
 .viewedB .nav button{width:42px;height:42px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.08),inset 0 0 0 1px var(--cardB);display:grid;place-items:center;font-size:22px;line-height:1;color:var(--ink);transition:.15s}
+.viewedB .nav button{padding:0}.viewedB .nav button svg{width:18px;height:18px;display:block}
 .viewedB .nav button:hover:not(:disabled){box-shadow:inset 0 0 0 1px var(--pink);color:var(--pink)}
 .viewedB .nav button:disabled{opacity:.35;cursor:default}
 .viewedB .gridV{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 5*14px)/6);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;padding:2px 2px 6px;margin:-2px}
@@ -122,7 +123,7 @@ function viewed(){let ids=vRead();const own=ids.length>0;
  /* картки як у решті сайту — спільна card() (FR-02.18: степер, «У кошик») */
  return '<section class="sec viewedB"><div class="sech"><div class="h2">Ви переглядали'+(own?'<span class="cnt">'+list.length+'</span>':'')+'</div><span class="sp"></span>'
   +(own?'<button type="button" class="clr" onclick="viewedClearB()">Очистити</button>':'')
-  +'<a class="all" href="#cab/viewed">Усі ›</a><div class="nav"><button type="button" aria-label="Назад" onclick="viewedNavB(this,-1)">‹</button><button type="button" aria-label="Далі" onclick="viewedNavB(this,1)">›</button></div></div>'
+  +'<a class="all" href="#cab/viewed">Усі ›</a><div class="nav"><button type="button" aria-label="Назад" onclick="viewedNavB(this,-1)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" aria-label="Далі" onclick="viewedNavB(this,1)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div></div>'
   +'<div class="gridV" onscroll="this._s||(this._s=requestAnimationFrame(()=>{this._s=0;viewedSyncB(this)}))">'+list.map(p=>card(p)).join('')+'</div></section>'}
 window.viewedSyncB=vSync;
 
