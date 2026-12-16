@@ -220,26 +220,17 @@ pageScrollButtonB.addEventListener('click',()=>{
   const down=pageScrollButtonB.dataset.direction==='down';
   const beh=matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth';
   if(!down){scrollTo({top:0,behavior:beh});return}
-  /* Сторінка доростає під час прокрутки (ліниві картинки, блоки) — доганяємо самий низ, доки висота не стабілізується */
-  /* Ліниві картинки вантажимо одразу, щоб висота сторінки встановилась раніше */
-  document.querySelectorAll('img[loading="lazy"]').forEach(i=>{i.loading='eager'});
+  /* Вниз — миттєво, без анімації; якщо сторінка доросла (ліниві картинки), одразу дотягуємо до нового низу */
   const bottom=()=>document.documentElement.scrollHeight-innerHeight;
-  let off=false,rounds=0;
+  let off=false;const t0=performance.now();
   const quit=()=>{off=true};
   addEventListener('wheel',quit,{once:true,passive:true});addEventListener('touchstart',quit,{once:true,passive:true});
-  /* Кожен наступний «доводчик» стартує лише коли попередня прокрутка зупинилась — без ривків посеред анімації */
-  const go=()=>{
-    if(off||rounds++>6)return;
-    scrollTo({top:bottom(),behavior:beh});
-    let last=-1,still=0;
-    const wait=()=>{
-      if(off)return;
-      if(Math.abs(scrollY-last)<1){if(++still>=6){if(bottom()-scrollY>2)go();return}}else still=0;
-      last=scrollY;requestAnimationFrame(wait);
-    };
-    requestAnimationFrame(wait);
+  const jump=()=>{
+    if(off)return;
+    if(bottom()-scrollY>2)scrollTo({top:bottom(),behavior:'instant'});
+    if(performance.now()-t0<1500)requestAnimationFrame(jump);
   };
-  go();
+  jump();
 });
 addEventListener('scroll',syncPageScrollB,{passive:true});
 addEventListener('resize',syncPageScrollB);
