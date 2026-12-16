@@ -206,7 +206,7 @@ footer=()=>{
 const pageScrollButtonB=document.createElement('button');
 pageScrollButtonB.type='button';
 pageScrollButtonB.className='pageScrollB';
-pageScrollButtonB.innerHTML='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+pageScrollButtonB.innerHTML='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 document.body.append(pageScrollButtonB);
 function syncPageScrollB(){
   const down=scrollY<=12;

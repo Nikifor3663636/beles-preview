@@ -1,7 +1,6 @@
 
-.pageScrollB{position:fixed;right:16px;bottom:88px;z-index:12;display:grid;place-items:center;width:48px;height:48px;border:0;border-radius:50%;background:#1d1d1b;color:#fff;box-shadow:0 4px 14px #0003;cursor:pointer}
-.pageScrollB[hidden]{display:none}
-.pageScrollB:hover{background:#343432}
-.pageScrollB:focus-visible{outline:2px solid #1d1d1b;outline-offset:3px;box-shadow:0 0 0 3px #fff}
-.pageScrollB svg{transition:transform .35s cubic-bezier(.2,.8,.2,1)}.pageScrollB[data-direction="down"] svg{transform:rotate(180deg)}
-@media(max-width:600px){.pageScrollB{right:10px;bottom:76px;width:44px;height:44px}}
+.pageScrollB{position:fixed;right:calc(18px + env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:60;display:grid;place-items:center;width:56px;height:56px;border:0;border-radius:50%;background:#101a3d;color:#fff6e4;box-shadow:0 12px 30px rgba(16,26,61,.35);cursor:pointer;opacity:1;visibility:visible;transform:none;transition:opacity .3s,transform .3s cubic-bezier(.2,.8,.2,1),visibility .3s,background .3s}
+.pageScrollB[hidden]{display:grid;opacity:0;visibility:hidden;transform:translateY(16px) scale(.9);pointer-events:none}
+.pageScrollB:hover{background:#ff5a3c;transform:translateY(-4px)}
+.pageScrollB:focus-visible{outline:3px solid #ffc21a;outline-offset:3px}
+.pageScrollB svg{width:26px;height:26px;transition:transform .35s cubic-bezier(.2,.8,.2,1)}.pageScrollB[data-direction="down"] svg{transform:rotate(180deg)}
