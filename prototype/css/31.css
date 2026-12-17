@@ -53,3 +53,8 @@ html body #foot .ftTop>.ftContact .ftCall{margin-top:auto}
 html body #foot .ftLogo{background:none!important;padding:0!important;border-radius:0}
 html body #foot .ftLogo img{height:64px!important}
 @media(max-width:760px){html body #foot .ftLogo img{height:52px!important}}
+
+/* Картка: рядок «У кошику N шт.» не розсуває картку — з'являється поверх низу картки лише при наведенні */
+html body .pc{position:relative}
+html body #app .pc .st{position:absolute;left:0;right:0;bottom:6px;height:auto;margin:0;text-align:center;pointer-events:none;opacity:0;transform:translateY(4px);transition:opacity .15s,transform .15s}
+html body #app .pc:hover .st,html body #app .pc:focus-within .st{opacity:1;transform:none}
