@@ -121,3 +121,5 @@ html body #app #pdpBuy>.row.small:last-child b{white-space:nowrap}
 /* кабінет: «Кабінет мережі» без зайвого проміжку під карткою менеджера */
 html body #app .cab .mgrCardB+a.btn{margin-top:0!important}
 }
+/* Гурт: число в лічильнику — звичайне, не жирне */
+html body.instantB #app .pc:not(#zzB):not(#zzC) .buy .qty input,html body.instantB #app #pdpBuy .buy.row .qty input{font-weight:500!important}
