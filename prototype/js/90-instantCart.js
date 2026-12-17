@@ -17,9 +17,10 @@ html body.instantB #pdpBuy .buy.row .fav2{position:absolute;right:0;top:50%;tran
 document.head.append(css);
 const ALL=/instant-cart.html/.test(location.pathname);
 const on=()=>ALL||(typeof isW==='function'&&isW());
-const sync=()=>document.body.classList.toggle('instantB',on());
+let ph=0;const zeroPh=()=>{ph=0;if(!on())return;document.querySelectorAll('#app .qty input[placeholder="—"]').forEach(i=>i.placeholder='0')};
+const sync=()=>{document.body.classList.toggle('instantB',on());if(!ph)ph=requestAnimationFrame(zeroPh)};
 sync();addEventListener('hashchange',sync);
-const app=document.getElementById('app');app&&new MutationObserver(sync).observe(app,{childList:true});
+const app=document.getElementById('app');app&&new MutationObserver(sync).observe(app,{childList:true,subtree:true});
 
 const bump=()=>{const b=document.querySelector('#cartbtn');if(!b)return;b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump')};
 const put=(id,q)=>{

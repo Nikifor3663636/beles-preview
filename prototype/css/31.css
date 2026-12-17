@@ -69,3 +69,15 @@ html body.instantB #app #pdpBuy .buy.row .fav2{position:static!important;transfo
 html body.instantB #app #pdpBuy .buy.row .qty button svg{width:22px!important;height:22px!important;stroke-width:2.6}
 html body.instantB #app #pdpBuy .buy.row .qty button:disabled{color:var(--ink3);opacity:.5}
 html body.instantB #app #pdpBuy .buy.row .qty input{color:var(--ink)}
+
+/* Гурт: лічильник у картці на всю ширину, як на сторінці товару; у кошику — підсвічений */
+html body.instantB #app .pc .buy .qty{width:100%!important;max-width:none!important;flex:1 1 auto!important;height:44px!important;display:grid!important;grid-template-columns:44px minmax(0,1fr) 44px!important;border-radius:12px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--pink);border:0}
+html body.instantB #app .pc .buy .qty button{color:var(--pink);display:grid;place-items:center}
+html body.instantB #app .pc .buy .qty button svg{width:20px!important;height:20px!important;stroke-width:2.6}
+html body.instantB #app .pc .buy .qty button:disabled{color:var(--ink3);opacity:.45}
+html body.instantB #app .pc .buy .qty button:hover:not(:disabled){background:#fdf0f4}
+html body.instantB #app .pc .buy .qty input{font-size:17px;font-weight:800;color:var(--ink);text-align:center;width:100%!important}
+html body.instantB #app .pc .buy .qty input::placeholder{color:var(--ink3);font-weight:700}
+html body.instantB #app .pc.incart .buy .qty{background:var(--pink)}
+html body.instantB #app .pc.incart .buy .qty button,html body.instantB #app .pc.incart .buy .qty input{color:#fff}
+html body.instantB #app .pc.incart .buy .qty button:hover{background:rgba(255,255,255,.15)}
