@@ -89,3 +89,35 @@ html body.instantB #app .pc .st:not(:empty)::before{content:'';width:14px;height
 html body.instantB #app .pc:has(.buy .qty){padding-bottom:36px!important}
 html body.instantB #app .pc .st:not(:empty){bottom:11px;color:var(--ink);font-weight:600}
 html body.instantB #app .pc .st:not(:empty)::before{background-color:var(--ink)}
+
+/* ===== Мобільна версія (≤760px) ===== */
+@media(max-width:760px){
+/* Гурт: лічильник на всю ширину картки під ціною, без кнопки кошика; «У кошику» під ним */
+html body.instantB #app .pc:not(#zzB):not(#zzC){grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"ph" "mid" "pr" "buy"!important;padding-bottom:30px!important}
+html body.instantB #app .pc:not(#zzB):not(#zzC) .buy{grid-area:buy;display:block!important;width:100%!important;margin:0!important}
+html body.instantB #app .pc:not(#zzB):not(#zzC) .buy .btn{display:none!important}
+html body.instantB #app .pc:not(#zzB):not(#zzC) .buy .qty{display:grid!important;grid-template-columns:38px minmax(0,1fr) 38px!important;width:100%!important;height:40px!important;min-width:0!important}
+html body.instantB #app .pc:not(#zzB):not(#zzC) .buy .qty button{width:38px!important;height:40px!important;min-width:0!important}
+html body.instantB #app .pc:not(#zzB):not(#zzC) .buy .qty input{display:block!important;width:100%!important;min-width:0!important;font-size:16px;padding:0}
+html body.instantB #app .pc:not(#zzB):not(#zzC) .st:not(:empty){bottom:8px;font-size:11px;gap:4px}
+html body.instantB #app .pc:not(#zzB):not(#zzC) .st:not(:empty)::before{width:12px;height:12px;background-size:8px}
+html body.instantB #app .pc.incart:not(#zzB):not(#zzC) .buy .qty{background:var(--pink)!important;box-shadow:none!important}
+html body.instantB #app .pc:not(#zzB):not(#zzC) .buy .qty{background:#fff;box-shadow:inset 0 0 0 1.5px var(--pink)!important;border:0!important;border-radius:12px!important}
+html body.instantB #app .pc:not(#zzB):not(#zzC) .st:not(:empty){color:var(--ink)!important}
+}
+/* Мобільна сторінка товару: картка покупки біла, як на десктопі; у гурта лічильник без білої смуги-підкладки */
+@media(max-width:760px){
+html body #app .pinfo .pbox{background:#fff;border-radius:18px;box-shadow:0 0 0 1px var(--line),0 8px 24px -14px rgba(36,29,25,.2);padding:16px}
+html body.instantB #app #pdpBuy .buy.row{position:static!important;background:none!important;padding:0!important;box-shadow:none!important}
+}
+@media(max-width:760px){
+/* під футером (відступ під таб-бар і кнопку «Прототип») — той самий темний фон, без білої смуги */
+html body #foot footer{box-shadow:0 180px 0 0 #1d1d1b}
+/* сторінка товару: «Разом» не ламається на два рядки поруч із плашкою «У кошику» */
+html body #app #pdpBuy>.row.small:last-child{flex-wrap:wrap;row-gap:8px}
+html body #app #pdpBuy>.row.small:last-child b{white-space:nowrap}
+}
+@media(max-width:760px){
+/* кабінет: «Кабінет мережі» без зайвого проміжку під карткою менеджера */
+html body #app .cab .mgrCardB+a.btn{margin-top:0!important}
+}
