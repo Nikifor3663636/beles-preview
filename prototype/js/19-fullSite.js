@@ -108,7 +108,7 @@ const css=document.createElement('style');css.textContent=`
 .infoB article table{border-collapse:collapse;width:100%}.infoB article td,.infoB article th{border:1px solid var(--line);padding:6px 8px}
 .infoB article a{color:var(--pink)}
 .offB{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:10px}
-.offB div{border:1px solid var(--line);border-radius:12px;padding:14px}.offB b{display:block;font-size:16px;margin-bottom:6px}.offB a{display:block;color:var(--ink);font-size:14px;padding:2px 0}
+.offB div{border:1px solid var(--line);border-radius:12px;padding:14px}.offB b{display:block;font-size:16px;margin-bottom:6px}.offB a{display:block;color:var(--ink);font-size:14px;padding:2px 0;white-space:nowrap}.offB .offLabB{display:block;font-size:13px;color:var(--ink3);margin-top:8px}
 .newsB{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
 .newsB a{display:grid;gap:8px;color:inherit;text-decoration:none}.newsB img{width:100%;aspect-ratio:350/224;object-fit:cover;border-radius:10px;background:#f2f0eb}
 .newsB small{color:var(--ink3)}.newsB b{font-size:15px;line-height:1.35}
@@ -117,7 +117,7 @@ document.head.appendChild(css);
 const PAGES=[['about','Про компанію'],['terms','Умови співпраці'],['faq','Питання та відповіді'],['guide','Інструкція по сайту'],['news','Новини'],['contacts','Контакти']];
 function infoPage(k,slug){const app=document.getElementById('app');const pg=INFO[k];if(!pg){location.hash='#home';return}
  let body;
- if(k==='contacts')body='<h1>'+esc(pg.t)+'</h1><p>Представництва в Україні:</p><div class="offB">'+(pg.offices||[]).map(o=>'<div><b>'+esc(o.c)+'</b>'+o.l.map(([t,v])=>t==='email'?'<a href="mailto:'+esc(v)+'">'+esc(v)+'</a>':'<a href="tel:'+esc(v.replace(/[^\d+]/g,'').slice(-13))+'">'+esc(v)+'</a>').join('')+'</div>').join('')+'</div>';
+ if(k==='contacts')body='<h1>'+esc(pg.t)+'</h1><p>Представництва в Україні:</p><div class="offB">'+(pg.offices||[]).map(o=>'<div><b>'+esc(o.c)+'</b>'+o.l.map(([t,v])=>t==='email'?'<a href="mailto:'+esc(v)+'">'+esc(v)+'</a>':(v.includes(' · ')?(([lab,num])=>'<span class="offLabB">'+esc(lab)+'</span><a href="tel:'+esc(num.replace(/[^\d+]/g,'').slice(-13))+'">'+esc(num)+'</a>')(v.split(' · ')):'<a href="tel:'+esc(v.replace(/[^\d+]/g,'').slice(-13))+'">'+esc(v)+'</a>')).join('')+'</div>').join('')+'</div>';
  else if(k==='news'&&slug){const p=(pg.posts||[]).find(x=>x.slug===slug);if(!p){location.hash='#news';return}body='<h1>'+esc(p.t)+'</h1>'+(p.date?'<p style="color:var(--ink3)">'+esc(p.date)+'</p>':'')+p.h+'<p><a href="#news">← Усі новини</a></p>'}
  else if(k==='news')body='<h1>Новини</h1><div class="newsB">'+(pg.posts||[]).map(p=>'<a href="#news/'+encodeURIComponent(p.slug)+'"><img loading="lazy" src="'+esc(p.img)+'" alt=""><small>'+esc(p.date||'')+'</small><b>'+esc(p.t)+'</b></a>').join('')+'</div>';
  else body='<h1>'+esc(pg.t)+'</h1>'+pg.h;
