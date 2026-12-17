@@ -58,3 +58,14 @@ html body #foot .ftLogo img{height:64px!important}
 html body .pc{position:relative}
 html body #app .pc .st{position:absolute;left:0;right:0;bottom:6px;height:auto;margin:0;text-align:center;pointer-events:none;opacity:0;transform:translateY(4px);transition:opacity .15s,transform .15s}
 html body #app .pc:hover .st,html body #app .pc:focus-within .st{opacity:1;transform:none}
+
+/* Гурт (без «Додати в кошик»): лічильник на всю ширину картки покупки, серце поруч — без порожнечі */
+html body.instantB #app #pdpBuy .buy.row{display:flex!important;justify-content:flex-start!important;gap:10px!important;position:static}
+html body.instantB #app #pdpBuy .buy.row .qty{flex:1 1 auto!important;width:auto!important;max-width:none!important;margin:0!important;height:56px!important;display:grid!important;grid-template-columns:56px minmax(0,1fr) 56px;border-radius:14px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--pink)}
+html body.instantB #app #pdpBuy .buy.row .qty button{color:var(--pink)}
+html body.instantB #app #pdpBuy .buy.row .qty button:hover:not(:disabled){background:#fdf0f4}
+html body.instantB #app #pdpBuy .buy.row .qty input{font-size:20px;font-weight:800;text-align:center}
+html body.instantB #app #pdpBuy .buy.row .fav2{position:static!important;transform:none!important;width:56px;height:56px;flex:none}
+html body.instantB #app #pdpBuy .buy.row .qty button svg{width:22px!important;height:22px!important;stroke-width:2.6}
+html body.instantB #app #pdpBuy .buy.row .qty button:disabled{color:var(--ink3);opacity:.5}
+html body.instantB #app #pdpBuy .buy.row .qty input{color:var(--ink)}
