@@ -105,7 +105,7 @@ const css=document.createElement('style');css.textContent=`
 /* футер */
 const I=(n,s)=>ic(n,s||16);
 function footHTML(){const r=S.role,w=isW();
- const logo=(document.querySelector('#hdr .logo img')||{}).src||'';
+ const logo='assets/img/9c7166aed904.svg?v=2';
  const cab=r==='manager'?[['manager','Кабінет менеджера'],['manager','Заявки на доступ'],['manager','Кошики клієнтів']]
   :w?[['cab/overview','Огляд кабінету'],['cab/orders','Мої замовлення'],['cab/balance','Взаєморозрахунки'],['cab/quick','Швидке замовлення'],['cab/bonus','Мої бонуси'],['cab/feeds','Експорт для Prom']]
   :r==='guest'?[['login','Увійти'],['register','Реєстрація'],['register','Стати гуртовим клієнтом',1]]

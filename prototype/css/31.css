@@ -48,3 +48,8 @@ html body #app .pinfo .productHelp button:hover{box-shadow:inset 0 0 0 1px var(-
 html body #foot .ftTop>.ftContact{align-self:stretch;margin-bottom:-24px;display:flex!important;flex-direction:column}
 html body #foot .ftTop>.ftContact .ftCall{margin-top:auto}
 }
+
+/* Футер: лого білим, без білої плашки */
+html body #foot .ftLogo{background:none!important;padding:0!important;border-radius:0}
+html body #foot .ftLogo img{height:64px!important}
+@media(max-width:760px){html body #foot .ftLogo img{height:52px!important}}
