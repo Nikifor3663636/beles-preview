@@ -42,3 +42,9 @@ html body #app .pinfo .productHelp{margin-top:14px;gap:8px}
 html body #app .pinfo .productHelp button{min-height:38px!important;padding:0 14px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);color:var(--ink);font-size:13px;transition:box-shadow .15s,color .15s}
 html body #app .pinfo .productHelp button:hover{box-shadow:inset 0 0 0 1px var(--pink);color:var(--pink)}
 }
+
+/* Футер: картка «Контакти» на всю висоту колонок — заголовок на рівні інших, низ кнопки = низ останнього посилання */
+@media(min-width:1101px){
+html body #foot .ftTop>.ftContact{align-self:stretch;margin-bottom:-24px;display:flex!important;flex-direction:column}
+html body #foot .ftTop>.ftContact .ftCall{margin-top:auto}
+}
