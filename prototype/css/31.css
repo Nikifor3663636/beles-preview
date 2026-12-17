@@ -1,0 +1,44 @@
+/* Картка товару (десктоп): охайніша колонка інформації, біла картка покупки, умови карткою */
+@media(min-width:961px){
+html body #app .page:has(.pdp){--pdpCol:720px}
+html body #app .pdp{max-width:none!important;grid-template-columns:minmax(0,1fr) minmax(0,var(--pdpCol))!important;gap:56px!important;align-items:start;margin-top:4px}
+
+/* галерея */
+html body #app .pdp .gal{position:sticky;top:calc(var(--hdrD,72px) + 16px)}
+html body #app .pdp .gal .main{height:560px;border-radius:24px;background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
+html body #app .pdp .gal .main img{max-height:480px;max-width:80%}
+html body #app .pdp .gal .main .bd{top:18px;left:18px}
+html body #app .pdp .gal .th{grid-template-columns:repeat(auto-fill,88px);gap:10px}
+html body #app .pdp .gal .th img{width:88px;height:88px;border-radius:14px;padding:8px}
+
+/* інформація */
+html body #app .pinfo{display:flex;flex-direction:column;align-items:stretch;gap:0;max-width:var(--pdpCol);min-width:0}
+html body #app .pinfo>.cap{font-size:12px;letter-spacing:.02em;color:var(--ink3);margin-bottom:10px}
+html body #app .pinfo>.h1{font-size:30px;line-height:38px;letter-spacing:-.4px;margin:0;hyphens:manual;text-wrap:pretty}
+html body #app .pinfo>.muted{font-size:15px;margin-top:8px}
+html body #app .pinfo>.avail{align-self:flex-start;margin:16px 0 20px;padding:5px 12px 5px 10px;border-radius:999px;background:#eaf7ef;color:#1d7a45;font-weight:600;font-size:13px}
+html body #app .pinfo>.avail.order{background:#fff6d6;color:#7a5c00}
+html body #app .pinfo>.avail.kyiv{background:var(--surface);color:var(--ink)}
+
+/* картка покупки */
+html body #app .pinfo .pbox{max-width:none!important;background:#fff;border-radius:20px;box-shadow:0 0 0 1px var(--line),0 10px 30px -12px rgba(36,29,25,.18);padding:22px 24px;gap:14px}
+html body #app .pinfo .pbox>.row.small:first-child .muted{font-size:13px;font-weight:600;color:var(--ink2)}
+html body #app .pinfo .pbox .pr-l{font-size:36px;line-height:42px;letter-spacing:-.6px}
+html body #app .pinfo .pbox .buy{gap:10px;align-items:stretch}
+html body #app .pinfo .pbox .buy .qty{height:52px!important;border-radius:14px;max-width:150px!important}
+html body #app .pinfo .pbox .buy .btn.pri{min-height:52px;border-radius:14px;font-size:16px}
+html body #app .pinfo .pbox .buy .fav2{width:52px;height:52px;flex:none;border-radius:14px;box-shadow:inset 0 0 0 1px var(--line)}
+html body #app .pinfo .pbox>.row.small:last-child{padding-top:14px;border-top:1px dashed var(--line);font-size:13px}
+html body #app .pinfo .pbox>.row.small:last-child b{font-size:15px}
+
+/* умови доставки й оплати */
+html body #app .pinfo .pterms{margin-top:16px;gap:0;background:var(--surface);border-radius:18px;padding:6px 20px 14px;font-size:14px}
+html body #app .pinfo .pterms>.row{gap:14px!important;padding:12px 0;border-bottom:1px solid rgba(0,0,0,.06)}
+html body #app .pinfo .pterms>.row svg{box-sizing:content-box;width:18px;height:18px;padding:8px;border-radius:50%;background:#fff;flex:none}
+html body #app .pinfo .pterms>a{margin-top:12px;font-size:14px;align-self:start;min-height:0!important}
+
+/* швидкі дії */
+html body #app .pinfo .productHelp{margin-top:14px;gap:8px}
+html body #app .pinfo .productHelp button{min-height:38px!important;padding:0 14px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);color:var(--ink);font-size:13px;transition:box-shadow .15s,color .15s}
+html body #app .pinfo .productHelp button:hover{box-shadow:inset 0 0 0 1px var(--pink);color:var(--pink)}
+}

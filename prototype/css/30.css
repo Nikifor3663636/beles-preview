@@ -106,5 +106,3 @@ html body nav.cats .wrap::-webkit-scrollbar{display:none}
 #catProB .whNoteB .whBtnB>.i:first-child{width:18px!important;height:18px!important;padding:0;box-shadow:none;background:none}
 #catProB .whNoteB .whMenuB{left:auto;right:0}
 @media(min-width:961px) and (max-width:1180px){html body header .whrow .whBtnB .whTxB small{display:none}}
-/* PDP buy box: not full-width on desktop */
-@media(min-width:961px){html body #app .pinfo .pbox{max-width:480px}}
