@@ -246,8 +246,8 @@ addEventListener('resize',syncPageScrollB);
 new ResizeObserver(syncPageScrollB).observe(document.body);
 syncPageScrollB();
 const siteLogoB=document.querySelector('#foot .logo img,#hdr .logo img');
-if(siteLogoB){const icon=document.createElement('link');icon.rel='icon';icon.href=siteLogoB.src;document.head.append(icon)}
-const applyFaviconB=()=>{const logo=document.querySelector('#foot .logo img,#hdr .logo img');if(!logo)return;let icon=document.querySelector('link[rel="icon"]');if(!icon){icon=document.createElement('link');icon.rel='icon';document.head.append(icon)}icon.href=logo.src};
+if(siteLogoB){const icon=document.createElement('link');icon.rel='icon';icon.href='assets/img/favicon.svg?v=1';document.head.append(icon)}
+const applyFaviconB=()=>{const logo=document.querySelector('#foot .logo img,#hdr .logo img');if(!logo)return;let icon=document.querySelector('link[rel="icon"]');if(!icon){icon=document.createElement('link');icon.rel='icon';document.head.append(icon)}icon.href='assets/img/favicon.svg?v=1'};
 document.addEventListener('DOMContentLoaded',applyFaviconB,{once:true});
 
 function referencesB(){
