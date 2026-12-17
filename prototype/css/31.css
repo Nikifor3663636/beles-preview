@@ -81,3 +81,5 @@ html body.instantB #app .pc .buy .qty input::placeholder{color:var(--ink3);font-
 html body.instantB #app .pc.incart .buy .qty{background:var(--pink)}
 html body.instantB #app .pc.incart .buy .qty button,html body.instantB #app .pc.incart .buy .qty input{color:#fff}
 html body.instantB #app .pc.incart .buy .qty button:hover{background:rgba(255,255,255,.15)}
+/* Гурт: розовий лічильник уже показує, що товар у кошику — рядок під ним у картці не потрібен */
+html body.instantB #app .pc .st{display:none!important}
