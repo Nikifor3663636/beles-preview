@@ -123,3 +123,14 @@ html body #app .cab .mgrCardB+a.btn{margin-top:0!important}
 }
 /* Гурт: число в лічильнику — звичайне, не жирне */
 html body.instantB #app .pc:not(#zzB):not(#zzC) .buy .qty input,html body.instantB #app #pdpBuy .buy.row .qty input{font-weight:500!important}
+
+/* Desktop top bar: larger text and taller strip */
+@media(min-width:961px){
+html body #hdr .topbar{font-size:15px}
+html body #hdr .topbar .wrap{height:48px;gap:24px}
+html body #hdr .topbar .wrap svg{width:17px;height:17px;vertical-align:-3px}
+html body #hdr .topbar .rateM{font-size:15px!important}
+html body #hdr .topbar .cur{border-radius:8px;padding:3px}
+html body #hdr .topbar .cur button{height:28px;min-height:28px;min-width:30px;padding:0 10px;font-size:14px;border-radius:6px}
+html body #hdr .topbar .langB button{font-size:15px!important;padding:0 6px!important}
+}
